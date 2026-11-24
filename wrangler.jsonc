@@ -1,0 +1,7 @@
+{
+  "name": "docs-site",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  }
+}
