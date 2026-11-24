@@ -4,39 +4,39 @@
     "description": "The label for version current"
   },
   "sidebar.mainSidebar.category.Getting Started": {
-    "message": "Getting Started",
+    "message": "はじめに",
     "description": "The label for category 'Getting Started' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Core Concepts": {
-    "message": "Core Concepts",
+    "message": "コア概念",
     "description": "The label for category 'Core Concepts' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Usage": {
-    "message": "Usage",
+    "message": "使い方",
     "description": "The label for category 'Usage' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Adapters": {
-    "message": "Adapters",
+    "message": "アダプター",
     "description": "The label for category 'Adapters' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Advanced": {
-    "message": "Advanced",
+    "message": "応用",
     "description": "The label for category 'Advanced' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Research": {
-    "message": "Research",
+    "message": "研究",
     "description": "The label for category 'Research' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Project": {
-    "message": "Project",
+    "message": "プロジェクト",
     "description": "The label for category 'Project' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Engineering": {
-    "message": "Engineering",
+    "message": "エンジニアリング",
     "description": "The label for category 'Engineering' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Internal": {
-    "message": "Internal",
+    "message": "内部",
     "description": "The label for category 'Internal' in sidebar 'mainSidebar'"
   }
 }
