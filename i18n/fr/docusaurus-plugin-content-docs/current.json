@@ -4,39 +4,39 @@
     "description": "The label for version current"
   },
   "sidebar.mainSidebar.category.Getting Started": {
-    "message": "Getting Started",
+    "message": "Premiers pas",
     "description": "The label for category 'Getting Started' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Core Concepts": {
-    "message": "Core Concepts",
+    "message": "Concepts clés",
     "description": "The label for category 'Core Concepts' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Usage": {
-    "message": "Usage",
+    "message": "Utilisation",
     "description": "The label for category 'Usage' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Adapters": {
-    "message": "Adapters",
+    "message": "Adaptateurs",
     "description": "The label for category 'Adapters' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Advanced": {
-    "message": "Advanced",
+    "message": "Avancé",
     "description": "The label for category 'Advanced' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Research": {
-    "message": "Research",
+    "message": "Recherche",
     "description": "The label for category 'Research' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Project": {
-    "message": "Project",
+    "message": "Projet",
     "description": "The label for category 'Project' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Engineering": {
-    "message": "Engineering",
+    "message": "Ingénierie",
     "description": "The label for category 'Engineering' in sidebar 'mainSidebar'"
   },
   "sidebar.mainSidebar.category.Internal": {
-    "message": "Internal",
+    "message": "Interne",
     "description": "The label for category 'Internal' in sidebar 'mainSidebar'"
   }
 }
