@@ -261,6 +261,10 @@ const config = {
             title: 'Community',
             items: [
               {
+                label: 'Contact',
+                href: 'mailto:info@idiomark.org',
+              },
+              {
                 label: 'GitHub',
                 href: 'https://github.com/idiomark/idiomarkengine',
               },

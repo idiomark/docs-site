@@ -710,7 +710,7 @@ Maintainers will check:
 
 ### Contact
 
-For urgent issues or security concerns, email: dev.23.xyz@gmail.com
+For urgent issues or security concerns, email: info@idiomark.org
 
 ---
 

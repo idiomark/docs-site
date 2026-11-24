@@ -109,7 +109,7 @@ E:/dev/projects/idiomark/
 - **Documentation**: See [docs](./) directory
 - **Issues**: Create a GitHub issue
 - **Discussions**: Use GitHub Discussions
-- **Email**: dev.23.xyz@gmail.com
+- **Email**: info@idiomark.org
 
 ## Recognition
 

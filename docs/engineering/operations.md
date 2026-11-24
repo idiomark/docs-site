@@ -800,4 +800,4 @@ When to update this runbook:
 
 ---
 
-**For questions about this runbook, contact:** ops@idiomark.org
+**For questions about this runbook, contact:** info@idiomark.org

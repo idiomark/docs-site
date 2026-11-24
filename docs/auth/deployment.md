@@ -729,7 +729,7 @@ DEBUG=* pnpm dev
 For deployment issues:
 - 📧 Create GitHub issue with logs
 - 💬 Join `#idiomark` on Discord
-- 📧 Email: ops@idiomark.org (production emergencies only)
+- 📧 Email: info@idiomark.org (production emergencies only)
 
 ---
 
