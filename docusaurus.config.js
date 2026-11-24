@@ -45,11 +45,12 @@ const config = {
   // i18n folder preserved at ./i18n/ for future translation work
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh-Hans', 'ja'],
+    locales: ['en', 'zh-Hans', 'ja', 'ko'],
     localeConfigs: {
       'en': { label: 'English' },
       'zh-Hans': { label: '简体中文' },
       'ja': { label: '日本語' },
+      'ko': { label: '한국어' },
     },
   },
 
