@@ -541,6 +541,6 @@ IdiomarkD extends Idiomark version 1.0.0.
 ## See Also
 
 - [Getting Started Guide](GETTING_STARTED.md) - User documentation
-- [Field Definitions](FIELD_DEFINITIONS.md) - Detailed field explanations
-- [Integration Guide](INTEGRATION_GUIDE.md) - Tool integration
+- Field Definitions - Detailed field explanations
+- Integration Guide - Tool integration
 - [Testing Guide](TESTING.md) - Testing procedures

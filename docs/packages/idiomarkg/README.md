@@ -18,7 +18,7 @@ IdiomarkG (PEP-4) extends the Idiomark with gaming-specific types for creating p
 | [Getting Started](./GETTING_STARTED.md) | Quick start guide and examples |
 | [API Reference](./API_REFERENCE.md) | Complete API documentation |
 | [Testing Guide](./TESTING.md) | How to test IdiomarkG integrations |
-| [PEP-4 Specification](../../peps-site/peps/pep-0004.md) | Protocol specification |
+| [PEP-4 Specification](/whitepaper/peps/pep-0004) | Protocol specification |
 
 ## Quick Example
 
@@ -85,10 +85,10 @@ Raw Platform Data (Steam, Xbox, Riot, etc.)
 
 ## Related
 
-- [Idiomark Core](../../packages/core/) - Core protocol implementation
-- [PEP System](../../peps-site/) - Protocol Extension Proposals
-- [Gaming Identity Blog](../blog/2025-01-22-why-gaming-identity-is-the-killer-feature.md) - Why gaming identity matters
+- Idiomark Core - Core protocol implementation
+- [PEP System](/whitepaper/peps) - Protocol Extension Proposals
+- [Gaming Identity Blog](/blog/2025/01/22/why-gaming-identity-is-the-killer-feature) - Why gaming identity matters
 
 ## License
 
-MIT
+BUSL 1.1

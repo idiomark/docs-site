@@ -14,6 +14,9 @@ Take a moment and count how many digital identities you have.
 - Steam ID
 - Xbox Gamertag
 - PlayStation Network ID
+
+<!-- truncate -->
+
 - Twitter handle
 - GitHub username
 - Reddit account

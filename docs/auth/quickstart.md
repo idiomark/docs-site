@@ -551,11 +551,11 @@ console.log('IV length:', ivBuffer.length) // Should be 12
 
 ## Next Steps
 
-1. **Read Architecture** - [Full architecture documentation](./AUTH_ARCHITECTURE.md)
-2. **Review API** - [Complete API reference](./AUTH_API_REFERENCE.md)
-3. **Understand Security** - [Security analysis](./AUTH_SECURITY.md)
-4. **Deploy** - [Deployment guide](./AUTH_DEPLOYMENT.md)
-5. **Contribute** - [Developer guidelines](./AUTH_DEVELOPER.md)
+1. **Read Architecture** - [Full architecture documentation](./architecture)
+2. **Review API** - API reference (not yet published)
+3. **Understand Security** - [Security documentation](/SECURITY)
+4. **Deploy** - [Deployment guide](./deployment)
+5. **Contribute** - [Developer guidelines](./developer)
 
 ---
 

@@ -1,10 +1,10 @@
 # PEPs - Idiomark Extension Protocols
 
-PEPs are extension protocols that extend the core Idiomark (Idiomark) for specific use cases.
+PEPs are extension protocols that extend the core Idiomark for specific use cases.
 
 ## What is a PEP?
 
-A PEP (Idiomark Extension Protocol) is a specialized module that:
+A PEP (Idiomark Enhancement Proposal) is a specialized module that:
 - Extends Idiomark for a specific domain or use case
 - Has its own API server (for isolation)
 - Uses the core `@idiomark/core` package
@@ -36,7 +36,7 @@ curl -X POST http://localhost:3002/api/v1/roast \
   }'
 ```
 
-**Documentation:** [Idiomark-Fun Whitepaper](/docs/whitepaper/peps/pep-0000)
+**Documentation:** [Idiomark-Fun Whitepaper](/whitepaper/idiomark-fun-v0)
 
 ## IdiomarkD
 
@@ -61,7 +61,7 @@ curl -X POST http://localhost:4000/api/v1/analyze \
   }'
 ```
 
-**Documentation:** [IdiomarkD Documentation](/docs/idiomarkd)
+**Documentation:** [IdiomarkD Documentation](/idiomarkd)
 
 ## Architecture
 

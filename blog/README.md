@@ -2,6 +2,8 @@
 
 Research articles, tutorials, and updates from the Idiomark team.
 
+<!-- truncate -->
+
 ---
 
 ## Latest Posts
@@ -59,7 +61,7 @@ Stay updated with the latest from Idiomark:
 - **GitHub:** [github.com/your-org/idiomark](https://github.com/your-org/idiomark)
 - **Twitter:** [@idiomark](https://twitter.com/idiomark)
 - **YouTube:** [@idiomark](https://youtube.com/@idiomark)
-- **RSS:** [feed.xml](./feed.xml) (coming soon)
+- **RSS:** feed.xml (coming soon)
 
 ---
 
@@ -72,7 +74,7 @@ All blog posts are:
 - **Peer-reviewed** before publication
 - **Updated** when significant changes occur
 
-Want to contribute? See our [Contributing Guide](../../CONTRIBUTING.md).
+Want to contribute? See our [Contributing Guide](/contributing).
 
 ---
 
@@ -80,7 +82,7 @@ Want to contribute? See our [Contributing Guide](../../CONTRIBUTING.md).
 
 All blog content is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Code snippets are licensed under [MIT](../../LICENSE).
+Code snippets are licensed under BUSL 1.1.
 
 ---
 

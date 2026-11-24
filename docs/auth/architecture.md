@@ -273,10 +273,10 @@ User Logs In
 
 ## Related Documentation
 
-- [API Reference](./API_REFERENCE.md) - All endpoints and schemas
-- [Security Documentation](./SECURITY.md) - Detailed security analysis
-- [Deployment Guide](./DEPLOYMENT.md) - Setup and configuration
-- [Developer Guide](./DEVELOPER.md) - Contributing and extending
+- **API Reference** - All endpoints and schemas
+- [Security Documentation](/SECURITY) - Detailed security analysis
+- [Deployment Guide](./deployment) - Setup and configuration
+- [Developer Guide](./developer) - Contributing and extending
 
 ---
 

@@ -806,10 +806,10 @@ afterEach(async () => {
 
 ### Internal
 
-- [Architecture](./AUTH_ARCHITECTURE.md) - System design
-- [API Reference](./AUTH_API_REFERENCE.md) - Endpoint docs
-- [Security](./AUTH_SECURITY.md) - Security analysis
-- [Deployment](./AUTH_DEPLOYMENT.md) - Setup guide
+- [Architecture](./architecture) - System design
+- **API Reference** - Endpoint docs
+- **Security** - Security analysis
+- [Deployment](./deployment) - Setup guide
 
 ### External
 

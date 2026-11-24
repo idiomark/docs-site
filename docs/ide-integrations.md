@@ -670,7 +670,7 @@ const result = await initCursorIntegration()
 
 ## See Also
 
-- [IdiomarkD Documentation](/idiomarkd/index) - Full Idiomark for Developers reference
+- [IdiomarkD Documentation](/idiomarkd) - Full Idiomark for Developers reference
 - [SDK Guide](sdk.md) - Programmatic Idiomark usage
 - [CLI Reference](cli.md) - Command-line tools
 - [Format Specification](format.md) - Idiomark file format details

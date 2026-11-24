@@ -3,7 +3,7 @@
 
 **Status**: Living Document | **Version**: 1.1.0 | **Date**: February 2026
 
-*This whitepaper presents the vision and technical specification for Idiomark. For current implementation status and detailed milestones, see the [roadmap](/docs/roadmap).*
+*This whitepaper presents the vision and technical specification for Idiomark. For current implementation status and detailed milestones, see the [roadmap](/roadmap).*
 
 ---
 
@@ -11,7 +11,7 @@
 
 **Intelligent Interoperability** is the ability for AI systems to exchange, interpret, and act on personality and behavioral data across platforms without platform lock-in. It sits between identity (who you are) and application (what you do), enabling the "Cheers effect" — everywhere you go, everything knows you — without surrendering your data to walled gardens.
 
-The Idiomark (Idiomark) is the **reference implementation** of Intelligent Interoperability — an open standard for representing human personality and communication style in a structured, machine-readable format. Idiomark enables durable, portable personality profiles that can be extracted from **any** digital footprint and injected into **any** AI system.
+The Idiomark is the **reference implementation** of Intelligent Interoperability — an open standard for representing human personality and communication style in a structured, machine-readable format. Idiomark enables durable, portable personality profiles that can be extracted from **any** digital footprint and injected into **any** AI system.
 
 Our vision is **universal personality capture**: the ability to represent any human's communication style so authentically that AI interactions become indistinguishable from talking to the actual person. Idiomark addresses the growing disconnect between AI capabilities and human communication expectations by providing a standardized approach to capturing, storing, and consuming personality characteristics across **infinite** platforms and applications.
 
@@ -610,7 +610,7 @@ const RATE_LIMITS = {
 
 ## 10. Roadmap: Toward Universal Personality Capture
 
-**Note**: For detailed, up-to-date milestones and progress tracking, see the [main roadmap document](/docs/roadmap).
+**Note**: For detailed, up-to-date milestones and progress tracking, see the [main roadmap document](/roadmap).
 
 ### 10.1 The Asymptotic Vision
 

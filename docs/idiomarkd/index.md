@@ -1,6 +1,6 @@
 # IdiomarkD - Idiomark for Developers
 
-IdiomarkD (Idiomark for Developers) is a **PEP (Idiomark Extension Protocol)** for analyzing developer behavioral patterns from code samples.
+IdiomarkD (Idiomark for Developers) is a **PEP (Idiomark Enhancement Proposal)** for analyzing developer behavioral patterns from code samples.
 
 ## v1: Static Behavioral Analysis
 
@@ -143,7 +143,7 @@ Future work - git history and commit pattern analysis.
 - Fix turnaround time
 - Code review responsiveness
 
-See: [v2 Future Work](./v2-future)
+See: [v2 Future Work](/idiomarkd/v2-future)
 
 ---
 

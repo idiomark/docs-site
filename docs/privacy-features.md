@@ -385,8 +385,8 @@ Even if someone records all the encrypted messages AND steals your device later,
 
 If you want the technical details:
 
-- **Reproducible Builds**: [ADR-011](/docs/engineering/adr#adr-011)
-- **Forward Secrecy**: [ADR-012](/docs/engineering/adr#adr-012)
+- **Reproducible Builds**: [ADR-011](/engineering/adr#adr-011)
+- **Forward Secrecy**: [ADR-012](/engineering/adr#adr-012)
 
 ---
 

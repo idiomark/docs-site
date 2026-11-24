@@ -14,6 +14,9 @@ In this tutorial, you'll build a simple app that:
 1. Accepts a user's Idiomark file
 2. Reads their personality profile
 3. Generates a response in their voice
+
+<!-- truncate -->
+
 4. Adapts the response to different platforms (ChatGPT, Claude, etc.)
 
 **Time required:** 30 minutes
@@ -399,9 +402,9 @@ docker run -p 3000:3000 -e AI_API_KEY=your_key idiomark-app
 
 ### Learn More
 
-- **Full API Reference:** [docs/api.md](../api.md)
-- **Advanced Examples:** [examples/](../examples/)
-- **Contributing:** [CONTRIBUTING.md](../../CONTRIBUTING.md)
+- **Full API Reference:** [API Reference](/api-reference)
+- **Advanced Examples:** [Examples](/examples)
+- **Contributing:** [Contributing Guide](/contributing)
 
 ### Build With Idiomark
 

@@ -10,7 +10,7 @@ Extensions are **implemented** Idiomark enhancements that extend the core protoc
 
 :::info PEP vs Extension
 
-- **PEP** = the governance document that proposed the extension (see [PEPs](/docs/whitepaper/peps))
+- **PEP** = the governance document that proposed the extension (see [PEPs](/whitepaper/peps))
 - **Extension** = the implemented feature you actually use (this section)
 
 :::
@@ -19,10 +19,10 @@ Extensions are **implemented** Idiomark enhancements that extend the core protoc
 
 | Extension | PEP | Status | Description |
 |-----------|-----|--------|-------------|
-| [**Idiomark-Fun**](idiomark-fun) | [PEP-0](/docs/whitepaper/peps/pep-0000) | ✅ Final | Viral personality minting tool for GitHub/Twitter |
-| [**IdiomarkD**](/docs/idiomarkd) | [PEP-1](/docs/whitepaper/peps/pep-0001) | ✅ Active | Developer behavioral analysis from code samples |
-| **IdiomarkH** | [PEP-2](/docs/whitepaper/peps/pep-0002) | 📝 Draft | Healthcare extension (patient communication) |
-| **IdiomarkA** | [PEP-3](/docs/whitepaper/peps/pep-0003) | 📝 Draft | Analytics extension (temporal tracking) |
+| [**Idiomark-Fun**](/extensions/idiomark-fun) | [PEP-0](/whitepaper/peps/pep-0000) | ✅ Final | Viral personality minting tool for GitHub/Twitter |
+| [**IdiomarkD**](/idiomarkd) | [PEP-1](/whitepaper/peps/pep-0001) | ✅ Active | Developer behavioral analysis from code samples |
+| **IdiomarkH** | [PEP-2](/whitepaper/peps/pep-0002) | 📝 Draft | Healthcare extension (patient communication) |
+| **IdiomarkA** | [PEP-3](/whitepaper/peps/pep-0003) | 📝 Draft | Analytics extension (temporal tracking) |
 
 ## Using Extensions
 
@@ -70,6 +70,6 @@ Tools that don't support a specific extension should:
 
 ## Related
 
-- [PEPs Overview](/docs/whitepaper/peps) - Governance and specifications
-- [Service Catalog](/docs/service-catalog) - Running the services
-- [API Reference](/docs/api-reference) - Core API documentation
+- [PEPs Overview](/whitepaper/peps) - Governance and specifications
+- [Service Catalog](/service-catalog) - Running the services
+- [API Reference](/api-reference) - Core API documentation

@@ -39,7 +39,7 @@ export const AdapterCard = ({ title, package_name, status, icon, type, descripti
            <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--ifm-color-emphasis-600)', fontWeight: '600', letterSpacing: '0.05em' }}>
              {type}
            </span>
-           <Link to={`/docs/adapters/${package_name.replace('@idiomark/adapter-', '')}`} className="button button--secondary button--sm">
+           <Link to={`/adapters/${package_name.replace('@idiomark/adapter-', '')}`} className="button button--secondary button--sm">
              View Docs
            </Link>
         </div>
@@ -152,7 +152,7 @@ export const AdapterCard = ({ title, package_name, status, icon, type, descripti
       The Idiomark Adapter Framework makes it easy to add support for any platform.
     </p>
     <div>
-      <Link to="/docs/adapter-framework" className="button button--primary button--lg">
+      <Link to="/adapter-framework" className="button button--primary button--lg">
         Build an Adapter
       </Link>
     </div>

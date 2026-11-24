@@ -717,10 +717,10 @@ DEBUG=* pnpm dev
 
 ## Related Documentation
 
-- [Architecture](./AUTH_ARCHITECTURE.md) - System design overview
-- [API Reference](./AUTH_API_REFERENCE.md) - Endpoint documentation
-- [Security](./SECURITY.md) - Security analysis
-- [Developer Guide](./DEVELOPER.md) - Contributing guide
+- [Architecture](./architecture) - System design overview
+- **API Reference** - Endpoint documentation
+- [Security](/SECURITY) - Security analysis
+- [Developer Guide](./developer) - Contributing guide
 
 ---
 

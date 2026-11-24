@@ -262,7 +262,7 @@ npm run build
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Contributing
 
@@ -278,7 +278,7 @@ When modifying this adapter:
 
 - [Behance](https://www.behance.net/)
 - [Adobe Behance Terms](https://www.behance.net/terms)
-- [Idiomark Docs](../../docs/)
+- [Idiomark Docs](/)
 
 ## Related Adapters
 

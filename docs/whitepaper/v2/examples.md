@@ -259,7 +259,7 @@ export default class MyPlatformAdapter implements UniversalAdapter {
 }
 ```
 
-**→ See [Adapter Framework](/docs/adapters) for complete guide.**
+**→ See [Adapter Framework](/adapters) for complete guide.**
 
 ---
 

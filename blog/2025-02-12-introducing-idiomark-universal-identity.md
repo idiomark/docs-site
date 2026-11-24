@@ -6,9 +6,11 @@
 
 ---
 
-We're excited to announce **Idiomark** — the Idiomark.
+We're excited to announce **Idiomark** — the missing internet identity layer.
 
 **One JSON file. Your entire digital identity. Portable, private, yours.**
+
+<!-- truncate -->
 
 ---
 

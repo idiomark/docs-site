@@ -1343,7 +1343,7 @@ Implement reproducible builds with deterministic configuration and cryptographic
 
 - `tsup.config.base.ts` - Deterministic build configuration
 - `scripts/verify-build.mjs` - Build verification and manifest generation
-- See [ADR-011 full spec](../../proposals/ADR-011-reproducible-builds.md)
+- See [ADR-011 full spec](#adr-011)
 
 ### Consequences
 
@@ -1361,7 +1361,7 @@ Implement reproducible builds with deterministic configuration and cryptographic
 
 ### Full Specification
 
-See [docs/proposals/ADR-011-reproducible-builds.md](../../proposals/ADR-011-reproducible-builds.md)
+See [ADR-011 full specification](#adr-011)
 
 ---
 
@@ -1389,7 +1389,7 @@ Implement the Double Ratchet Algorithm (Signal Protocol) for session-based encry
 - `packages/core/src/crypto/ratchet.ts` - Double Ratchet implementation (16 tests ✅)
 - `packages/sync/src/secure-sync.ts` - SecureSyncSession wrapper (17 tests ✅)
 - `@noble/curves` dependency for X25519
-- See [ADR-012 full spec](../../proposals/ADR-012-forward-secrecy.md)
+- See [ADR-012 full spec](#adr-012)
 
 ### Consequences
 
@@ -1407,7 +1407,7 @@ Implement the Double Ratchet Algorithm (Signal Protocol) for session-based encry
 
 ### Full Specification
 
-See [docs/proposals/ADR-012-forward-secrecy.md](../../proposals/ADR-012-forward-secrecy.md)
+See [ADR-012 full specification](#adr-012)
 
 ---
 

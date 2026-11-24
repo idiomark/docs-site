@@ -11,6 +11,8 @@
 
 Digital identity is a **trillion-dollar opportunity** that's hiding in plain sight.
 
+<!-- truncate -->
+
 Let's look at the numbers.
 
 ---
@@ -349,4 +351,4 @@ We're building Idiomark to be **the missing internet identity layer**.
 
 ---
 
-*This is the final post in this series. For more, see our [research documents](../research/).*
+*This is the final post in this series. For more, see our research documents.*

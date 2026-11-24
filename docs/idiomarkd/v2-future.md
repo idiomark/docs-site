@@ -221,5 +221,5 @@ const v2Result = {
 ## See Also
 
 - [v1 Documentation](./) - Current static analysis features
-- [API Reference](/idiomarkd/API_REFERENCE)
-- [Research Plan](/research/idiomark-evolution-research)
+- [API Reference](/packages/idiomarkd/API_REFERENCE)
+- Research Plan (in progress)

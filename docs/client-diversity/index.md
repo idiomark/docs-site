@@ -58,7 +58,7 @@ pnpm test
 
 ## Documentation Sections
 
-### [Protocol Specification](/docs/client-diversity/spec)
+### [Protocol Specification](/format)
 
 Detailed field-by-field documentation of the Idiomark file format, including:
 - Type definitions
@@ -66,21 +66,21 @@ Detailed field-by-field documentation of the Idiomark file format, including:
 - Validation rules
 - Examples in multiple languages
 
-### [Conformance Testing](/docs/client-diversity/conformance)
+### Conformance Testing
 
 How to validate your implementation against the official test suite:
 - Test vector format
 - Running the conformance suite
 - Creating your own test runner
 
-### [Certification Program](/docs/client-diversity/certification)
+### Certification Program
 
 Get your implementation officially certified:
 - Certification levels (Bronze, Silver, Gold)
 - Submission process
 - Registry of certified clients
 
-### [Implementation Guide](/docs/client-diversity/implementation)
+### Implementation Guide
 
 Step-by-step guide for building a Idiomark client:
 - Language-specific examples
@@ -93,11 +93,11 @@ Step-by-step guide for building a Idiomark client:
 |---------------|----------|-------|------------|
 | @idiomark/core | TypeScript | Official | [GitHub](https://github.com/idiomark/idiomarkengine) |
 
-See the [full registry](/docs/client-diversity/certification#registry) for all certified implementations.
+The full registry of certified implementations is coming soon.
 
 ## Get Started
 
-1. Read the [Specification](/docs/client-diversity/spec)
-2. Follow the [Implementation Guide](/docs/client-diversity/implementation)
-3. Run the [Conformance Suite](/docs/client-diversity/conformance)
-4. [Get Certified](/docs/client-diversity/certification)
+1. Read the [Specification](/format)
+2. Follow the Implementation Guide
+3. Run the Conformance Suite
+4. Get Certified

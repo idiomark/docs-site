@@ -1,6 +1,6 @@
 # IdiomarkD - Idiomark for Developers
 
-IdiomarkD (Idiomark for Developers) is a PEP (Idiomark Extension Protocol) for analyzing developer behavioral patterns from code samples.
+IdiomarkD (Idiomark for Developers) is a PEP (Idiomark Enhancement Proposal) for analyzing developer behavioral patterns from code samples.
 
 ## What is IdiomarkD?
 
@@ -244,6 +244,6 @@ IdiomarkD v2 will analyze:
 
 ## Related
 
-- [IdiomarkD API Reference](/docs/idiomarkd) - API endpoint documentation
+- [IdiomarkD Documentation](/idiomarkd) - Full IdiomarkD reference
 - [Core Package](https://github.com/idiomark/idiomarkengine/tree/main/packages/core)
 - [Web Playground](http://localhost:3000/playground/idiomarkd)

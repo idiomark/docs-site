@@ -139,6 +139,6 @@ Currently supported:
 
 ## Need Help?
 
-- [Documentation](/docs)
+- [Documentation](/)
 - [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)
 - [Discord Community](https://discord.gg/idiomark)

@@ -11,6 +11,8 @@
 
 You've been playing *Elden Ring* on PC. You've put 200 hours into your Steam account, unlocked every achievement, curated your profile to reflect your gaming identity.
 
+<!-- truncate -->
+
 Then you buy a PlayStation 5. *Elden Ring* is on sale. You start fresh.
 
 200 hours. Gone. Your achievements? Reset. Your carefully crafted profile? Nonexistent on PSN.

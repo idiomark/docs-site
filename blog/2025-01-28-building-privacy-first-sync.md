@@ -14,6 +14,9 @@ We're building a sync system for Idiomark files — portable personality profile
 - Communication style and voice
 - Gaming identities across platforms
 - Social media connections
+
+<!-- truncate -->
+
 - Professional credentials
 - Personal values and preferences
 
@@ -349,8 +352,8 @@ docker-compose up
 
 ## Learn More
 
-- **Spec:** [Idiomark Sync Protocol](../SYNC_SPEC.md)
-- **Security:** [Security Whitepaper](../security/WHITEPAPER.md)
+- **Spec:** [Idiomark Sync Protocol](/sync)
+- **Security:** [Security Whitepaper](/whitepaper)
 - **GitHub:** [Source Code](https://github.com/your-org/idiomark)
 
 ---

@@ -4,7 +4,7 @@ Quickstart guide for using IdiomarkD (Idiomark for Developers) to capture and ap
 
 ## What is IdiomarkD?
 
-IdiomarkD extends the Idiomark (Idiomark) specifically for developers. It captures:
+IdiomarkD extends the Idiomark specifically for developers. It captures:
 
 - **Behavioral Layer**: How you approach problems, structure code, name things, handle errors, test, and review code
 - **AI Personality Layer**: How AI tools should represent you and generate code for you
@@ -148,14 +148,14 @@ idiomark validate my-profile.idiomarkd.json
 
 ### 3. Use Your Profile
 
-**VS Code Extension** (see [VS Code Extension](../vscode-extension))
+**VS Code Extension** (see [VS Code Extension](/vscode-extension))
 
 1. Open Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`)
 2. Select "IdiomarkD: Load Profile"
 3. Select your `my-profile.idiomarkd.json` file
 4. Profile loads and status bar updates
 
-**Cursor Integration** (see [Cursor Integration](../cursor-integration))
+**Cursor Integration** (see [Cursor Integration](/ide-integrations))
 
 ```bash
 export IdiomarkD_PROFILE=/path/to/my-profile.idiomarkd.json
@@ -349,11 +349,11 @@ your-project/
 
 ## Resources
 
-- [Installation Guide](../README.md) - Full Idiomark protocol installation
+- [Installation Guide](/installation) - Full Idiomark protocol installation
 - [Testing Guide](TESTING.md) - How to test IdiomarkD
 - [API Reference](API_REFERENCE.md) - Complete API documentation
-- [Integration Guide](INTEGRATION_GUIDE.md) - How to integrate with tools
-- [Field Definitions](FIELD_DEFINITIONS.md) - Detailed field explanations
+- Integration Guide - How to integrate with tools
+- Field Definitions - Detailed field explanations
 
 ## Support
 

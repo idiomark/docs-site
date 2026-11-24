@@ -4,7 +4,7 @@ Quickstart guide for using IdiomarkG (Idiomark for Gaming) to create portable ga
 
 ## What is IdiomarkG?
 
-IdiomarkG extends the Idiomark (Idiomark) specifically for gaming. It captures:
+IdiomarkG extends the Idiomark specifically for gaming. It captures:
 
 - **Play Style**: How you approach games (archetype, competition, cooperation, exploration)
 - **Platform Presence**: Where you play (Steam, Xbox, PlayStation, Epic, etc.)
@@ -221,4 +221,4 @@ if (!result.valid) {
 
 - [API Reference](./API_REFERENCE.md) - Full API documentation
 - [Testing Guide](./TESTING.md) - How to test IdiomarkG integrations
-- [PEP-4 Specification](../../peps-site/peps/pep-0004.md) - Protocol specification
+- [PEP-4 Specification](/whitepaper/peps/pep-0004) - Protocol specification

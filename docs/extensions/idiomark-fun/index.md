@@ -10,8 +10,8 @@ Idiomark-Fun is a lightweight, stateless web application that generates personal
 
 :::info Design vs Usage
 
-- **Design docs:** [Idiomark-Fun Whitepaper](/docs/whitepaper/idiomark-fun-v0) explains the architecture and design decisions
-- **Governance:** [PEP-0](/docs/whitepaper/peps/pep-0000) is the original proposal
+- **Design docs:** [Idiomark-Fun Whitepaper](/whitepaper/idiomark-fun-v0) explains the architecture and design decisions
+- **Governance:** [PEP-0](/whitepaper/peps/pep-0000) is the original proposal
 - **This guide:** How to use Idiomark-Fun
 
 :::
@@ -208,6 +208,6 @@ cd packages/fun-api && pnpm dev
 
 ## Related
 
-- [Idiomark-Fun Whitepaper](/docs/whitepaper/idiomark-fun-v0) - Architecture and design
-- [PEP-0](/docs/whitepaper/peps/pep-0000) - Original proposal
+- [Idiomark-Fun Whitepaper](/whitepaper/idiomark-fun-v0) - Architecture and design
+- [PEP-0](/whitepaper/peps/pep-0000) - Original proposal
 - [Silly Tavern](https://docs.sillytavern.app/) - Character card format
