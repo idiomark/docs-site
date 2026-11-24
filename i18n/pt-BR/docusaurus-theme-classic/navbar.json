@@ -8,11 +8,11 @@
     "description": "The alt text of navbar logo"
   },
   "item.label.Documentation": {
-    "message": "Documentation",
+    "message": "Documentação",
     "description": "Navbar item with label Documentation"
   },
   "item.label.Adapters": {
-    "message": "Adapters",
+    "message": "Adaptadores",
     "description": "Navbar item with label Adapters"
   },
   "item.label.GitHub": {
