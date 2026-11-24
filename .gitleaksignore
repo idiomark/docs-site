@@ -8,3 +8,6 @@ docs/engineering/api.md:curl-auth-header:840
 docs/auth/quickstart.md:generic-api-key:185
 i18n/zh-Hans/docusaurus-plugin-content-docs/current/auth/quickstart.md:generic-api-key:185
 i18n/zh-Hans/docusaurus-plugin-content-docs/current/adapter-quality.md:generic-api-key:219
+i18n/zh-Hans/docusaurus-plugin-content-docs/current/engineering/api.md:curl-auth-header:40
+i18n/zh-Hans/docusaurus-plugin-content-docs/current/engineering/api.md:curl-auth-header:840
+i18n/zh-Hans/docusaurus-plugin-content-docs/current/engineering/standards.md:generic-api-key:790
