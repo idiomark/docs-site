@@ -9,9 +9,8 @@ slug: /
 
 ```
 ╔═══════════════════════════════════════════════╗
-║  Idiomark - Idiomark    ║
+║  Idiomark                              ║
 ║  The missing standard for AI personality        ║
-║  (No, not that one.)                         ║
 ╚═══════════════════════════════════════════════╝
 ```
 
