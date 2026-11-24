@@ -45,7 +45,7 @@ const config = {
   // i18n folder preserved at ./i18n/ for future translation work
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh-Hans', 'ja', 'ko', 'es', 'pt-BR'],
+    locales: ['en', 'zh-Hans', 'ja', 'ko', 'es', 'pt-BR', 'fr'],
     localeConfigs: {
       'en': { label: 'English' },
       'zh-Hans': { label: '简体中文' },
@@ -53,6 +53,7 @@ const config = {
       'ko': { label: '한국어' },
       'es': { label: 'Español' },
       'pt-BR': { label: 'Português (Brasil)' },
+      'fr': { label: 'Français' },
     },
   },
 
