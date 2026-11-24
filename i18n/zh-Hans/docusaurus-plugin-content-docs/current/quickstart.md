@@ -1,102 +1,125 @@
-# Idiomark Quick Start
+---
+title: 快速上手 | Idiomark
+description: 五分钟内让 Idiomark 跑起来。使用我们的 CLI 和 SDK 提取、创建并使用 AI 人格档案。
+keywords: [idiomark, quickstart, quick start, tutorial, cli, sdk, personality extraction, ai]
+sidebar_position: 3
+---
 
-Get up and running with Idiomark in 5 minutes.
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-## Prerequisites
+# Idiomark 快速上手
 
-- Node.js 18+
-- pnpm 9+
+五分钟内让 Idiomark 跑起来。
 
-## Installation
+## 前置条件
+
+:::note 开始之前
+请确认已安装以下工具：
+- **Node.js 18+**（推荐 LTS 版本）
+- **pnpm 9+**（或等效的 npm）
+
+可以用以下命令验证：`node --version && pnpm --version`
+:::
+
+## 安装
 
 ```bash
-# Install the CLI globally
+# 全局安装 CLI
 npm install -g @idiomark/cli
 
-# Or use with pnpm
+# 或者使用 pnpm
 pnpm add -g @idiomark/cli
 ```
 
-## Your First Idiomark File
+## 你的第一个 Idiomark 文件
 
-### Option 1: Use the Demo
+<Tabs>
+  <TabItem value="demo" label="使用演示文件" default>
 
 ```bash
-# Clone the repo (or download demo.idiomark)
+# 克隆仓库（或下载 demo.idiomark）
 git clone https://github.com/idiomark/idiomarkengine.git
 cd idiomark
 
-# Validate the demo file
+# 校验演示文件
 idiomark validate examples/demo.idiomark
 
-# View personality info
+# 查看人格信息
 idiomark info examples/demo.idiomark
 
-# Start the inference server
+# 启动推理服务器
 idiomark serve examples/demo.idiomark
 ```
 
-### Option 2: Extract Your Own
+  </TabItem>
+  <TabItem value="extract" label="提取你自己的档案">
 
 ```bash
-# Extract from your platforms
+# 从你的平台提取数据
 idiomark extract --twitter --github --output me.idiomark
 
-# View your personality
+# 查看你的人格
 idiomark info me.idiomark
 ```
 
-## Option 3: Browser Extension (Easiest!)
+  </TabItem>
+  <TabItem value="extension" label="浏览器扩展 ⭐">
 
-The browser extension lets you inject personalities directly into ChatGPT and Claude without any code.
+:::tip 无需写代码！
+浏览器扩展是体验 Idiomark 最快的方式。无需编写任何代码，即可将人格直接注入 ChatGPT 和 Claude —— 非常适合快速上手实验！
+:::
 
 ```bash
-# Build the extension
+# 构建扩展
 cd packages/browser-extension
 pnpm install
 pnpm run build
 
-# Load in Chrome: chrome://extensions/ → Developer Mode → Load Unpacked → select "dist"
-# Load in Firefox: about:debugging → Load Temporary Add-on → select "dist/manifest.json"
+# 在 Chrome 中加载：chrome://extensions/ → 开发者模式 → 加载已解压的扩展程序 → 选择 "dist"
+# 在 Firefox 中加载：about:debugging → 临时载入附加组件 → 选择 "dist/manifest.json"
 ```
 
-Then:
-1. Go to [chat.openai.com](https://chat.openai.com) or [claude.ai](https://claude.ai)
-2. Click the Idiomark extension icon
-3. Select a personality (or import your .idiomark file)
-4. Start chatting - your AI responses now have personality!
+然后：
+1. 打开 [chat.openai.com](https://chat.openai.com) 或 [claude.ai](https://claude.ai)
+2. 点击 Idiomark 扩展图标
+3. 选择一个人格（或导入你的 .idiomark 文件）
+4. 开始聊天 —— AI 的回复从此带上人格！
 
-See [Browser Extension Guide](browser-extension.md) for full documentation.
+完整文档请参阅[浏览器扩展指南](browser-extension.md)。
 
-## Test the Inference Server
+  </TabItem>
+</Tabs>
+
+## 测试推理服务器
 
 ```bash
-# Start the server
+# 启动服务器
 idiomark serve examples/demo.idiomark
 
-# In another terminal, test it
+# 在另一个终端里测试
 curl -X POST http://localhost:3000/generate \
   -H "Content-Type: application/json" \
   -d '{"message": "What is Idiomark?"}'
 
-# Check health
+# 检查健康状态
 curl http://localhost:3000/health
 
-# View loaded personality
+# 查看已加载的人格
 curl http://localhost:3000/personality
 ```
 
-## SDK Usage
+## SDK 用法
 
 ```bash
-# Create a new project
+# 创建一个新项目
 mkdir my-idiomark-app && cd my-idiomark-app
 pnpm init
 
-# Install the SDK
+# 安装 SDK
 pnpm add @idiomark/sdk
 
-# Create index.js
+# 创建 index.js
 cat > index.js << 'EOF'
 import { IdiomarkClient } from '@idiomark/sdk'
 
@@ -110,28 +133,36 @@ const result = await client.generate({
 console.log(result.response)
 EOF
 
-# Run it
+# 运行
 node index.js
 ```
 
-## Next Steps
+## 下一步
 
-- Read the [CLI Reference](cli.md)
-- Check out the [SDK Guide](sdk.md)
-- Understand the [Idiomark File Format](format.md)
-- Learn how to [Build Adapters](adapters.md)
+- 阅读 [CLI 参考](cli.md)
+- 查看 [SDK 指南](sdk.md)
+- 了解 [Idiomark 文件格式](format.md)
+- 学习如何[构建适配器](./adapters-guide.md)
 
-## Troubleshooting
+## 故障排查
+
+:::warning 常见错误的快速修复
+如果出了问题，最可能的原因如下：
+- **命令未找到**：用 `npm install -g @idiomark/cli` 全局安装，或使用 `npx @idiomark/cli`
+- **模块报错**：在 monorepo 根目录运行 `pnpm install` 以链接工作区
+- **校验失败**：使用 `idiomark validate --strict` 获取详细错误信息
+- **端口冲突**：如果 3000 端口被占用，可指定其他端口：`idiomark serve demo.idiomark -p 3001`
+:::
 
 ### "idiomark: command not found"
-- Make sure you installed globally: `npm install -g @idiomark/cli`
-- Check your PATH is set up correctly
-- Try `npx idiomark` instead
+- 确认已全局安装：`npm install -g @idiomark/cli`
+- 检查 PATH 是否配置正确
+- 也可以改用 `npx idiomark`
 
 ### "Cannot find module '@idiomark/core'"
-- Make sure you're in the monorepo root
-- Run `pnpm install` to link workspaces
+- 确认当前位于 monorepo 根目录
+- 运行 `pnpm install` 链接工作区
 
-### Validation errors
-- Run `idiomark validate --strict` for detailed error messages
-- Check your .idiomark file matches the [spec](spec.md)
+### 校验错误
+- 运行 `idiomark validate --strict` 获取详细错误信息
+- 检查你的 .idiomark 文件是否符合[规范](spec.md)
