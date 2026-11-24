@@ -110,7 +110,7 @@ const config = {
         {name: 'description', content: 'Idiomark - The missing standard for AI personality. Define, share, and use personality profiles across AI platforms.'},
         {name: 'keywords', content: 'Idiomark, AI, personality, protocol, Claude, ChatGPT, AI agents, prompt engineering, character system'},
         {name: 'author', content: 'Idiomark Contributors'},
-        {name: 'theme-color', content: '#C9A86C'},
+        {name: 'theme-color', content: '#B8402A'},
         {property: 'og:type', content: 'website'},
         {property: 'og:site_name', content: 'Idiomark'},
         {property: 'og:image:width', content: '1200'},

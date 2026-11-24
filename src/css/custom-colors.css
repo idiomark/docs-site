@@ -1,38 +1,65 @@
-/* === Idiomark DOCS - EXACT MATCH WITH WEB APP === */
+/* === Idiomark DOCS - Brand Tokens (paper / ink / seal, matches idiomark.org) === */
 
-/* Force dark theme everywhere */
-html, html[data-theme='dark'], html[data-theme='light'],
-body, #__docusaurus, .main-wrapper {
-  background: #0A0C0F !important;
-  color: #F5F1E8 !important;
+:root {
+  --ik-paper: #F3EEE4;
+  --ik-paper-deep: #EBE4D6;
+  --ik-ink: #1C1B19;
+  --ik-seal: #B8402A;
+  --ik-seal-deep: #96321F;
+
+  --ifm-color-primary: #B8402A;
+  --ifm-color-primary-dark: #A93A25;
+  --ifm-color-primary-darker: #96321F;
+  --ifm-color-primary-darkest: #7C2A18;
+  --ifm-color-primary-light: #C55B41;
+  --ifm-color-primary-lighter: #D27D64;
+  --ifm-color-primary-lightest: #EDC9BC;
+
+  --ifm-background-color: #F3EEE4;
+  --ifm-background-surface-color: #EBE4D6;
+
+  --ifm-font-color-base: #1C1B19;
+  --ifm-color-content: #3F3B35;
+  --ifm-color-secondary: #6B665D;
+
+  --ifm-border-color: #D9D1C0;
+
+  --idiomark-primary: #B8402A;
+  --idiomark-border: #D9D1C0;
+  --idiomark-ink: #1C1B19;
 }
 
-/* Primary Variables - Match Web App Exactly */
-:root {
-  --ifm-color-primary: #C9A86C;
-  --ifm-color-primary-dark: #B8945C;
-  --ifm-color-primary-darker: #A67C52;
-  --ifm-color-primary-darkest: #8B6914;
-  --ifm-color-primary-light: #D4A574;
-  --ifm-color-primary-lighter: #E8D5A8;
-  --ifm-color-primary-lightest: #F5E6D3;
+[data-theme='dark'] {
+  --ik-paper: #1C1B19;
+  --ik-paper-deep: #262420;
+  --ik-ink: #F3EEE4;
+  --ik-seal: #E07A5F;
+  --ik-seal-deep: #B8402A;
 
-  --ifm-background-color: #0A0C0F;
-  --ifm-background-surface-color: #111318;
+  --ifm-color-primary: #E07A5F;
+  --ifm-color-primary-dark: #C96A50;
+  --ifm-color-primary-darker: #B8402A;
+  --ifm-color-primary-darkest: #96321F;
+  --ifm-color-primary-light: #E68E76;
+  --ifm-color-primary-lighter: #EDA692;
+  --ifm-color-primary-lightest: #F6D3C6;
 
-  --ifm-font-color-base: #F5F1E8;
-  --ifm-color-content: #E8E4DC;
-  --ifm-color-secondary: #8B919A;
+  --ifm-background-color: #1C1B19;
+  --ifm-background-surface-color: #262420;
 
-  --ifm-border-color: #3D3830;
+  --ifm-font-color-base: #F3EEE4;
+  --ifm-color-content: #D9D3C6;
+  --ifm-color-secondary: #A39D91;
 
-  --idiomark-primary: #C9A86C;
-  --idiomark-border: #3D3830;
-  --idiomark-ink: #F5F1E8;
+  --ifm-border-color: #3B3833;
+
+  --idiomark-primary: #E07A5F;
+  --idiomark-border: #3B3833;
+  --idiomark-ink: #F3EEE4;
 }
 
 /* Selection */
 ::selection {
-  background: #C9A86C;
-  color: #0A0C0F;
+  background: var(--ik-seal);
+  color: var(--ik-paper);
 }
