@@ -4,15 +4,15 @@
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "Idiomark Logo",
+    "message": "Idiomark 로고",
     "description": "The alt text of navbar logo"
   },
   "item.label.Documentation": {
-    "message": "Documentation",
+    "message": "문서",
     "description": "Navbar item with label Documentation"
   },
   "item.label.Adapters": {
-    "message": "Adapters",
+    "message": "어댑터",
     "description": "Navbar item with label Adapters"
   },
   "item.label.GitHub": {
