@@ -710,7 +710,7 @@ Maintainers will check:
 
 ### Contact
 
-For urgent issues or security concerns, email: info@idiomark.org
+For urgent issues or security concerns, email: security@idiomark.org
 
 ---
 

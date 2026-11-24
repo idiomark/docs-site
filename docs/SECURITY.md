@@ -755,7 +755,7 @@ If you discover a security vulnerability, please report it responsibly.
 
 ### Reporting Process
 
-1. **Email**: Send details to `info@idiomark.org`
+1. **Email**: Send details to `security@idiomark.org`
 2. **Include**: Description, steps to reproduce, impact assessment
 3. **Timeline**: We aim to respond within 48 hours
 4. **Disclosure**: Coordinated disclosure after fix is deployed
@@ -798,7 +798,7 @@ https://github.com/idiomark/security-advisories
 ### Contact
 
 For security questions or concerns:
-- Email: `info@idiomark.org`
+- Email: `security@idiomark.org`
 - PGP Key: Available on keyserver
 
 ---
