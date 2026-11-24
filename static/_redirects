@@ -1,6 +1,2 @@
-/docs/*
-  /:splat
-  301
-/docs
-  /
-  301
+/docs/* /:splat 301
+/docs / 301
