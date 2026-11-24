@@ -2,3 +2,4 @@
 # Each line: repo-relative path whose ADDED LINES are exempt from the
 # machine-level opsec shape patterns. Gitleaks secret scan still applies.
 i18n/zh-Hans/docusaurus-plugin-content-docs/current/SECURITY.md
+i18n/ja/docusaurus-plugin-content-docs/current/SECURITY.md
