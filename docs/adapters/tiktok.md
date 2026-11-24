@@ -418,7 +418,7 @@ This adapter is for educational and research purposes only. Users are responsibl
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Support
 

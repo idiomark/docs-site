@@ -5,7 +5,7 @@ sidebar_label: Gmail
 
 # @idiomark/adapter-gmail
 
-Gmail adapter for the Personality Collection Protocol (Idiomark). This adapter extracts email communications, threads, drafts, and organizational patterns from Gmail accounts for personality analysis.
+Gmail adapter for Idiomark. This adapter extracts email communications, threads, drafts, and organizational patterns from Gmail accounts for personality analysis.
 
 ## Features
 
@@ -431,7 +431,7 @@ Contributions are welcome! Please read the main [Idiomark contributing guideline
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Links
 

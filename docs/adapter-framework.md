@@ -2003,7 +2003,7 @@ TODO: Add rate limit information for ${name}
 
 ## License
 
-MIT
+BUSL 1.1
 `
 }
 

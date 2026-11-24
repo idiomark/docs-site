@@ -10,7 +10,7 @@
 
 ## Abstract
 
-The Personal Context Protocol (Idiomark) is the open standard for capturing, storing, and transmitting human personality to AI systems.
+Idiomark is the open standard for capturing, storing, and transmitting human personality to AI systems.
 
 Idiomark enables durable, portable personality profiles that can be extracted from any digital footprint and injected into any AI system. With 60+ platform adapters, multi-language documentation, and a growing ecosystem, Idiomark is the foundation for AI interactions that feel authentically human.
 

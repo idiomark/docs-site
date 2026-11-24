@@ -168,4 +168,4 @@ console.log('Players seen:', players)
 
 ## License
 
-MIT
+BUSL 1.1

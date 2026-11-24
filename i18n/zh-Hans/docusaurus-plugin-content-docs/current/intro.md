@@ -3,7 +3,7 @@ sidebar_position: 1
 slug: /
 ---
 
-# Idiomark - Idiomark
+# Idiomark - Personality Characterization for AI
 
 <div align="center">
 
@@ -23,7 +23,7 @@ slug: /
 
 ## What is Idiomark?
 
-**Idiomark** (Idiomark) is a JSON-based file format that describes a person's:
+**Idiomark** is a JSON-based file format that describes a person's:
 
 - 🗣️ **Voice & tone** - How they communicate
 - 📝 **Writing patterns** - Sentence structure, emoji usage, punctuation

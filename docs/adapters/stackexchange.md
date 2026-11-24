@@ -80,4 +80,4 @@ This adapter works with all 170+ Stack Exchange sites:
 
 ## License
 
-MIT
+BUSL 1.1

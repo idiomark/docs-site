@@ -500,4 +500,4 @@ We welcome contributions to the VS Code extension! See:
 
 ## License
 
-MIT License - See [LICENSE](https://github.com/idiomark/idiomarkengine/blob/main/LICENSE) for details.
+BUSL 1.1 - See [LICENSE](https://github.com/idiomark/idiomarkengine/blob/main/LICENSE) for details.

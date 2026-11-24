@@ -60,4 +60,4 @@ console.log('Writing style:', result.personalitySignals?.writingStyle)
 
 ## License
 
-MIT
+BUSL 1.1

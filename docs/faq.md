@@ -19,7 +19,7 @@ Frequently asked questions about the Idiomark.
 
 ### What is Idiomark?
 
-**Idiomark** (Idiomark) is an open standard for extracting, structuring, and standardizing human personality and communication style for AI applications. It enables AI systems to communicate in a way that matches your unique voice.
+**Idiomark** is an open standard for extracting, structuring, and standardizing human personality and communication style for AI applications. It enables AI systems to communicate in a way that matches your unique voice.
 
 Think of it as:
 

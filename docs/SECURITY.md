@@ -2,7 +2,7 @@
 
 **Version**: 1.0.0 | **Last Updated**: 2026-02-10
 
-This document outlines security considerations, best practices, and implementation guidelines for the Idiomark (Idiomark).
+This document outlines security considerations, best practices, and implementation guidelines for the Idiomark.
 
 ---
 
@@ -803,4 +803,4 @@ For security questions or concerns:
 
 ---
 
-**Copyright (C) 2026 Idiomark contributors. Licensed under MIT.**
+**Copyright (C) 2026 Idiomark contributors. Licensed under BUSL 1.1.**

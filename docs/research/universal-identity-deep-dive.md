@@ -578,7 +578,7 @@ class IdiomarkMobileSDK {
 | Web app | ✅ MVP | web/ |
 | Basic adapters | ✅ 5 complete | adapters/* |
 | Bounties system | ✅ Ready | bounties.yaml |
-| MIT license | ✅ Applied | LICENSE |
+| BUSL 1.1 license | ✅ Applied | LICENSE |
 
 **KPIs Hit:**
 - Idiomark files created: N/A

@@ -76,4 +76,4 @@ This adapter uses the AT Protocol (XRPC):
 
 ## License
 
-MIT
+BUSL 1.1

@@ -65,4 +65,4 @@ Threads API has rate limits:
 
 ## License
 
-MIT
+BUSL 1.1

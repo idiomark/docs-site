@@ -210,7 +210,7 @@ When contributing to gaming adapters:
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## See Also
 

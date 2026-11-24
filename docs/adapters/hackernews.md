@@ -54,4 +54,4 @@ console.log('Interests:', result.personalitySignals?.interests)
 
 ## License
 
-MIT
+BUSL 1.1

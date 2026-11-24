@@ -92,4 +92,4 @@ See the usage examples above for the main API methods.
 
 ## License
 
-MIT
+BUSL 1.1

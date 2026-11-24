@@ -21,7 +21,7 @@ We're excited to have you join the Idiomark team! This guide will help you get u
 
 ### What is Idiomark?
 
-Idiomark (Idiomark) is an open standard for representing human personality and communication style for AI applications. Think of it as:
+Idiomark is an open standard for representing human personality and communication style for AI applications. Think of it as:
 
 - **"OAuth for personality"** - A standard way to represent personality
 - **"RSS for personality feeds"** - Portable personality profiles

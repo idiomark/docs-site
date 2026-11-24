@@ -290,7 +290,7 @@ Contributions are welcome! Please see the main Idiomark repository for guideline
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Links
 

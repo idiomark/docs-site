@@ -523,7 +523,7 @@ Please see the main Idiomark repository for contribution guidelines.
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Links
 

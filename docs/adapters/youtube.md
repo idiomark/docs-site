@@ -67,4 +67,4 @@ const { rawContent, metadata } = await adapter.extractRawText({ limit: 100 })
 
 ## License
 
-MIT
+BUSL 1.1

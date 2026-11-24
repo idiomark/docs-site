@@ -108,4 +108,4 @@ The Xbox adapter requires an OAuth 2.0 access token. For production use:
 
 ## License
 
-MIT
+BUSL 1.1

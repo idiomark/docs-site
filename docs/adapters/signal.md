@@ -364,7 +364,7 @@ If no messages are returned, check:
 
 ## License
 
-MIT License - See LICENSE file for details
+BUSL 1.1 - See LICENSE file for details
 
 ## Contributing
 

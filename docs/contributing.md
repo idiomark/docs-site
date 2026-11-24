@@ -142,4 +142,4 @@ Top contributors are recognized in the [Hall of Fame](https://idiomark.org/hall-
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+By contributing, you agree that your contributions will be licensed under the Business Source License 1.1.

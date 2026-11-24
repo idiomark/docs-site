@@ -217,4 +217,4 @@ To add a new adapter template:
 
 ## License
 
-MIT
+BUSL 1.1

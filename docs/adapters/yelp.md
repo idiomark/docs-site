@@ -23,4 +23,4 @@ const result = await adapter.getStructuredOutput({ limit: 50 })
 
 ## License
 
-MIT
+BUSL 1.1

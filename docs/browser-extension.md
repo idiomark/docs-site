@@ -284,4 +284,4 @@ We welcome contributions! See:
 
 ## License
 
-MIT © 2025 Idiomark Contributors
+BUSL 1.1 © 2025 Idiomark Contributors

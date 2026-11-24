@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-Idiomark-Fun V0 is a lightweight, stateless web application that generates personality profiles from public GitHub and Twitter data. Designed as a viral on-ramp to the Personal Context Protocol (Idiomark) ecosystem, it provides immediate value through Silly Tavern-compatible character card exports while showcasing the power of the underlying Idiomark infrastructure.
+Idiomark-Fun V0 is a lightweight, stateless web application that generates personality profiles from public GitHub and Twitter data. Designed as a viral on-ramp to the Idiomark ecosystem, it provides immediate value through Silly Tavern-compatible character card exports while showcasing the power of the underlying Idiomark infrastructure.
 
 **Key characteristics:**
 
@@ -24,7 +24,7 @@ Idiomark-Fun V0 is a lightweight, stateless web application that generates perso
 
 ### The Challenge
 
-The Personal Context Protocol (Idiomark) represents a powerful, extensible format for capturing and sharing personality profiles. However, several barriers exist to mainstream adoption:
+Idiomark represents a powerful, extensible format for capturing and sharing personality profiles. However, several barriers exist to mainstream adoption:
 
 1. **Complexity perception** - Technical protocols feel intimidating to casual users
 2. **Lack of immediate value** - "Install this CLI tool" has weak virality
@@ -556,4 +556,4 @@ By prioritizing **the file over the service**, we build toward a future where Id
 **Document Version:** 0.1.0
 **Last Updated:** 2026-02-14
 **Authors:** Idiomark Contributors
-**License:** MIT
+**License:** BUSL 1.1

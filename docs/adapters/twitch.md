@@ -49,4 +49,4 @@ const result = await adapter.extractData({ limit: 100 })
 
 ## License
 
-MIT
+BUSL 1.1

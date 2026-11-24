@@ -149,4 +149,4 @@ console.log(`Social vs Solo: ${(socialVsSolo * 100).toFixed(0)}%`)
 
 ## License
 
-MIT
+BUSL 1.1

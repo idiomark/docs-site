@@ -180,4 +180,4 @@ console.log(`Teamwork Score: ${(teamwork * 100).toFixed(0)}%`);
 
 ## License
 
-MIT
+BUSL 1.1

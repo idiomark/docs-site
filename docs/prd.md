@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-**Idiomark (Idiomark)** is an open protocol for extracting, structuring, and standardizing human personality and communication style for AI applications. It positions itself as the "missing standard" for the post-inference personality layer—a market gap as AI inference becomes commoditized.
+**Idiomark** is an open protocol for extracting, structuring, and standardizing human personality and communication style for AI applications. It positions itself as the "missing standard" for the post-inference personality layer—a market gap as AI inference becomes commoditized.
 
 ### Vision Statement
 

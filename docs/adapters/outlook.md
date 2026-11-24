@@ -480,7 +480,7 @@ console.log(`Task completion rate: ${rate.toFixed(1)}%`)
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Contributing
 

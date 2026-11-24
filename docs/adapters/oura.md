@@ -112,7 +112,7 @@ The Oura adapter provides insights into:
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Links
 

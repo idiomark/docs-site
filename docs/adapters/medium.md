@@ -258,7 +258,7 @@ Implements the `PlatformAdapter` interface from `@idiomark/core`.
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Links
 

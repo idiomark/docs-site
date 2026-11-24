@@ -112,4 +112,4 @@ The adapter extracts the following personality signals:
 
 ## License
 
-MIT
+BUSL 1.1

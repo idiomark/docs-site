@@ -100,4 +100,4 @@ const adapter = new GitLabAdapter({
 
 ## License
 
-MIT
+BUSL 1.1

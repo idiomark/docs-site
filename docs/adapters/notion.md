@@ -120,7 +120,7 @@ The adapter extracts text from:
 
 ## License
 
-MIT
+BUSL 1.1
 
 ## Links
 

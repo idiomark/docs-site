@@ -6,7 +6,7 @@
 
 ## Abstract
 
-The **Idiomark (Idiomark)** defines a standardized format for representing human personality and communication style for AI applications. This specification covers:
+The **Idiomark** defines a standardized format for representing human personality and communication style for AI applications. This specification covers:
 
 1. Data extraction from social platforms
 2. Personality analysis and quantification

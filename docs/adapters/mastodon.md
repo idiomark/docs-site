@@ -78,4 +78,4 @@ This adapter works with any Mastodon-compatible instance:
 
 ## License
 
-MIT
+BUSL 1.1

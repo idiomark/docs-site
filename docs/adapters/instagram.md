@@ -167,4 +167,4 @@ The adapter handles:
 
 ## License
 
-MIT
+BUSL 1.1
