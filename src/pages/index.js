@@ -43,7 +43,7 @@ import { Idiomark } from '@idiomark/core'`;
           <div className={styles.heroTagline}>
             <span className={styles.heroTag}>v1.0 Stable</span>
             <span className={styles.heroDivider}>·</span>
-            <span className={styles.heroTag}>MIT License</span>
+            <span className={styles.heroTag}>BUSL 1.1</span>
           </div>
 
           <Heading as="h1" className={styles.heroTitle}>
@@ -126,7 +126,7 @@ function StatSection() {
           <Stat number="20+" label="Platform Adapters" />
           <Stat number="100%" label="TypeScript" />
           <Stat number="V1+V2" label="Stable + Beta" />
-          <Stat number="MIT" label="Open Source" />
+          <Stat number="BUSL" label="Source-Available" />
         </div>
       </div>
     </section>
