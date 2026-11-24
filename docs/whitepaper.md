@@ -30,7 +30,7 @@ This document outlines the technical specification, architecture, implementation
 7. [Implementation Patterns](#7-implementation-patterns)
 8. [Security and Privacy](#8-security-and-privacy)
 9. [Use Cases](#9-use-cases)
-10. [Roadmap](#10-roadmap)
+10. [Roadmap](#10-roadmap-toward-universal-personality-capture)
 11. [Conclusion](#11-conclusion)
 
 ---

@@ -6,7 +6,7 @@ Documentation for Idiomark Cloud - self-sovereign identity infrastructure.
 
 | Document | Purpose | Audience |
 |----------|---------|----------|
-| [README.md](./README.md) | User guide and feature overview | End users |
+| [user-guide.md](./user-guide.md) | User guide and feature overview | End users |
 | [API.md](./API.md) | API integration guide | Developers |
 | [DEVELOPER.md](./DEVELOPER.md) | Technical implementation guide | Contributors |
 | [SECURITY.md](./SECURITY.md) | Security measures and practices | Security team, users |
@@ -15,9 +15,9 @@ Documentation for Idiomark Cloud - self-sovereign identity infrastructure.
 ## Quick Links
 
 ### For Users
-- [Getting Started](./README.md#getting-started)
-- [Profile Management](./README.md#profile-page)
-- [Account Security](./README.md#account-page)
+- [Getting Started](./user-guide.md#getting-started)
+- [Profile Management](./user-guide.md#profile-page)
+- [Account Security](./user-guide.md#account-page)
 - [Security Tips](./SECURITY.md#security-recommendations-for-users)
 
 ### For Developers

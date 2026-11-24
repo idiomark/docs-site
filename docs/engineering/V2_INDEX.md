@@ -22,7 +22,7 @@ This directory contains comprehensive documentation for Idiomark V2 experimental
 | Document                      | Description            | Audience              |
 | ----------------------------- | ---------------------- | --------------------- |
 | [V2_USAGE.md](../v2-usage.md) | How to use V2 features | End users, developers |
-| [FAQ](../faq.md#v2-questions) | Common V2 questions    | All users             |
+| FAQ                           | Common V2 questions    | All users             |
 
 ### For Developers
 

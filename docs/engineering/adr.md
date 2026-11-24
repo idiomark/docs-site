@@ -148,7 +148,7 @@ packages:
 ### Related Decisions
 
 - [ADR-012](#adr-012): Turbo for build orchestration
-- [ADR-013](#adr-013): Changesets for versioning
+- ADR-013: Changesets for versioning (not yet written)
 
 ### References
 
