@@ -2,44 +2,44 @@
 sidebar_position: 3
 ---
 
-# Installation
+# 安装
 
-Get Idiomark up and running on your machine.
-
----
-
-## Prerequisites
-
-- **Node.js** 20.0 or above
-- **pnpm**, **npm**, or **yarn**
+在你的机器上安装并运行 Idiomark。
 
 ---
 
-## Install the CLI
+## 前置要求
 
-### Global Installation (Recommended)
+- **Node.js** 20.0 或更高版本
+- **pnpm**、**npm** 或 **yarn**
 
-Install the Idiomark CLI globally to use the `idiomark` command anywhere:
+---
+
+## 安装 CLI
+
+### 全局安装（推荐）
+
+全局安装 Idiomark CLI，即可在任意位置使用 `idiomark` 命令：
 
 ```bash npm2yarn
 npm install -g @idiomark/cli
 ```
 
-Verify installation:
+验证安装：
 
 ```bash
 idiomark --version
 ```
 
-### Project Installation
+### 项目内安装
 
-Install as a project dependency:
+作为项目依赖安装：
 
 ```bash npm2yarn
 npm install @idiomark/cli
 ```
 
-Then run with:
+然后通过以下方式运行：
 
 ```bash
 npx idiomark --version
@@ -47,9 +47,9 @@ npx idiomark --version
 
 ---
 
-## Install the Core SDK
+## 安装核心 SDK
 
-For programmatic usage, install the core package:
+如需编程方式使用，请安装核心包：
 
 ```bash npm2yarn
 npm install @idiomark/core
@@ -57,16 +57,16 @@ npm install @idiomark/core
 
 ---
 
-## Adapter Packages
+## 适配器包
 
-Idiomark uses adapters to extract personality from different platforms. Install them as needed:
+Idiomark 使用适配器从不同平台提取个性。按需安装：
 
-| Adapter | Package | Description |
-|---------|---------|-------------|
-| Twitter | `@idiomark/adapter-twitter` | Extract from tweets |
-| GitHub | `@idiomark/adapter-github` | Extract from issues, PRs, comments |
-| Reddit | `@idiomark/adapter-reddit` | Extract from posts and comments |
-| Custom | See [Adapters Guide](adapters.md) | Build your own |
+| 适配器 | 包名 | 说明 |
+|--------|------|------|
+| Twitter | `@idiomark/adapter-twitter` | 从推文中提取 |
+| GitHub | `@idiomark/adapter-github` | 从 issue、PR、评论中提取 |
+| Reddit | `@idiomark/adapter-reddit` | 从帖子和评论中提取 |
+| 自定义 | 参见[适配器指南](adapters-guide.md) | 构建你自己的适配器 |
 
 ```bash npm2yarn
 npm install @idiomark/adapter-twitter @idiomark/adapter-github
@@ -74,29 +74,29 @@ npm install @idiomark/adapter-twitter @idiomark/adapter-github
 
 ---
 
-## Next Steps
+## 后续步骤
 
-- [Quick Start Guide](quickstart.md) - Your first personality extraction
-- [CLI Reference](cli.md) - All CLI commands
-- [SDK Guide](sdk.md) - Programmatic usage
-- [Adapters](adapters.md) - Building custom adapters
+- [快速上手指南](quickstart.md) - 你的第一次个性提取
+- [CLI 参考](cli.md) - 全部 CLI 命令
+- [SDK 指南](sdk.md) - 编程方式使用
+- [适配器](adapters-guide.md) - 构建自定义适配器
 
 ---
 
-## Troubleshooting
+## 故障排查 {#troubleshooting}
 
 ### `idiomark: command not found`
 
-1. Make sure you installed globally: `npm install -g @idiomark/cli`
-2. Check your npm global bin directory is in your PATH
-3. Try `npx @idiomark/cli --version` to test without installation
+1. 确认你已全局安装：`npm install -g @idiomark/cli`
+2. 检查 npm 全局 bin 目录是否在 PATH 中
+3. 尝试 `npx @idiomark/cli --version` 在不安装的情况下测试
 
-### Permission Errors
+### 权限错误
 
-On Unix systems, you may need `sudo` for global installs:
+在 Unix 系统上，全局安装可能需要 `sudo`：
 
 ```bash
 sudo npm install -g @idiomark/cli
 ```
 
-Or use a node version manager like `nvm` or `fnm` to avoid sudo.
+或者使用 `nvm`、`fnm` 等 node 版本管理器来避免 sudo。
