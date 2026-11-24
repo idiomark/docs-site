@@ -345,9 +345,8 @@ We're building Idiomark to be **the missing internet identity layer**.
 
 **Want to join us?**
 
-- **GitHub:** [github.com/your-org/idiomark](https://github.com/your-org/idiomark)
-- **Discussions:** [github.com/your-org/idiomark/discussions](https://github.com/your-org/idiomark/discussions)
-- **Twitter:** [@idiomark](https://twitter.com/idiomark)
+- **GitHub:** [github.com/idiomark/idiomarkengine](https://github.com/idiomark/idiomarkengine)
+- **Discussions:** [github.com/idiomark/idiomarkengine/discussions](https://github.com/idiomark/idiomarkengine/discussions)
 
 ---
 

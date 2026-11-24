@@ -198,7 +198,7 @@ We're looking for:
 - **Gaming studios** to pilot cross-platform identity features
 - **Gamers** to try the early tools and share feedback
 
-Join the conversation: [GitHub Discussions](https://github.com/your-org/idiomark/discussions)
+Join the conversation: [GitHub Discussions](https://github.com/idiomark/idiomarkengine/discussions)
 
 ---
 

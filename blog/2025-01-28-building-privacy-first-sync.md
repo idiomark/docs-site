@@ -343,7 +343,7 @@ const resolved = await client.resolveConflict(local, remote, {
 The sync protocol is open source. Self-host if you want:
 
 ```bash
-git clone https://github.com/your-org/idiomark
+git clone https://github.com/idiomark/idiomarkengine
 cd packages/sync
 docker-compose up
 ```
@@ -354,7 +354,7 @@ docker-compose up
 
 - **Spec:** [Idiomark Sync Protocol](/sync)
 - **Security:** [Security Whitepaper](/whitepaper)
-- **GitHub:** [Source Code](https://github.com/your-org/idiomark)
+- **GitHub:** [Source Code](https://github.com/idiomark/idiomarkengine)
 
 ---
 

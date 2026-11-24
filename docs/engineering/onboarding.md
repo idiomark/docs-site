@@ -73,7 +73,7 @@ npm install -g pnpm
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/idiomark.git
+git clone https://github.com/idiomark/idiomarkengine.git
 cd idiomark
 
 # Install dependencies
@@ -324,7 +324,7 @@ pnpm dev
 
 ```bash
 # Find issues tagged as good first issue
-# Visit: https://github.com/your-org/idiomark/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
+# Visit: https://github.com/idiomark/idiomarkengine/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
 
 # Or check bounties for paid work
 cat bounties.yaml | grep -A 5 'status: open' | head -20
@@ -505,9 +505,9 @@ gh pr create --title "Fix #123: Add feature X" --body "Fixes #123"
 
 | Tool                   | Purpose             | Link                                                 |
 | ---------------------- | ------------------- | ---------------------------------------------------- |
-| **GitHub**             | Code hosting        | https://github.com/your-org/idiomark             |
-| **GitHub Issues**      | Issue tracking      | https://github.com/your-org/idiomark/issues      |
-| **GitHub Discussions** | Q&A, discussions    | https://github.com/your-org/idiomark/discussions |
+| **GitHub**             | Code hosting        | https://github.com/idiomark/idiomarkengine             |
+| **GitHub Issues**      | Issue tracking      | https://github.com/idiomark/idiomarkengine/issues      |
+| **GitHub Discussions** | Q&A, discussions    | https://github.com/idiomark/idiomarkengine/discussions |
 | **Slack**              | Daily communication | [your-org].slack.com                                 |
 | **Notion**             | Documentation       | https://notion.so/idiomark                       |
 | **Figma**              | Design mockups      | https://figma.com/file/idiomark                  |

@@ -527,7 +527,7 @@ BUSL 1.1
 
 ## Links
 
-- [Idiomark](https://github.com/your-org/idiomark)
+- [Idiomark](https://github.com/idiomark/idiomarkengine)
 - [WhatsApp Export Guide](https://faq.whatsapp.com/general/how-to-save-and-export-your-chat-history/)
 - [whatsapp-web.js](https://github.com/pedroslopez/whatsapp-web.js) (Future integration)
 

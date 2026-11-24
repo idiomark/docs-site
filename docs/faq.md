@@ -322,7 +322,7 @@ print(result.response)
 Yes. The Idiomark Inference API is available for production use:
 
 ```bash
-curl -X POST https://api.idiomark.protocol/v1/generate \
+curl -X POST https://api.idiomark.org/v1/generate \
   -H "Authorization: Bearer $IDIOMARK_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{

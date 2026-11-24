@@ -294,5 +294,5 @@ BUSL 1.1
 
 ## Links
 
-- [Idiomark](https://github.com/your-org/idiomark)
+- [Idiomark](https://github.com/idiomark/idiomarkengine)
 - [GitHub REST API Documentation](https://docs.github.com/en/rest)

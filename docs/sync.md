@@ -52,7 +52,7 @@ server.on("file:created", (data) => {
 import { SyncClient } from "@idiomark/sync";
 
 const client = new SyncClient({
-  url: "wss://api.idiomark.protocol/sync",
+  url: "wss://api.idiomark.org/sync",
   token: userToken,
   autoReconnect: true,
   heartbeatInterval: 30000,

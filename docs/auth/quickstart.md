@@ -27,7 +27,7 @@ The Idiomark implements a **custom authentication and encryption system** with t
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/your-org/idiomark.git
+git clone https://github.com/idiomark/idiomarkengine.git
 cd idiomark
 pnpm install
 ```
@@ -561,7 +561,7 @@ console.log('IV length:', ivBuffer.length) // Should be 12
 
 ## Support
 
-- 📧 **Issues:** [GitHub Issues](https://github.com/your-org/idiomark/issues)
+- 📧 **Issues:** [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)
 - 💬 **Discord:** `#idiomark` channel
 - 📧 **Email:** dev@pcol.org
 

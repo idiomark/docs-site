@@ -95,13 +95,13 @@ new IdiomarkSDK(config?: IdiomarkConfig)
 
 ```typescript
 interface IdiomarkConfig {
-  /** Storage API base URL (default: https://api.idiomark.protocol/storage) */
+  /** Storage API base URL (default: https://api.idiomark.org/storage) */
   baseURL?: string
 
   /** Inference API base URL (default: derived from baseURL) */
   inferenceURL?: string
 
-  /** Sync WebSocket URL (default: wss://api.idiomark.protocol/ws) */
+  /** Sync WebSocket URL (default: wss://api.idiomark.org/ws) */
   syncURL?: string
 
   /** API key for authentication (or set IDIOMARK_API_KEY env var) */
@@ -360,7 +360,7 @@ Low-level storage operations. Access via SDK or instantiate directly.
 import { Storage } from '@idiomark/sdk'
 
 const storage = new Storage({
-  baseURL: 'https://api.idiomark.protocol/storage',
+  baseURL: 'https://api.idiomark.org/storage',
   apiKey: 'your-key',
   enableCache: true,
   timeout: 30000,
@@ -419,7 +419,7 @@ Real-time WebSocket synchronization.
 import { Sync } from '@idiomark/sdk'
 
 const sync = new Sync({
-  serverURL: 'wss://api.idiomark.protocol/ws',
+  serverURL: 'wss://api.idiomark.org/ws',
   token: 'your-api-key',
   reconnect: true,
   heartbeatInterval: 60000,
@@ -479,7 +479,7 @@ AI inference with personality injection.
 import { Inference } from '@idiomark/sdk'
 
 const inference = new Inference({
-  baseURL: 'https://api.idiomark.protocol/inference',
+  baseURL: 'https://api.idiomark.org/inference',
   apiKey: 'your-key',
   enableCache: true,
   timeout: 30000,
@@ -583,7 +583,7 @@ import { IdiomarkClient } from '@idiomark/sdk'
 // @deprecated - Use IdiomarkSDK instead
 const client = new IdiomarkClient({
   apiKey: process.env.IDIOMARK_API_KEY,
-  baseUrl: 'https://api.idiomark.protocol',
+  baseUrl: 'https://api.idiomark.org',
   model: 'gpt-4'
 })
 
@@ -1503,7 +1503,7 @@ const sdk = new IdiomarkSDK({
 
 // List available models
 const inference = new Inference({
-  baseURL: 'https://api.idiomark.protocol/inference',
+  baseURL: 'https://api.idiomark.org/inference',
   apiKey: process.env.IDIOMARK_API_KEY
 })
 

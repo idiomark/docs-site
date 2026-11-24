@@ -423,7 +423,7 @@ BUSL 1.1
 ## Support
 
 For issues and questions:
-- GitHub Issues: [idiomark](https://github.com/your-org/idiomark)
+- GitHub Issues: [idiomark](https://github.com/idiomark/idiomarkengine)
 - Documentation: See `/packages/adapters/tiktok/docs`
 
 ## Changelog

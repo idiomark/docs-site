@@ -4,6 +4,13 @@
 > **Maintainer**: Operations Team
 > **On-Call**: @idiomark-on-call
 
+:::note Planned tooling
+
+The `idiomark-ops` operational CLI described on this page is **planned, not yet released**. Commands below document the target interface.
+
+:::
+
+
 ## Table of Contents
 
 1. [Overview](#overview)

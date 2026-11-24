@@ -377,4 +377,4 @@ Contributions are welcome! Please read the contributing guidelines before submit
 
 ## Support
 
-For issues, questions, or contributions, please visit the [Idiomark repository](https://github.com/your-org/idiomark).
+For issues, questions, or contributions, please visit the [Idiomark repository](https://github.com/idiomark/idiomarkengine).

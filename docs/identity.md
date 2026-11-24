@@ -167,7 +167,7 @@ const didDocument = createDIDDocument(keyPair);
 //   assertionMethod: ['did:idiomark:abc123...#keys-abc'],
 //   service: [{
 //     type: 'IdiomarkIdentityService',
-//     serviceEndpoint: 'https://api.idiomark.protocol/identity/abc'
+//     serviceEndpoint: 'https://api.idiomark.org/identity/abc'
 //   }]
 // }
 ```

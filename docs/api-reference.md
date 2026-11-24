@@ -19,7 +19,7 @@ Cloud storage endpoints for Idiomark files.
 ### Base URL
 
 ```
-https://api.idiomark.protocol/storage
+https://api.idiomark.org/storage
 ```
 
 ### Authentication
@@ -204,7 +204,7 @@ Real-time synchronization using WebSockets.
 ### Server URL
 
 ```
-wss://api.idiomark.protocol/sync
+wss://api.idiomark.org/sync
 ```
 
 ### Authentication
@@ -212,7 +212,7 @@ wss://api.idiomark.protocol/sync
 Connect with token in URL or as first message:
 
 ```
-wss://api.idiomark.protocol/sync?token=YOUR_TOKEN
+wss://api.idiomark.org/sync?token=YOUR_TOKEN
 ```
 
 ### Client → Server Messages
@@ -405,7 +405,7 @@ Identity verification with zero-knowledge proofs.
 ### Base URL
 
 ```
-https://api.idiomark.protocol/identity
+https://api.idiomark.org/identity
 ```
 
 ### Endpoints
@@ -608,7 +608,7 @@ Team collaboration and access control.
 ### Base URL
 
 ```
-https://api.idiomark.protocol/teams
+https://api.idiomark.org/teams
 ```
 
 ### Endpoints
@@ -936,7 +936,7 @@ Generate personality-powered responses.
 ### Base URL
 
 ```
-https://api.idiomark.protocol/inference
+https://api.idiomark.org/inference
 ```
 
 ### Endpoints

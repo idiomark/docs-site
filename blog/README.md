@@ -58,9 +58,7 @@ Research articles, tutorials, and updates from the Idiomark team.
 
 Stay updated with the latest from Idiomark:
 
-- **GitHub:** [github.com/your-org/idiomark](https://github.com/your-org/idiomark)
-- **Twitter:** [@idiomark](https://twitter.com/idiomark)
-- **YouTube:** [@idiomark](https://youtube.com/@idiomark)
+- **GitHub:** [github.com/idiomark/idiomarkengine](https://github.com/idiomark/idiomarkengine)
 - **RSS:** feed.xml (coming soon)
 
 ---

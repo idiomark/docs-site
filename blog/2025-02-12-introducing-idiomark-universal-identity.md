@@ -117,7 +117,7 @@ idiomark extract --twitter --github -o my-personality.idiomark.json
 idiomark chat my-personality.idiomark.json
 ```
 
-Or visit [github.com/your-org/idiomark](https://github.com/your-org/idiomark)
+Or visit [github.com/idiomark/idiomarkengine](https://github.com/idiomark/idiomarkengine)
 
 ---
 
@@ -133,4 +133,4 @@ Or visit [github.com/your-org/idiomark](https://github.com/your-org/idiomark)
 
 **Built with ❤️ by people who think the internet should know you — not just your data.**
 
-[GitHub](https://github.com/your-org/idiomark) • [Twitter](https://twitter.com/idiomark) • [YouTube](https://youtube.com/@idiomark)
+[GitHub](https://github.com/idiomark/idiomarkengine)

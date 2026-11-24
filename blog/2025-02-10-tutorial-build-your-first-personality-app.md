@@ -415,12 +415,11 @@ docker run -p 3000:3000 -e AI_API_KEY=your_key idiomark-app
 
 ### Join the Community
 
-- **GitHub:** [github.com/your-org/idiomark](https://github.com/your-org/idiomark)
-- **Discussions:** [github.com/your-org/idiomark/discussions](https://github.com/your-org/idiomark/discussions)
-- **Twitter:** [@idiomark](https://twitter.com/idiomark)
+- **GitHub:** [github.com/idiomark/idiomarkengine](https://github.com/idiomark/idiomarkengine)
+- **Discussions:** [github.com/idiomark/idiomarkengine/discussions](https://github.com/idiomark/idiomarkengine/discussions)
 
 ---
 
 **Happy building!**
 
-*Found this tutorial helpful? Star us on [GitHub](https://github.com/your-org/idiomark) and share your projects!*
+*Found this tutorial helpful? Star us on [GitHub](https://github.com/idiomark/idiomarkengine) and share your projects!*

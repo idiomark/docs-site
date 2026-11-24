@@ -135,7 +135,7 @@ But the vision is broader:
 
 This is the beginning. We're building:
 
-- **Open source protocol** — [GitHub](https://github.com/your-org/idiomark)
+- **Open source protocol** — [GitHub](https://github.com/idiomark/idiomarkengine)
 - **Developer tools** — CLI, SDKs, and documentation
 - **Community adapters** — bounty program for platform integrations
 - **Cloud services** — encrypted sync and verification (coming soon)

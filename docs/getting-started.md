@@ -170,7 +170,7 @@ console.log(response.content)
 ```bash
 # Configure API
 idiomark config set apiKey your-api-key
-idiomark config set baseURL https://api.idiomark.protocol
+idiomark config set baseURL https://api.idiomark.org
 
 # Upload your personality
 idiomark push your-profile.idiomark
@@ -237,7 +237,6 @@ val response = IdiomarkSDK.respond(
 
 - 🔗 **Examples**: Browse [examples/](examples/) directory
 - 🌐 **Community**: Join our [Discord](https://discord.gg/idiomark)
-- 🐦 **Twitter**: Follow [@idiomark_protocol](https://twitter.com/idiomark_protocol)
 
 ### Build
 

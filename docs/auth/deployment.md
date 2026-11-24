@@ -100,7 +100,7 @@ openssl rand -base64 24
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/your-org/idiomark.git
+git clone https://github.com/idiomark/idiomarkengine.git
 cd idiomark
 ```
 

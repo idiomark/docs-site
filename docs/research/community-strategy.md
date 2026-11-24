@@ -161,7 +161,6 @@ We are not desperate for engagement. We are building real infrastructure.
 
 Support: GitHub Issues
 Discussions: GitHub Discussions
-Updates: youtube.com/@idiomark
 Contributing: CONTRIBUTING.md
 ```
 
@@ -264,10 +263,10 @@ For anyone asking "Why no Discord?":
 
 > We're an async-first team. All technical discussion happens on GitHub where it's searchable, referenceable, and permanent.
 >
-> - **Bugs & Features:** [GitHub Issues](https://github.com/your-org/idiomark/issues)
-> - **Discussions:** [GitHub Discussions](https://github.com/your-org/idiomark/discussions)
+> - **Bugs & Features:** [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)
+> - **Discussions:** [GitHub Discussions](https://github.com/idiomark/idiomarkengine/discussions)
 > - **Show Your Work:** Tag us or use #IdiomarkProtocol
-> - **Updates:** Follow [@idiomark](https://twitter.com/idiomark)
+> - **Updates:** via the project website
 >
 > We'll launch Discord when the community demonstrates a need for real-time chat. Until then: code speaks louder than chat.
 

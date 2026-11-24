@@ -227,8 +227,8 @@ The Android SDK uses a singleton pattern with default configuration:
 
 ```kotlin
 // Configuration is handled internally with these defaults:
-// - baseURL: "https://api.idiomark.protocol/storage"
-// - syncURL: "wss://api.idiomark.protocol/ws"
+// - baseURL: "https://api.idiomark.org/storage"
+// - syncURL: "wss://api.idiomark.org/ws"
 // - enableSync: true
 // - enableEncryption: true
 // - timeout: 30000ms
@@ -242,7 +242,7 @@ The iOS SDK uses a shared instance with configurable options:
 
 ```swift
 let config = IdiomarkConfig(
-    baseURL: "https://api.idiomark.protocol",
+    baseURL: "https://api.idiomark.org",
     apiKey: "your-api-key",
     storagePath: FileManager.default.urls(
         for: .documentDirectory,

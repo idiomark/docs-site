@@ -1,6 +1,13 @@
 # Idiomark - Performance Characteristics
 
 > **Last Updated**: 2026-02-11
+
+:::note Planned tooling
+
+The `idiomark-ops` operational CLI described on this page is **planned, not yet released**. Commands below document the target interface.
+
+:::
+
 > **Maintainer**: Performance Team
 
 ## Table of Contents

@@ -611,7 +611,7 @@ When using cloud LLMs, you will be warned before data is sent. Only proceed if y
 |---------|----------|----------|-------|
 | **Purpose** | Personality context | Code context | Personality engine |
 | **Data Extraction** | 43+ platforms | Codebases | Manual config |
-| **Open Source** | Yes (BUSL 1.1) | Yes (BUSL 1.1) | Yes (BUSL 1.1) |
+| **Source-Available** | Yes (BUSL 1.1) | Yes (BUSL 1.1) | Yes (BUSL 1.1) |
 | **MCP Server** | Yes | Yes | Yes |
 | **Local LLM** | Yes | No | Yes |
 | **User's API Key** | Yes | No | No |

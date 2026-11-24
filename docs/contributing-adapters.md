@@ -80,7 +80,7 @@ ls packages/adapters/
 
 ### Browse Open Adapter Requests
 
-See [GitHub Issues](https://github.com/your-org/idiomark/issues?q=label%3Aadapter-request) with the `adapter-request` label.
+See [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues?q=label%3Aadapter-request) with the `adapter-request` label.
 
 ### Check Bounties
 

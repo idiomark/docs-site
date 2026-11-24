@@ -248,7 +248,6 @@ As the project matures, we plan to transition to:
 
 - **GitHub**: [github.com/idiomark](https://github.com/idiomark)
 - **Discord**: [coming soon]
-- **Twitter**: [@idiomark_protocol](https://twitter.com/idiomark_protocol)
 - **Blog**: [blog.idiomark.org](https://blog.idiomark.org)
 
 ---
