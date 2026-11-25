@@ -20,7 +20,6 @@ Requires Node.js >= 20.
 - `src/` — custom pages, components, and styles
 - `static/` — images, favicons, and other static assets
 - `sidebars.js` — navigation structure
-- `i18n/` — preserved translation workspace (disabled in config until content stabilizes)
 
 ## Deployment
 
