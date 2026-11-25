@@ -57,29 +57,11 @@ npm install @idiomark/core
 
 ---
 
-## Adapter Packages
-
-Idiomark uses adapters to extract personality from different platforms. Install them as needed:
-
-| Adapter | Package | Description |
-|---------|---------|-------------|
-| Twitter | `@idiomark/adapter-twitter` | Extract from tweets |
-| GitHub | `@idiomark/adapter-github` | Extract from issues, PRs, comments |
-| Reddit | `@idiomark/adapter-reddit` | Extract from posts and comments |
-| Custom | See [Adapters Guide](adapters-guide.md) | Build your own |
-
-```bash npm2yarn
-npm install @idiomark/adapter-twitter @idiomark/adapter-github
-```
-
----
-
 ## Next Steps
 
 - [Quick Start Guide](quickstart.md) - Your first personality extraction
 - [CLI Reference](cli.md) - All CLI commands
 - [SDK Guide](sdk.md) - Programmatic usage
-- [Adapters](adapters-guide.md) - Building custom adapters
 
 ---
 

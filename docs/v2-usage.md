@@ -186,7 +186,7 @@ social_dynamics?: {
 
 ```bash
 # Extract with V2 dimensions (experimental)
-idiomark extract --twitter --output me.idiomark.json --experimental
+idiomark extract text --input "your-writing-samples-here" --output me.idiomark.json --experimental
 
 # View what V2 fields were extracted
 idiomark info me.idiomark.json
@@ -493,7 +493,7 @@ A: Track success metrics (user feedback, output quality). When a dimension prove
 
 ## See Also
 
-- [V2 Strategy](./engineering/v2-strategy.md) - Meta-style development strategy
+- [V2 file format notes](./format.md) - How V2 fields fit the file format
 - `types-v2.ts` - V2 type definitions
 - `personality-prompt.ts` - V2 prompt builders
 

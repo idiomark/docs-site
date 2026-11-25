@@ -1,6 +1,6 @@
 # Idiomark Specification v1.0
 
-**Status**: Draft | **Version**: 1.0.0-draft | **Date**: 2026-02-10
+**Status**: Stable | **Version**: 1.0.0 | **Date**: 2026-02-10
 
 ---
 
@@ -8,7 +8,7 @@
 
 The **Idiomark** defines a standardized format for representing human personality and communication style for AI applications. This specification covers:
 
-1. Data extraction from social platforms
+1. Data extraction from user-provided text samples
 2. Personality analysis and quantification
 3. File format specification (.idiomark)
 4. Inference integration patterns
@@ -34,7 +34,7 @@ The **Idiomark** defines a standardized format for representing human personalit
 ### Design Principles
 
 1. **Model Agnostic** - Idiomark works with any AI model (GPT, Claude, Llama, etc.)
-2. **Platform Universal** - Extract from any platform with public/published content
+2. **Source Agnostic** - Extract from any text samples you provide
 3. **Privacy First** - Raw data never leaves user control
 4. **Extensible** - New personality dimensions can be added without breaking compatibility
 5. **Human Readable** - Idiomark files are JSON, readable and debuggable
@@ -45,14 +45,13 @@ The **Idiomark** defines a standardized format for representing human personalit
 ┌─────────────────────────────────────────────────────────────┐
 │                        USER LAYER                            │
 ├─────────────────────────────────────────────────────────────┤
-│  Twitter │ GitHub │ Reddit │ LinkedIn │ Mastodon │ ...     │
+│  Writing samples: emails, posts, chat logs, documents, ... │
 └─────────────────────────────────────────────────────────────┘
                             ↓
 ┌─────────────────────────────────────────────────────────────┐
 │                     Idiomark EXTRACTOR                           │
 ├─────────────────────────────────────────────────────────────┤
-│  • OAuth authentication                                      │
-│  • Data fetching (posts, comments, reactions)                │
+│  • Text ingestion (user-provided samples)                    │
 │  • Normalization to intermediate format                     │
 └─────────────────────────────────────────────────────────────┘
                             ↓
@@ -85,8 +84,8 @@ The **Idiomark** defines a standardized format for representing human personalit
 | Term | Definition |
 |------|------------|
 | **Entity** | The person, brand, or character being represented |
-| **Source** | A platform or service where the entity has published content (Twitter, GitHub, etc.) |
-| **Extraction** | The process of fetching data from sources |
+| **Source** | A body of text samples provided by the user (posts, emails, documents, etc.) |
+| **Extraction** | The process of analyzing text samples to produce personality metrics |
 | **Analysis** | The process of converting raw data into personality metrics |
 | **Blueprint** | The structured personality output in Idiomark format |
 | **Injection** | Applying a Idiomark blueprint to an AI inference call |
@@ -109,7 +108,7 @@ A `.idiomark` file is a JSON document with the following structure:
     "entity": {
       "name": "Optional Entity Name",
       "type": "human|brand|bot|fictional",
-      "sources": ["twitter", "github", "reddit"]
+      "sources": ["text-samples"]
     },
     "extraction": {
       "date": "2026-02-10T00:00:00Z",
@@ -257,16 +256,7 @@ Specific entities and concepts frequently referenced:
 
 ### Supported Sources
 
-| Platform | Data Types | Authentication | Status |
-|----------|------------|----------------|--------|
-| Twitter | Tweets, replies, likes | OAuth 2.0 | ✅ Planned |
-| GitHub | Issues, PRs, comments, repos | OAuth/Token | ✅ Planned |
-| Reddit | Posts, comments, upvotes | OAuth | ✅ Planned |
-| LinkedIn | Posts, comments | OAuth 2.0 | 🔄 Roadmap |
-| Mastodon | Posts, boosts | OAuth 2.0 | 🔄 Roadmap |
-| YouTube | Comments, transcripts | OAuth 2.0 | 🔄 Roadmap |
-| Discord | Messages | Bot Token | 🔄 Roadmap |
-| Generic | RSS, Atom, JSON feeds | N/A | ✅ Planned |
+Extraction works from **text samples you provide**. Any written material the user supplies is valid input: emails, chat logs, social posts you have exported, documents, code comments, and so on. Idiomark does not connect to platform APIs on your behalf — you bring the text, the analyzer does the rest.
 
 ### Extraction Flow
 
@@ -274,16 +264,11 @@ Specific entities and concepts frequently referenced:
 sequenceDiagram
     participant User
     participant Idiomark_CLI
-    participant Source
     participant Analyzer
     participant Output
 
-    User->>Idiomark_CLI: idiomark extract --twitter --github
-    Idiomark_CLI->>Source: OAuth authorization
-    Source-->>Idiomark_CLI: Access token
-    Idiomark_CLI->>Source: Fetch recent content
-    Source-->>Idiomark_CLI: Raw data (posts, comments)
-    Idiomark_CLI->>Analyzer: Normalize and analyze
+    User->>Idiomark_CLI: idiomark extract text --input "samples"
+    Idiomark_CLI->>Analyzer: Normalize and analyze text samples
     Analyzer->>Analyzer: NLP processing
     Analyzer-->>Output: Personality metrics
     Output-->>User: entity.idiomark file
@@ -417,7 +402,7 @@ def evaluate_response_quality(response: str, idiomark_data: dict) -> dict:
 1. **User Consent**: Explicit consent required for extraction
 2. **Data Minimization**: Only collect necessary data
 3. **Right to Deletion**: Users can delete their Idiomark files
-4. **No Raw Storage**: Raw platform data should not be stored permanently
+4. **No Raw Storage**: Raw source text should not be stored permanently
 
 ### File Integrity
 
@@ -426,26 +411,6 @@ def evaluate_response_quality(response: str, idiomark_data: dict) -> dict:
   "algorithm": "sha256",
   "hash": "<hash-of-content>",
   "signed_by": "optional-identity"
-}
-```
-
-### OAuth Scopes
-
-| Platform | Required Scopes |
-|----------|-----------------|
-| Twitter | `tweet.read`, `users.read` |
-| GitHub | `read:org`, `read:user`, `repo` |
-| Reddit | `history`, `read`, `subscribe` |
-
-### Rate Limiting
-
-All extraction must respect platform rate limits:
-
-```javascript
-const RATE_LIMITS = {
-  twitter: { requests: 300, window: '3h' },
-  github: { requests: 5000, window: '1h' },
-  reddit: { requests: 60, window: '1m' }
 }
 ```
 
@@ -461,34 +426,22 @@ The official Idiomark implementation is maintained at:
 github.com/idiomark
 ```
 
-### Creating a Idiomark Extractor
+### Extracting from Text Samples
 
 ```typescript
-import { IdiomarkExtractor, PlatformAdapter } from '@idiomark/sdk'
+import { extractFromTextStrings } from '@idiomark/core'
 
-class TwitterAdapter implements PlatformAdapter {
-  async authenticate(credentials: OAuthCredentials): Promise<string> {
-    // OAuth flow
-  }
+const samples = [
+  'First writing sample...',
+  'Second writing sample...',
+  'Third writing sample...'
+]
 
-  async fetchData(token: string, options: FetchOptions): Promise<RawContent[]> {
-    // Fetch tweets, replies
-  }
-
-  normalize(raw: RawContent): NormalizedContent {
-    // Convert to Idiomark intermediate format
-  }
-}
-
-const extractor = new IdiomarkExtractor()
-extractor.registerAdapter('twitter', new TwitterAdapter())
-
-const idiomarkFile = await extractor.extract({
-  sources: ['twitter', 'github'],
-  options: { sampleSize: 1000 }
+const result = await extractFromTextStrings(samples, {
+  sampleSize: 1000
 })
 
-await idiomarkFile.save('me.idiomark')
+// result contains the personality metrics for file generation
 ```
 
 ### Validating a Idiomark File

@@ -12,37 +12,32 @@ npm install -g @idiomark/cli
 
 ### `idiomark extract`
 
-Extract personality data from connected platforms.
+Extract personality data from text samples you provide.
 
 ```bash
-idiomark extract [options]
+idiomark extract text --input <text-or-file> [options]
 ```
 
 **Options:**
 
 | Flag | Alias | Description | Default |
 |------|-------|-------------|---------|
-| `--twitter` | `-t` | Include Twitter data | - |
-| `--github` | `-g` | Include GitHub data | - |
-| `--reddit` | `-r` | Include Reddit data | - |
+| `--input` | `-i` | Text samples to analyze (inline text or file path) | - |
 | `--output` | `-o` | Output file path | `entity.idiomark` |
-| `--sample-size` | `-s` | Number of posts to analyze | `1000` |
+| `--sample-size` | `-s` | Amount of text to analyze | `1000` |
 | `--verbose` | `-v` | Verbose output | `false` |
 
 **Examples:**
 
 ```bash
-# Extract from Twitter only
-idiomark extract --twitter -o me.idiomark
-
-# Extract from multiple sources
-idiomark extract -t -g -r -o me.idiomark
+# Extract from inline text samples
+idiomark extract text --input "your-writing-samples-here" -o me.idiomark
 
 # Custom sample size
-idiomark extract --github --sample-size 5000 -o me.idiomark
+idiomark extract text --input ./writing-samples.txt --sample-size 5000 -o me.idiomark
 
 # Verbose output for debugging
-idiomark extract -t -v -o me.idiomark
+idiomark extract text --input "samples" -v -o me.idiomark
 ```
 
 **Output:**
@@ -54,9 +49,8 @@ idiomark extract -t -v -o me.idiomark
 
 📊 Extraction Summary:
 ────────────────────────────────────
-  Sources:        twitter, github
-  Posts analyzed: 1000
-  Timeframe:      90 days
+  Sources:        text-samples
+  Sample size:    1000
   Confidence:     87.5%
 ────────────────────────────────────
 
@@ -113,7 +107,7 @@ idiomark validate me.idiomark --strict
   Version:     1.0.0
   Entity ID:   idiomark_abc123
   Created:     2026-02-10T00:00:00Z
-  Sources:     twitter, github
+  Sources:     text-samples
 ────────────────────────────────────
 
 ✅ All checks passed!
@@ -235,7 +229,7 @@ idiomark info me.idiomark
 ────────────────────────────────────
   Name:         Demo Developer
   Type:         human
-  Sources:      github, twitter, reddit
+  Sources:      text-samples
 ────────────────────────────────────
 
 🎭 Personality:
@@ -267,43 +261,6 @@ idiomark info me.idiomark
   ✗ over_engineering (71%)
 ────────────────────────────────────
 ```
-
----
-
-### `idiomark projection-adapter`
-
-Create and manage projection adapters that apply Idiomark personalities to external systems.
-
-```bash
-idiomark projection-adapter <subcommand> [options]
-```
-
-**Subcommands:**
-- `create` - Create a new adapter from a template
-- `validate` - Validate an adapter (TypeScript, imports, schema)
-- `test` - Test an adapter with coverage
-- `list` - List all adapters
-- `info` - Display adapter information
-- `add-tools` - Add tools to an MCP adapter
-- `add-resources` - Add resources to an MCP adapter
-
-**Examples:**
-
-```bash
-# Create an MCP server adapter
-idiomark projection-adapter create my-server --type mcp --personality me.idiomark
-
-# Validate an adapter
-idiomark projection-adapter validate ./my-server
-
-# Test with coverage
-idiomark projection-adapter test ./my-server --coverage
-
-# List all adapters
-idiomark projection-adapter list --type mcp
-```
-
-📖 **Full Documentation:** See [Projectors](./projectors) for complete reference.
 
 ---
 

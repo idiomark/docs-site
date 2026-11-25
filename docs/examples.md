@@ -11,8 +11,8 @@ Practical, copy-pasteable examples for using the Idiomark.
 The fastest way to understand Idiomark is to explore the demo file included with the project.
 
 ```bash
-# Navigate to the examples directory
-cd E:/dev/projects/idiomark/examples
+# Navigate to the examples directory in the repo
+cd examples
 
 # View the demo personality file
 cat demo.idiomark
@@ -29,7 +29,7 @@ cat demo.idiomark
     "entity": {
       "name": "Demo Developer",
       "type": "human",
-      "sources": ["github", "twitter", "reddit"]
+      "sources": ["text-samples"]
     }
   },
   "personality": {
@@ -76,7 +76,7 @@ File Details:
   Version:     1.0.0
   Entity ID:   idiomark_demo_example
   Created:     2026-02-10T00:00:00Z
-  Sources:     github, twitter, reddit
+  Sources:     text-samples
 
 All checks passed!
 ```
@@ -102,7 +102,7 @@ Metadata:
 Entity:
   Name:         Demo Developer
   Type:         human
-  Sources:      github, twitter, reddit
+  Sources:      text-samples
 
 Personality:
   Voice:
@@ -136,41 +136,17 @@ Personality:
 npm install -g @idiomark/cli
 ```
 
-#### 2. Configure Authentication
+#### 2. Extract Your Personality from Text
 
 ```bash
-# Set up environment variables
-export TWITTER_BEARER_TOKEN="your_token_here"
-export GITHUB_TOKEN="your_token_here"
-```
-
-Or create a config file at `~/.idiomarkrc`:
-
-```json
-{
-  "twitter": {
-    "bearerToken": "your_token_here"
-  },
-  "github": {
-    "token": "your_token_here"
-  }
-}
-```
-
-#### 3. Extract Your Personality
-
-```bash
-# Extract from Twitter only
-idiomark extract --twitter -o me.idiomark
-
-# Extract from multiple sources
-idiomark extract --twitter --github --reddit -o me.idiomark
+# Extract from text samples you provide
+idiomark extract text --input "your-writing-samples-here" -o me.idiomark
 
 # Custom sample size (more data = better analysis)
-idiomark extract --github --sample-size 5000 -o me.idiomark
+idiomark extract text --input "your-writing-samples-here" --sample-size 5000 -o me.idiomark
 
 # Verbose output for debugging
-idiomark extract --twitter -v -o me.idiomark
+idiomark extract text --input "your-writing-samples-here" -v -o me.idiomark
 ```
 
 **Expected Output**:
@@ -178,13 +154,7 @@ idiomark extract --twitter -v -o me.idiomark
 ```
 Idiomark Extractor
 
-Authenticating with Twitter...
-Fetching tweets...
-✓ Fetched 1000 tweets
-✓ Fetched 250 replies
-✓ Fetched 180 quote tweets
-
-Analyzing personality...
+Analyzing text samples...
 ✓ Voice analysis complete
 ✓ Pattern detection complete
 ✓ Domain extraction complete
@@ -193,9 +163,7 @@ Analyzing personality...
 Personality blueprint saved to me.idiomark
 
 Extraction Summary:
-  Sources:        twitter
-  Posts analyzed: 1000
-  Timeframe:      90 days
+  Sample size:    1000
   Confidence:     87.5%
 
 Personality Preview:
@@ -205,7 +173,7 @@ Personality Preview:
   Enthusiasm:     0.70
 ```
 
-#### 4. Validate Your File
+#### 3. Validate Your File
 
 ```bash
 # Basic validation
@@ -215,7 +183,7 @@ idiomark validate me.idiomark
 idiomark validate me.idiomark --strict
 ```
 
-#### 5. Serve Your Personality
+#### 4. Serve Your Personality
 
 ```bash
 # Start local inference server
@@ -253,7 +221,7 @@ Example:
 Server ready at http://localhost:3000
 ```
 
-#### 6. Generate Responses
+#### 5. Generate Responses
 
 ```bash
 # In another terminal, test the inference
@@ -297,9 +265,9 @@ yarn add @idiomark/sdk
 ```typescript
 import { IdiomarkClient } from "@idiomark/sdk";
 
-// Initialize the client
+// Initialize the client (uses your LLM provider API key)
 const client = new IdiomarkClient({
-  apiKey: process.env.IDIOMARK_API_KEY,
+  apiKey: process.env.OPENAI_API_KEY,
   model: "gpt-4",
 });
 
@@ -313,23 +281,6 @@ const result = await client.generate({
 });
 
 console.log(result.response);
-```
-
-#### With Environment Variables
-
-Create a `.env` file:
-
-```bash
-IDIOMARK_API_KEY=your-key-here
-Idiomark_MODEL=gpt-4
-```
-
-Then use in your code:
-
-```typescript
-import { IdiomarkClient } from "@idiomark/sdk";
-
-const client = new IdiomarkClient(); // Uses env vars
 ```
 
 #### Chatbot Implementation
@@ -363,7 +314,7 @@ const client = new IdiomarkClient({
   model: "gpt-4",
 });
 
-const brandPersonality = require("./wendys-personality.idiomark");
+const brandPersonality = require("./brand-personality.idiomark");
 
 async function customerService(query: string): Promise<string> {
   const result = await client.generate({
@@ -493,392 +444,7 @@ try {
 
 ---
 
-## API Usage
-
-### REST API Examples
-
-#### Start the Web Server
-
-```bash
-cd E:/dev/projects/idiomark/web
-npm install
-npm run dev
-```
-
-The server will start at `http://localhost:3000`
-
-#### 1. Trigger Extraction
-
-```bash
-curl -X POST http://localhost:3000/api/extract \
-  -H "Content-Type: application/json" \
-  -d '{
-    "platforms": ["twitter", "github"],
-    "sampleSize": 1000,
-    "filename": "my-personality"
-  }'
-```
-
-**Expected Response**:
-
-```json
-{
-  "jobId": "job_1234567890_abc123",
-  "status": "processing"
-}
-```
-
-#### 2. Poll Job Status
-
-```bash
-# Check if the job is complete
-curl http://localhost:3000/api/jobs/job_1234567890_abc123
-```
-
-**Processing Response**:
-
-```json
-{
-  "status": "processing",
-  "platforms": ["twitter", "github"],
-  "sampleSize": 1000,
-  "filename": "my-personality.idiomark",
-  "createdAt": "2026-02-10T14:30:00.000Z"
-}
-```
-
-**Completed Response**:
-
-```json
-{
-  "status": "completed",
-  "platforms": ["twitter", "github"],
-  "sampleSize": 1000,
-  "filename": "my-personality.idiomark",
-  "createdAt": "2026-02-10T14:30:00.000Z",
-  "result": {
-    "idiomark": "1.0.0",
-    "id": "idiomark_xyz789",
-    "personality": {
-      /* full personality data */
-    }
-  }
-}
-```
-
-**Failed Response**:
-
-```json
-{
-  "status": "failed",
-  "platforms": ["twitter", "github"],
-  "sampleSize": 1000,
-  "filename": "my-personality.idiomark",
-  "createdAt": "2026-02-10T14:30:00.000Z",
-  "error": "Authentication failed: Invalid Twitter credentials"
-}
-```
-
-#### 3. Poll with Retry Logic (JavaScript)
-
-```javascript
-async function pollJobStatus(jobId) {
-  const maxAttempts = 60;
-  const pollInterval = 2000; // 2 seconds
-
-  for (let i = 0; i < maxAttempts; i++) {
-    const response = await fetch(`http://localhost:3000/api/jobs/${jobId}`);
-    const data = await response.json();
-
-    if (data.status === "completed") {
-      return data.result;
-    }
-
-    if (data.status === "failed") {
-      throw new Error(data.error);
-    }
-
-    // Wait before polling again
-    await new Promise((resolve) => setTimeout(resolve, pollInterval));
-  }
-
-  throw new Error("Job timed out");
-}
-
-// Usage
-const result = await pollJobStatus("job_1234567890_abc123");
-console.log("Extraction complete!", result);
-```
-
-#### 4. OAuth with Twitter
-
-```bash
-# Initiate Twitter OAuth flow
-curl -X POST http://localhost:3000/api/oauth/twitter
-```
-
-**Expected Response**:
-
-```json
-{
-  "authUrl": "https://twitter.com/i/oauth2/authorize?client_id=xxx&redirect_uri=xxx&response_type=code&scope=tweet.read%20users.read&state=xxx&code_challenge=xxx&code_challenge_method=plain",
-  "state": "random_state_string"
-}
-```
-
-Then open the `authUrl` in a browser to authorize.
-
-#### 5. OAuth with GitHub
-
-```bash
-# Initiate GitHub OAuth flow
-curl -X POST http://localhost:3000/api/oauth/github
-```
-
-**Expected Response**:
-
-```json
-{
-  "authUrl": "https://github.com/login/oauth/authorize?client_id=xxx&redirect_uri=xxx&scope=read:user%20repo&state=xxx",
-  "state": "random_state_string"
-}
-```
-
----
-
-## Platform-Specific Examples
-
-### Twitter Extraction
-
-#### Setup
-
-```bash
-# Set your Twitter API Bearer Token
-export TWITTER_BEARER_TOKEN="your_token_here"
-```
-
-#### Extract from Twitter
-
-```bash
-# Basic Twitter extraction
-idiomark extract --twitter -o me.idiomark
-
-# With custom sample size
-idiomark extract --twitter --sample-size 2000 -o me.idiomark
-
-# Verbose mode to see what's being fetched
-idiomark extract --twitter -v -o me.idiomark
-```
-
-#### What Gets Extracted
-
-- Original tweets (not retweets)
-- Replies to other users
-- Quote tweets
-- Likes (optional)
-
-#### Sample Size Guidelines
-
-| Sample Size | Timeframe  | Quality                      |
-| ----------- | ---------- | ---------------------------- |
-| 100         | ~1 week    | Low - basic patterns         |
-| 500         | ~1 month   | Medium - decent voice        |
-| 1,000       | ~3 months  | Good - clear personality     |
-| 2,500+      | ~6+ months | Excellent - nuanced patterns |
-
-#### Twitter-Specific Filters
-
-```bash
-# Exclude replies (only original content)
-idiomark extract --twitter --exclude-replies -o me.idiomark
-
-# Include only technical tweets (filtered by hashtags)
-idiomark extract --twitter --hashtags "#coding,#programming" -o me.idiomark
-
-# Specific date range
-idiomark extract --twitter --from "2024-01-01" --to "2024-12-31" -o me.idiomark
-```
-
-### GitHub Extraction
-
-#### Setup
-
-```bash
-# Set your GitHub Personal Access Token
-export GITHUB_TOKEN="your_token_here"
-```
-
-#### Extract from GitHub
-
-```bash
-# Basic GitHub extraction
-idiomark extract --github -o me.idiomark
-
-# Include private repositories
-idiomark extract --github --include-private -o me.idiomark
-
-# Specific organizations only
-idiomark extract --github --orgs "vercel,facebook" -o me.idiomark
-```
-
-#### What Gets Extracted
-
-- Issue comments
-- Pull request reviews and comments
-- Discussion posts
-- README files (for domain expertise)
-- Commit messages (optional)
-
-#### GitHub-Specific Options
-
-```bash
-# Only extract from specific repositories
-idiomark extract --github --repos "idiomark,my-project" -o me.idiomark
-
-# Exclude bot comments
-idiomark extract --github --exclude-bots -o me.idiomark
-
-# Minimum code relevance (filters out casual comments)
-idiomark extract --github --min-relevance 0.7 -o me.idiomark
-```
-
-### Reddit Extraction
-
-#### Setup
-
-```bash
-# Reddit uses OAuth for private data
-export REDDIT_CLIENT_ID="your_client_id"
-export REDDIT_CLIENT_SECRET="your_client_secret"
-```
-
-#### Extract from Reddit
-
-```bash
-# Basic Reddit extraction
-idiomark extract --reddit -o me.idiomark
-
-# Specific subreddits
-idiomark extract --reddit --subreddits "programming,typescript" -o me.idiomark
-
-# Include both posts and comments
-idiomark extract --reddit --include-comments -o me.idiomark
-```
-
-#### What Gets Extracted
-
-- Submitted posts
-- Comments on others' posts
-- Upvoted content (optional)
-
----
-
 ## Advanced Examples
-
-### Custom Adapter Implementation
-
-```typescript
-import { PlatformAdapter, NormalizedContent } from "@idiomark/core";
-
-interface LinkedInAuth {
-  accessToken: string;
-  userId: string;
-}
-
-export class LinkedInAdapter implements PlatformAdapter {
-  readonly name = "linkedin";
-  private auth: LinkedInAuth;
-
-  constructor(auth: LinkedInAuth) {
-    this.auth = auth;
-  }
-
-  async authenticate(): Promise<boolean> {
-    try {
-      const response = await fetch("https://api.linkedin.com/v2/me", {
-        headers: {
-          Authorization: `Bearer ${this.auth.accessToken}`,
-        },
-      });
-      return response.ok;
-    } catch {
-      return false;
-    }
-  }
-
-  async fetchData(options: FetchOptions): Promise<RawContent[]> {
-    const { limit = 100, startDate, endDate } = options;
-
-    // Fetch LinkedIn posts
-    const response = await fetch(
-      `https://api.linkedin.com/v2/ugcPosts?q=authors&authors=List(${this.auth.userId})&count=${limit}`,
-      {
-        headers: {
-          Authorization: `Bearer ${this.auth.accessToken}`,
-        },
-      },
-    );
-
-    const data = await response.json();
-    return data.elements || [];
-  }
-
-  normalize(raw: RawContent): NormalizedContent {
-    return {
-      id: raw.id,
-      platform: this.name,
-      type: "post",
-      text: raw.text.text,
-      timestamp: raw.created.created,
-      author: {
-        id: raw.author,
-        username: raw.author,
-        name: raw.author,
-      },
-      metrics: {
-        likes: raw.totalShares || 0,
-        shares: 0,
-        replies: 0,
-      },
-      raw: raw,
-    };
-  }
-}
-
-// Usage
-import { IdiomarkExtractor } from "@idiomark/core";
-
-const extractor = new IdiomarkExtractor({
-  sources: ["linkedin"],
-  sampleSize: 500,
-});
-
-extractor.registerAdapter(
-  "linkedin",
-  new LinkedInAdapter({
-    accessToken: process.env.LINKEDIN_TOKEN,
-    userId: "your-linkedin-id",
-  }),
-);
-
-const result = await extractor.extract();
-```
-
-### Filtering Options
-
-```bash
-# Filter by content type
-idiomark extract --twitter --content-types "tweet,reply" -o me.idiomark
-
-# Filter by language
-idiomark extract --twitter --languages "en,es" -o me.idiomark
-
-# Filter by minimum engagement
-idiomark extract --twitter --min-likes 10 -o me.idiomark
-
-# Exclude mentions of specific users
-idiomark extract --twitter --exclude-mentions "bot1,spam2" -o me.idiomark
-```
 
 ### Batch Processing
 
@@ -1023,47 +589,11 @@ Sometimes you want to create a personality without extraction. Here's how:
 }
 ```
 
-### Streaming Responses (Coming Soon)
-
-```typescript
-// Streaming will be available in v1.1.0
-const stream = await client.generateStream({
-  message: "Tell me a story about programming",
-  personality,
-});
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk);
-}
-```
-
 ---
 
 ## Troubleshooting Examples
 
 ### Common Issues and Solutions
-
-#### Issue: Twitter Authentication Fails
-
-```bash
-# Check your token is set
-echo $TWITTER_BEARER_TOKEN
-
-# Verify token works
-curl -X GET "https://api.twitter.com/2/users/me" \
-  -H "Authorization: Bearer $TWITTER_BEARER_TOKEN"
-```
-
-#### Issue: GitHub Rate Limiting
-
-```bash
-# Check rate limit status
-curl -X GET "https://api.github.com/rate_limit" \
-  -H "Authorization: token $GITHUB_TOKEN"
-
-# Solution: Use authentication for higher limits (5000/hr vs 60/hr)
-export GITHUB_TOKEN="your_token_here"
-```
 
 #### Issue: Invalid Idiomark File
 
@@ -1080,11 +610,8 @@ idiomark validate my.idiomark --strict
 #### Issue: Low Confidence Scores
 
 ```bash
-# Solution: Increase sample size for better analysis
-idiomark extract --twitter --sample-size 5000 -o me.idiomark
-
-# Or combine multiple sources
-idiomark extract --twitter --github --reddit -o me.idiomark
+# Solution: Increase sample size and provide more representative writing samples
+idiomark extract text --input "more-samples" --sample-size 5000 -o me.idiomark
 ```
 
 ---
@@ -1095,34 +622,28 @@ idiomark extract --twitter --github --reddit -o me.idiomark
 
 ```bash
 # ❌ Too small - inaccurate results
-idiomark extract --twitter --sample-size 50 -o me.idiomark
+idiomark extract text --input "short-sample" --sample-size 50 -o me.idiomark
 
 # ✅ Good - minimum viable
-idiomark extract --twitter --sample-size 500 -o me.idiomark
+idiomark extract text --input "moderate-samples" --sample-size 500 -o me.idiomark
 
 # ✅ Better - good accuracy
-idiomark extract --twitter --sample-size 1500 -o me.idiomark
+idiomark extract text --input "rich-samples" --sample-size 1500 -o me.idiomark
 
 # ✅ Best - maximum accuracy
-idiomark extract --twitter --github --reddit --sample-size 3000 -o me.idiomark
+idiomark extract text --input "extensive-samples" --sample-size 3000 -o me.idiomark
 ```
 
-### 2. Source Combination
+### 2. Representative Samples
 
-```bash
-# ❌ Single source - limited perspective
-idiomark extract --twitter -o me.idiomark
-
-# ✅ Multiple sources - holistic view
-idiomark extract --twitter --github --reddit -o me.idiomark
-```
+Use writing that reflects how you actually communicate day to day — a mix of contexts (casual messages, longer-form writing) produces a more accurate profile than one narrow style.
 
 ### 3. Regular Updates
 
 ```bash
 # Update your personality quarterly
-idiomark extract --twitter --github --reddit --sample-size 2000 -o me-q1.idiomark
-idiomark extract --twitter --github --reddit --sample-size 2000 -o me-q2.idiomark
+idiomark extract text --input "recent-samples" --sample-size 2000 -o me-q1.idiomark
+idiomark extract text --input "newer-samples" --sample-size 2000 -o me-q2.idiomark
 ```
 
 ### 4. Backup Your Personality
@@ -1138,10 +659,9 @@ cp me.idiomark me-backup-$(date +%Y%m%d).idiomark
 
 - [CLI Reference](cli.md) - Complete CLI command reference
 - [SDK Guide](sdk.md) - Full SDK documentation
-- [API Documentation](api-reference.md) - REST API reference
-- [Adapter Guide](adapters-guide.md) - Build custom platform adapters
 - [Protocol Specification](spec.md) - Idiomark file format specification
+- [MCP Server](mcp-server.md) - Expose personalities to agents
 
 ---
 
-**Need help?** Open an issue at [github.com/idiomark](https://github.com/idiomark)
+**Need help?** Open an issue at [github.com/idiomark](https://github.com/idiomark/idiomark)

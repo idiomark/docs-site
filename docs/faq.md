@@ -23,9 +23,8 @@ Frequently asked questions about the Idiomark.
 
 Think of it as:
 
-- **OAuth** for personality authorization
-- **RSS** for personality feeds
-- **ActivityPub** for personality federation
+- **A resume, for your voice** — structured, portable characterization
+- **RSS** for personality feeds — one file, many readers
 
 ### Why do I need Idiomark?
 
@@ -77,11 +76,10 @@ Yes. Idiomark is designed with privacy-first principles:
 
 ### How does extraction work?
 
-The extraction process follows three stages:
+The extraction process follows two stages:
 
-1. **Authentication** - OAuth 2.0 flow to authorized platforms
-2. **Data collection** - Fetch recent posts, comments, and reactions
-3. **Analysis** - NLP processing extracts:
+1. **Text input** - You provide writing samples (emails, chat logs, posts, documents)
+2. **Analysis** - NLP processing extracts:
    - Voice dimensions (tone, formality, humor, sarcasm)
    - Communication patterns (sentence length, emoji usage)
    - Knowledge domains (topics, expertise areas)
@@ -89,23 +87,12 @@ The extraction process follows three stages:
 
 ```bash
 # Single command extraction
-idiomark extract --twitter --github --output me.idiomark
+idiomark extract text --input "your-writing-samples-here" --output me.idiomark
 ```
 
-### What platforms are supported?
+### What sources can I extract from?
 
-| Platform    | Status  | Data Types                   |
-| ----------- | ------- | ---------------------------- |
-| Twitter     | Planned | Tweets, replies, likes       |
-| GitHub      | Planned | Issues, PRs, comments, repos |
-| Reddit      | Planned | Posts, comments, upvotes     |
-| LinkedIn    | Roadmap | Posts, comments              |
-| Mastodon    | Roadmap | Posts, boosts                |
-| YouTube     | Roadmap | Comments, transcripts        |
-| Discord     | Roadmap | Messages                     |
-| Generic/RSS | Planned | Any feed-based content       |
-
-Want to add a platform? See the [Adapters Guide](./adapters-guide.md).
+Any text you can provide. Idiomark does not connect to platform accounts or APIs — you bring the writing samples, and the analyzer builds the profile from them. The more representative your samples, the better the result.
 
 ### What is the .idiomark file format?
 
@@ -120,7 +107,7 @@ A `.idiomark` file is a JSON document containing structured personality data:
     "entity": {
       "name": "Your Name",
       "type": "human",
-      "sources": ["twitter", "github"]
+      "sources": ["text-samples"]
     }
   },
   "personality": {
@@ -203,46 +190,19 @@ Idiomark is **model-agnostic** by design. It works with any AI model that accept
 - Extraction happens **locally** on your machine
 - The `.idiomark` file is stored **locally** by default
 - You choose where to use your personality file
-- Optional cloud services require explicit opt-in
-
-### Is OAuth secure?
-
-Yes. Idiomark uses industry-standard OAuth 2.0 with the following security measures:
-
-- **Minimal scopes** - Only requests read access to public content
-- **Token storage** - Tokens stored locally, never sent to third parties
-- **Revocable** - Revoke access at any time through platform settings
-
-| Platform | Required Scopes                 |
-| -------- | ------------------------------- |
-| Twitter  | `tweet.read`, `users.read`      |
-| GitHub   | `read:org`, `read:user`, `repo` |
-| Reddit   | `history`, `read`, `subscribe`  |
 
 ### Can I delete my profile?
 
 Yes. To completely remove your Idiomark data:
 
 1. Delete your `.idiomark` file(s)
-2. Revoke OAuth tokens in platform settings
-3. Clear any cached data in `~/.idiomark/`
+2. Clear any cached data in `~/.idiomark/`
 
 ```bash
 # Remove all Idiomark data
 rm -rf ~/.idiomark/
 rm my-profile.idiomark
 ```
-
-### What about private messages?
-
-Idiomark **never accesses private messages**. Only public/published content is analyzed:
-
-- Tweets (public)
-- GitHub issues/PRs (public)
-- Reddit posts/comments (public)
-- Blog posts (public)
-
-Private conversations (DMs, private repos) are excluded.
 
 ### Is my .idiomark file encrypted?
 
@@ -298,38 +258,21 @@ const result = await client.generate({
 console.log(result.response);
 ```
 
-#### SDK Method (Python)
-
-```python
-from idiomark_sdk import IdiomarkClient
-import json
-
-client = IdiomarkClient(api_key="your-api-key")
-
-with open('me.idiomark') as f:
-    personality = json.load(f)
-
-result = client.generate(
-    message="Explain React to a beginner",
-    personality=personality
-)
-
-print(result.response)
-```
-
 ### Does Idiomark provide an API?
 
-Yes. The Idiomark Inference API is available for production use:
+Yes. The CLI can start a **local inference server** that exposes REST endpoints:
 
 ```bash
-curl -X POST https://api.idiomark.org/v1/generate \
-  -H "Authorization: Bearer $IDIOMARK_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "message": "Hello, world!",
-    "personality_url": "https://cdn.example.com/me.idiomark"
-  }'
+idiomark serve me.idiomark --port 3000
 ```
+
+```bash
+curl -X POST http://localhost:3000/generate \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Hello, world!"}'
+```
+
+For agents, there is also an MCP server ([mcp-server.md](./mcp-server.md)).
 
 See [sdk.md](./sdk.md) for complete API documentation.
 
@@ -351,34 +294,17 @@ The Idiomark personality augments rather than replaces your instructions.
 ### How do I integrate Idiomark into my application?
 
 1. **CLI** - Use the `idiomark serve` command for local development
-2. **SDK** - Install `@idiomark/sdk` (JavaScript) or `idiomark-sdk` (Python)
-3. **API** - Use the hosted Inference API for production
+2. **SDK** - Install `@idiomark/sdk` (JavaScript)
+3. **MCP** - Use `@idiomark/mcp` to expose the personality to agents (see [mcp-server.md](./mcp-server.md))
 4. **Custom** - Implement the protocol directly (see [spec.md](spec.md))
 
 ### Does Idiomark work with agents?
 
-Yes. Idiomark is ideal for agent systems:
-
-```typescript
-// AutoGPT example
-const agent = new AutoGPT({
-  personality: loadIdiomarkFile("./brand-voice.idiomark"),
-  // Agent will communicate in brand voice
-});
-```
+Yes. The [`@idiomark/mcp`](./mcp-server.md) package runs an MCP server so assistants like Claude can read a personality's voice, values, and domains — or generate fully in-character responses.
 
 ### Can I combine multiple personalities?
 
-Yes. Blend multiple `.idiomark` files:
-
-```typescript
-const blended = blendPersonalities(
-  [loadIdiomarkFile("./primary.idiomark"), loadIdiomarkFile("./secondary.idiomark")],
-  {
-    weights: [0.7, 0.3], // 70% primary, 30% secondary
-  },
-);
-```
+Yes. The CLI includes a `merge` command for combining `.idiomark` files — see the [CLI Reference](./cli.md).
 
 ---
 
@@ -388,14 +314,13 @@ const blended = blendPersonalities(
 
 The **protocol** is free and open source (MIT license).
 
-| Component           | Pricing                       |
-| ------------------- | ----------------------------- |
-| CLI tool            | Free                          |
-| Protocol spec       | Free                          |
-| SDK                 | Free                          |
-| Inference API       | Freemium (generous free tier) |
-| Registry            | Freemium                      |
-| Enterprise features | Paid                          |
+| Component           | Pricing |
+| ------------------- | ------- |
+| CLI tool            | Free    |
+| Protocol spec       | Free    |
+| SDK                 | Free    |
+| Inference engine    | Free    |
+| MCP server          | Free    |
 
 ### Can I use Idiomark commercially?
 
@@ -414,19 +339,7 @@ Search for "Idiomark protocol" in 6 months. Guess what comes up first?
 
 ### What's the business model?
 
-Following the "Red Hat + Docker" playbook:
-
-1. **Open protocol** - Community adoption, ecosystem growth
-2. **Proprietary infra** - Managed services companies will pay for
-3. **Standard becomes moat** - First mover advantage in personality layer
-
-**Revenue streams:**
-
-- Managed extraction (one-click GUI)
-- Personality registry (encrypted storage)
-- Inference API (revenue share)
-- Analytics dashboard (brand monitoring)
-- Enterprise deployments (white-label)
+The format, spec, and tooling are open source. Sustainable development follows the open-protocol playbook: community adoption first, ecosystem growth second.
 
 ### Can I contribute?
 
@@ -434,10 +347,9 @@ Yes. See [contributing.md](./contributing.md) for guidelines.
 
 Areas needing contribution:
 
-- Platform adapters
-- Language support
-- SDK implementations
 - Documentation improvements
+- Bug reports and fixes
+- Core analysis improvements
 
 ---
 
@@ -454,7 +366,7 @@ Areas needing contribution:
 npm install -g @idiomark/cli
 
 # Or use npx (no install needed)
-npx @idiomark/cli extract --twitter
+npx @idiomark/cli --help
 
 # Verify installation
 which idiomark  # Unix/Linux/Mac
@@ -478,20 +390,6 @@ pnpm build
 pnpm --filter @idiomark/cli exec idiomark --version
 ```
 
-### "OAuth authorization failed"
-
-**Cause:** OAuth token expired or revoked
-
-**Solutions:**
-
-```bash
-# Clear cached tokens
-rm -rf ~/.idiomark/tokens/
-
-# Re-authenticate
-idiomark extract --twitter --github
-```
-
 ### "Validation failed: confidence out of range"
 
 **Cause:** Manual editing introduced invalid values
@@ -502,23 +400,6 @@ idiomark extract --twitter --github
 - Confidence scores must be 0.0 to 1.0
 - Run `idiomark validate --strict` for detailed errors
 
-### "Rate limit exceeded"
-
-**Cause:** Platform rate limit hit
-
-**Solutions:**
-
-```bash
-# Wait for rate limit to reset
-# Twitter: 3 hours, GitHub: 1 hour, Reddit: 1 minute
-
-# Reduce sample size
-idiomark extract --twitter --sample-size 500
-
-# Extract from fewer sources
-idiomark extract --github  # instead of --twitter --github --reddit
-```
-
 ### "Personality output doesn't match my voice"
 
 **Cause:** Insufficient data or analysis limitations
@@ -526,11 +407,8 @@ idiomark extract --github  # instead of --twitter --github --reddit
 **Solutions:**
 
 ```bash
-# Increase sample size
-idiomark extract --sample-size 5000
-
-# Extract from more platforms
-idiomark extract --twitter --github --reddit
+# Increase sample size and provide more representative writing samples
+idiomark extract text --input "more-samples" --sample-size 5000 --output me.idiomark
 
 # Manually adjust the .idiomark file
 # Edit the personality.voice section and re-validate
@@ -553,11 +431,11 @@ netstat -ano | findstr :3000   # Windows
 
 ### Getting more help
 
-- Check the [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)
+- Check the [GitHub Issues](https://github.com/idiomark/idiomark/issues)
 - Join the Discord (coming soon)
 - Read the [full specification](./spec.md)
 - Review [CLI Reference](./cli.md) and [SDK Guide](./sdk.md)
 
 ---
 
-Still have questions? [Open an issue](https://github.com/idiomark/idiomarkengine/issues/new) or start a discussion.
+Still have questions? [Open an issue](https://github.com/idiomark/idiomark/issues/new) or start a discussion.

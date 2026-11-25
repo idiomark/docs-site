@@ -19,9 +19,9 @@ yarn add @idiomark/sdk
 ```typescript
 import { IdiomarkClient } from '@idiomark/sdk'
 
-// Initialize the client
+// Initialize the client (uses your LLM provider API key)
 const client = new IdiomarkClient({
-  apiKey: process.env.IDIOMARK_API_KEY,
+  apiKey: process.env.OPENAI_API_KEY,
   model: 'gpt-4'
 })
 
@@ -41,8 +41,7 @@ console.log(result.response)
 
 ```bash
 # .env
-IDIOMARK_API_KEY=your-key-here
-Idiomark_MODEL=gpt-4
+OPENAI_API_KEY=your-key-here
 ```
 
 ```typescript
@@ -61,159 +60,51 @@ The Idiomark provides several npm packages for different use cases:
 
 | Package | Description |
 |---------|-------------|
-| `@idiomark/sdk` | Full-featured SDK with storage, sync, and inference |
-| `@idiomark/core` | Core functionality: extraction, validation, analysis |
-| `@idiomark/core/adapters` | Platform adapter framework for data extraction |
+| `@idiomark/sdk` | High-level API for personality-driven generation |
+| `@idiomark/core` | Core functionality: schema, loader, reader, validator, generator, extractor |
+| `@idiomark/inference` | Applies profiles to AI responses |
+| `@idiomark/mcp` | MCP server for agents |
+| `@idiomark/projectors` | Project profiles onto external systems |
 
 ---
 
 ## @idiomark/sdk
 
-The main SDK package providing unified access to all Idiomark functionality.
+The high-level SDK package for personality-driven generation.
 
-### IdiomarkSDK Class
-
-The main SDK class providing unified access to storage, sync, and inference.
+### IdiomarkClient
 
 ```typescript
-import { IdiomarkSDK } from '@idiomark/sdk'
+import { IdiomarkClient } from '@idiomark/sdk'
 
-const sdk = new IdiomarkSDK({
-  apiKey: process.env.IDIOMARK_API_KEY
+const client = new IdiomarkClient({
+  apiKey: process.env.OPENAI_API_KEY,
+  model: 'gpt-4'
 })
-
-await sdk.initialize()
-```
-
-#### Constructor
-
-```typescript
-new IdiomarkSDK(config?: IdiomarkConfig)
 ```
 
 #### Configuration Options
 
 ```typescript
-interface IdiomarkConfig {
-  /** Storage API base URL (default: https://api.idiomark.org/storage) */
-  baseURL?: string
-
-  /** Inference API base URL (default: derived from baseURL) */
-  inferenceURL?: string
-
-  /** Sync WebSocket URL (default: wss://api.idiomark.org/ws) */
-  syncURL?: string
-
-  /** API key for authentication (or set IDIOMARK_API_KEY env var) */
+interface IdiomarkClientOptions {
+  /** LLM provider API key (or set a provider env var) */
   apiKey?: string
 
-  /** Local storage path for caching (default: ./idiomark-cache) */
-  storagePath?: string
-
-  /** Enable automatic synchronization (default: true) */
-  enableSync?: boolean
-
-  /** Enable client-side encryption (default: true) */
-  enableEncryption?: boolean
-
-  /** Enable caching (default: true) */
-  enableCache?: boolean
-
-  /** Sync interval in milliseconds (default: 300000 / 5 min) */
-  syncInterval?: number
-
-  /** Heartbeat interval in milliseconds (default: 60000 / 1 min) */
-  heartbeatInterval?: number
-
-  /** Connection timeout in milliseconds (default: 30000) */
-  timeout?: number
-
-  /** Maximum retry attempts (default: 3) */
-  maxRetries?: number
-
-  /** Enable automatic reconnection (default: true) */
-  enableReconnect?: boolean
-
-  /** Enable offline event queue (default: true) */
-  enableOfflineQueue?: boolean
-
-  /** Enable debug logging (default: false) */
-  debug?: boolean
+  /** LLM model to use (default: gpt-4) */
+  model?: string
 }
 ```
 
 #### Methods
 
-##### `initialize(): Promise<void>`
+##### `generate(options: GenerateOptions): Promise<GenerateResponse>`
 
-Initialize the SDK. Must be called before using other methods.
-
-```typescript
-await sdk.initialize()
-```
-
-##### `load(id: string): Promise<IdiomarkFile>`
-
-Load a Idiomark file by ID.
+Generate a response with personality applied.
 
 ```typescript
-const file = await sdk.load('personality-123')
-console.log(file.personality.voice.tone.primary)
-```
-
-##### `save(file: IdiomarkFile): Promise<SaveResult>`
-
-Save a Idiomark file.
-
-```typescript
-const result = await sdk.save({
-  idiomark: '1.0.0',
-  id: 'my-personality',
-  created: new Date().toISOString(),
-  updated: new Date().toISOString(),
-  metadata: { ... },
-  personality: { ... }
-})
-
-console.log(result.id, result.etag)
-```
-
-##### `delete(id: string): Promise<void>`
-
-Delete a Idiomark file.
-
-```typescript
-await sdk.delete('personality-123')
-```
-
-##### `list(options?: ListOptions): Promise<ListResult>`
-
-List Idiomark files with optional filters.
-
-```typescript
-const result = await sdk.list({
-  source: 'twitter',
-  entityType: 'human',
-  limit: 50
-})
-
-for (const file of result.files) {
-  console.log(file.id)
-}
-
-if (result.nextCursor) {
-  const next = await sdk.list({ cursor: result.nextCursor })
-}
-```
-
-##### `respond(options: GenerateOptions): Promise<GenerateResponse>`
-
-Generate a response with personality.
-
-```typescript
-const response = await sdk.respond({
+const response = await client.generate({
   message: 'Hello!',
-  personalityId: 'personality-123',
+  personality: personalityFile,
   temperature: 0.7,
   maxTokens: 500
 })
@@ -228,7 +119,7 @@ console.log(response.confidence)
 Set active personality for subsequent responses.
 
 ```typescript
-sdk.setPersonality(file.personality)
+client.setPersonality(file.personality)
 ```
 
 ##### `clearPersonality(): void`
@@ -236,270 +127,8 @@ sdk.setPersonality(file.personality)
 Clear the active personality.
 
 ```typescript
-sdk.clearPersonality()
+client.clearPersonality()
 ```
-
-##### `startSync(): Promise<void>`
-
-Start real-time synchronization.
-
-```typescript
-await sdk.startSync()
-```
-
-##### `stopSync(): Promise<void>`
-
-Stop synchronization.
-
-```typescript
-await sdk.stopSync()
-```
-
-##### `subscribe(fileId: string): void`
-
-Subscribe to file updates via WebSocket.
-
-```typescript
-sdk.subscribe('personality-123')
-```
-
-##### `unsubscribe(fileId: string): void`
-
-Unsubscribe from file updates.
-
-```typescript
-sdk.unsubscribe('personality-123')
-```
-
-##### `getState(): SDKState`
-
-Get current SDK state.
-
-```typescript
-const state = sdk.getState()
-console.log(state.ready, state.connected, state.pendingEvents)
-```
-
-##### `isReady(): boolean`
-
-Check if SDK is initialized and ready.
-
-```typescript
-if (sdk.isReady()) {
-  // Safe to use SDK methods
-}
-```
-
-##### `isConnected(): boolean`
-
-Check if connected to sync server.
-
-```typescript
-if (sdk.isConnected()) {
-  // Real-time sync is active
-}
-```
-
-##### `onStateChange(callback): () => void`
-
-Listen to state changes. Returns unsubscribe function.
-
-```typescript
-const unsubscribe = sdk.onStateChange((state) => {
-  console.log('State changed:', state)
-})
-
-// Later: unsubscribe()
-```
-
-##### `onFileChanged` (setter)
-
-Set callback for file change events.
-
-```typescript
-sdk.onFileChanged = (file) => {
-  console.log('File updated:', file.id)
-}
-```
-
-##### `onSyncComplete` (setter)
-
-Set callback for sync completion events.
-
-```typescript
-sdk.onSyncComplete = (result) => {
-  console.log(`Synced ${result.fileCount} files in ${result.duration}ms`)
-}
-```
-
-##### `onError` (setter)
-
-Set callback for error events.
-
-```typescript
-sdk.onError = (error) => {
-  console.error('SDK error:', error)
-}
-```
-
-##### `dispose(): Promise<void>`
-
-Clean up SDK resources. Call when done using the SDK.
-
-```typescript
-await sdk.dispose()
-```
-
----
-
-### Storage Manager
-
-Low-level storage operations. Access via SDK or instantiate directly.
-
-```typescript
-import { Storage } from '@idiomark/sdk'
-
-const storage = new Storage({
-  baseURL: 'https://api.idiomark.org/storage',
-  apiKey: 'your-key',
-  enableCache: true,
-  timeout: 30000,
-  maxRetries: 3,
-  debug: false
-})
-```
-
-#### Methods
-
-| Method | Description |
-|--------|-------------|
-| `read(id, options?)` | Read a Idiomark file by ID |
-| `create(file)` | Create a new Idiomark file |
-| `update(file)` | Update an existing file |
-| `save(file)` | Create or update (smart save) |
-| `delete(id)` | Delete a file |
-| `list(options?)` | List files with filters |
-| `validate(file)` | Validate a Idiomark file structure |
-| `clearCache()` | Clear the in-memory cache |
-| `getCacheStats()` | Get cache statistics |
-
-#### Read Options
-
-```typescript
-interface ReadOptions {
-  /** Use cached version if available (default: true) */
-  useCache?: boolean
-  /** Specific version to retrieve */
-  version?: string
-}
-```
-
-#### List Options
-
-```typescript
-interface ListOptions {
-  /** Filter by source platform */
-  source?: string
-  /** Filter by entity type */
-  entityType?: 'human' | 'brand' | 'bot' | 'fictional'
-  /** Maximum results (default: 50) */
-  limit?: number
-  /** Pagination cursor */
-  cursor?: string
-}
-```
-
----
-
-### Sync Manager
-
-Real-time WebSocket synchronization.
-
-```typescript
-import { Sync } from '@idiomark/sdk'
-
-const sync = new Sync({
-  serverURL: 'wss://api.idiomark.org/ws',
-  token: 'your-api-key',
-  reconnect: true,
-  heartbeatInterval: 60000,
-  queueOfflineEvents: true,
-  timeout: 30000,
-  debug: false
-})
-```
-
-#### Methods
-
-| Method | Description |
-|--------|-------------|
-| `connect()` | Connect to sync server |
-| `disconnect()` | Disconnect from server |
-| `subscribe(fileId)` | Subscribe to file updates |
-| `unsubscribe(fileId)` | Unsubscribe from updates |
-| `updatePresence(status)` | Update presence status |
-| `sync(file)` | Push file update |
-| `getState()` | Get current sync state |
-| `onStateChange(callback)` | Listen to state changes |
-| `on(eventType, callback)` | Listen to sync events |
-| `isConnected()` | Check connection status |
-| `getPendingEventsCount()` | Get queued event count |
-
-#### Sync Events
-
-```typescript
-type SyncEventType =
-  | 'connected'
-  | 'disconnected'
-  | 'reconnecting'
-  | 'file_created'
-  | 'file_updated'
-  | 'file_deleted'
-  | 'error'
-  | 'sync_complete'
-```
-
-```typescript
-sync.on('file_updated', (event) => {
-  console.log('File updated:', event.file.id)
-})
-
-sync.on('error', (event) => {
-  console.error('Sync error:', event.error)
-})
-```
-
----
-
-### Inference Manager
-
-AI inference with personality injection.
-
-```typescript
-import { Inference } from '@idiomark/sdk'
-
-const inference = new Inference({
-  baseURL: 'https://api.idiomark.org/inference',
-  apiKey: 'your-key',
-  enableCache: true,
-  timeout: 30000,
-  maxRetries: 3,
-  debug: false
-})
-```
-
-#### Methods
-
-| Method | Description |
-|--------|-------------|
-| `respond(options)` | Generate response with personality |
-| `respondWithSystemPrompt(message, personality, model?, temp?, tokens?)` | Use system prompt format |
-| `generateSimulatedResponse(message)` | Fallback when API unavailable |
-| `listModels()` | List available models |
-| `setPersonality(personality)` | Set active personality |
-| `clearPersonality()` | Clear active personality |
-| `getActivePersonality()` | Get current active personality |
-| `validatePersonality(personality)` | Validate personality structure |
 
 #### Generate Options
 
@@ -507,16 +136,12 @@ const inference = new Inference({
 interface GenerateOptions {
   /** User message to respond to */
   message: string
-  /** Personality ID to use */
-  personalityId?: string
-  /** Personality file (overrides personalityId) */
+  /** Personality file */
   personality?: Personality
   /** Temperature: 0.0 - 1.0 (default: 0.7) */
   temperature?: number
   /** Max tokens (default: 500) */
   maxTokens?: number
-  /** Sampling strategy */
-  sampling?: 'temperature' | 'top_k' | 'top_p'
   /** Include raw response data */
   includeRaw?: boolean
 }
@@ -542,8 +167,6 @@ interface GenerateResponse {
   raw?: unknown
 }
 ```
-
----
 
 ### Prompt Generation Utilities
 
@@ -573,29 +196,6 @@ const systemPrompt = generateSystemPrompt(personality)
 
 ---
 
-### Legacy IdiomarkClient
-
-> **Deprecated**: Use `IdiomarkSDK` instead. This class is kept for backward compatibility.
-
-```typescript
-import { IdiomarkClient } from '@idiomark/sdk'
-
-// @deprecated - Use IdiomarkSDK instead
-const client = new IdiomarkClient({
-  apiKey: process.env.IDIOMARK_API_KEY,
-  baseUrl: 'https://api.idiomark.org',
-  model: 'gpt-4'
-})
-
-interface IdiomarkClientOptions {
-  apiKey?: string
-  baseUrl?: string
-  model?: string
-}
-```
-
----
-
 ## @idiomark/core
 
 Core functionality for extraction, validation, and analysis.
@@ -606,11 +206,7 @@ Core functionality for extraction, validation, and analysis.
 import {
   IdiomarkExtractor,
   extractFromTextString,
-  extractFromTextStrings,
-  extractFromPlatforms,
-  getSupportedPlatforms,
-  isPlatformSupported,
-  getAdapterPackage
+  extractFromTextStrings
 } from '@idiomark/core'
 ```
 
@@ -619,15 +215,11 @@ import {
 | `IdiomarkExtractor` | Main extractor class |
 | `extractFromTextString(text)` | Extract from single text |
 | `extractFromTextStrings(texts)` | Extract from multiple texts |
-| `extractFromPlatforms(platforms, options)` | Extract from platforms |
-| `getSupportedPlatforms()` | List supported platforms |
-| `isPlatformSupported(platform)` | Check if platform is supported |
-| `getAdapterPackage(platform)` | Get adapter package name |
 
 ### Validation
 
 ```typescript
-import { IdiomarkValidator, IdiomarkDValidator, validateIdiomarkD } from '@idiomark/core'
+import { IdiomarkValidator } from '@idiomark/core'
 
 const validator = new IdiomarkValidator()
 const result = validator.validate(idiomarkFile)
@@ -643,26 +235,12 @@ if (!result.valid) {
 import {
   PersonalityAnalyzer,
   analyzeText,
-  createTextSamples,
-  DeveloperBehaviorAnalyzer,
-  analyzeDeveloperBehavior
+  createTextSamples
 } from '@idiomark/core'
 
 // Text analysis
 const result = await analyzeText(textSamples)
 console.log(result.personality)
-
-// Developer behavior analysis
-const devResult = await analyzeDeveloperBehavior(codeSamples)
-```
-
-### AST Analysis
-
-```typescript
-import { ASTAnalyzer, analyzeCodeAST } from '@idiomark/core'
-
-const astResult = await analyzeCodeAST(sourceCode)
-console.log(astResult.metrics)
 ```
 
 ### Idiomark File Loading
@@ -670,7 +248,6 @@ console.log(astResult.metrics)
 ```typescript
 import {
   loadIdiomarkFile,
-  loadIdiomarkById,
   listIdiomarkFiles,
   loadAllIdiomarkFiles,
   writeIdiomarkFile,
@@ -679,9 +256,6 @@ import {
 
 // Load from file path
 const file = await loadIdiomarkFile('./personality.idiomark')
-
-// Load by ID from storage
-const file = await loadIdiomarkById('personality-123')
 
 // List all files
 const files = await listIdiomarkFiles('./personalities')
@@ -747,200 +321,6 @@ const server = new IdiomarkInferenceServer({
 })
 
 await server.start()
-```
-
----
-
-## @idiomark/core/adapters
-
-Platform adapter framework for data extraction.
-
-### Base Adapter
-
-```typescript
-import {
-  BaseAdapter,
-  RateLimiter,
-  CacheManager,
-  RetryHandler,
-  AuthManager,
-  ErrorHandler,
-  MetricsCollector,
-  sleep
-} from '@idiomark/core/adapters'
-```
-
-### Adapter Configuration
-
-```typescript
-interface AdapterConfig {
-  name: string
-  version: string
-  rateLimits?: RateLimiterConfig
-  cache?: CacheConfig
-  retry?: RetryConfig
-  auth?: AuthConfig
-}
-
-interface RateLimiterConfig {
-  requestsPerSecond?: number
-  requestsPerMinute?: number
-  requestsPerHour?: number
-}
-
-interface CacheConfig {
-  enabled?: boolean
-  ttl?: number
-  maxSize?: number
-}
-
-interface RetryConfig {
-  maxRetries?: number
-  baseDelay?: number
-  maxDelay?: number
-}
-
-interface AuthConfig {
-  type: AuthType
-  credentials: Record<string, any>
-}
-
-type AuthType = 'none' | 'api_key' | 'oauth2' | 'basic' | 'bearer'
-```
-
-### Creating a Custom Adapter
-
-```typescript
-import { BaseAdapter, type NormalizedContent, type FetchOptions } from '@idiomark/core/adapters'
-
-class MyPlatformAdapter extends BaseAdapter {
-  constructor(config: AdapterConfig) {
-    super(config)
-  }
-
-  async fetchContent(options: FetchOptions): Promise<NormalizedContent[]> {
-    // Implement platform-specific fetching
-    const response = await this.request('/api/posts', options)
-    return response.map(this.normalize.bind(this))
-  }
-
-  normalize(raw: any): NormalizedContent {
-    return {
-      id: raw.id,
-      platform: 'my-platform',
-      type: 'post',
-      text: raw.content,
-      timestamp: raw.created_at,
-      author: {
-        id: raw.author.id,
-        username: raw.author.username,
-        name: raw.author.name
-      },
-      metrics: {
-        likes: raw.likes,
-        shares: raw.shares
-      },
-      raw
-    }
-  }
-}
-```
-
-### Adapter Registry
-
-```typescript
-import {
-  AdapterRegistry,
-  adapterRegistry,
-  registerAdapter,
-  registerAdapters,
-  getAdapter,
-  listAdapters,
-  searchAdapters,
-  checkAdapterHealth,
-  extractFromMultiple
-} from '@idiomark/core/adapters'
-
-// Register an adapter
-registerAdapter('twitter', TwitterAdapter)
-
-// Get an adapter instance
-const adapter = await getAdapter('twitter', config)
-
-// List all registered adapters
-const adapters = listAdapters()
-
-// Search adapters by category
-const socialAdapters = searchAdapters({ category: 'social' })
-
-// Check adapter health
-const health = await checkAdapterHealth('twitter')
-
-// Extract from multiple platforms at once
-const results = await extractFromMultiple(['twitter', 'github'], {
-  limit: 100
-})
-```
-
-### REST Adapter Template
-
-```typescript
-import { RESTAdapterTemplate, createRESTAdapter } from '@idiomark/core/adapters'
-
-const myAdapter = createRESTAdapter({
-  name: 'my-api',
-  baseUrl: 'https://api.example.com',
-  endpoints: {
-    posts: '/users/{username}/posts',
-    post: '/posts/{id}'
-  },
-  auth: {
-    type: 'bearer',
-    token: 'your-token'
-  }
-})
-```
-
-### Adapter Testing Utilities
-
-```typescript
-import {
-  createMockServer,
-  createAdapterTestSuite,
-  benchmarkAdapter,
-  assertNormalizedFormat,
-  assertDateRange,
-  assertLimit,
-  assertUniqueIds,
-  generateMockContent,
-  generateMockOptions,
-  createSpy,
-  detectMemoryLeaks
-} from '@idiomark/core/adapters'
-
-// Create a mock server for testing
-const mockServer = await createMockServer({
-  port: 9999,
-  routes: [
-    { method: 'GET', path: '/posts', response: mockPosts }
-  ]
-})
-
-// Run test suite
-const testSuite = createAdapterTestSuite(adapter, {
-  mockServer,
-  timeout: 5000
-})
-
-await testSuite.runAll()
-
-// Benchmark performance
-const benchmark = await benchmarkAdapter(adapter, {
-  iterations: 100,
-  concurrency: 10
-})
-
-console.log(benchmark.avgLatency, benchmark.throughput)
 ```
 
 ---
@@ -1013,12 +393,6 @@ interface Voice {
   sarcasm: number         // 0.0 - 1.0
   enthusiasm: number      // 0.0 - 1.0
   directness: number      // 0.0 - 1.0
-  // Big Five / OCEAN traits (optional)
-  openness?: number
-  conscientiousness?: number
-  extraversion?: number
-  agreeableness?: number
-  neuroticism?: number
 }
 ```
 
@@ -1047,19 +421,6 @@ interface Patterns {
   capitalization?: {
     all_caps_frequency: number
     random_caps: boolean
-  }
-  liwc_categories?: {
-    first_person_singular: number
-    first_person_plural: number
-    third_person: number
-    positive_emotion: number
-    negative_emotion: number
-    cognitive_process: number
-    social_words: number
-    work_words: number
-    achievement_words: number
-    articles: number
-    long_words: number
   }
 }
 ```
@@ -1166,10 +527,6 @@ interface CommunicationStyle {
   task_vs_social: number  // -1.0 (task) to 1.0 (social)
   conflict_approach: 'direct' | 'diplomatic' | 'avoidant' | 'collaborative' | 'competitive'
   explanation_style: 'terse' | 'concise' | 'balanced' | 'detailed' | 'comprehensive'
-  response_pattern?: {
-    average_delay_seconds?: number
-    burst_frequency?: number
-  }
 }
 ```
 
@@ -1196,13 +553,7 @@ interface EmotionalPatterns {
   baseline_tone: 'optimistic' | 'neutral' | 'realistic' | 'pessimistic' | 'skeptical'
   expressiveness: number
   emotional_contagion: number
-  stress_indicators?: string[]
-  excitement_indicators?: string[]
   emotion_word_diversity: 'low' | 'medium' | 'high'
-  empathy_markers?: {
-    perspective_taking: number
-    validation_responses: number
-  }
 }
 ```
 
@@ -1212,22 +563,12 @@ interface EmotionalPatterns {
 interface SocialDynamics {
   leadership_style: 'directive' | 'collaborative' | 'supportive' | 'delegative' | 'situational'
   status_orientation: number
-  ingroup_signals?: {
-    jargon: string[]
-    cultural_references: string[]
-    community_phrases: string[]
-  }
   humor_targets?: {
     self_deprecating: boolean
     targets_others: boolean
     targets_situations: boolean
     targets_absurd: boolean
     taboo_topics: string[]
-  }
-  community_engagement?: {
-    helping_behavior: number
-    mentoring: number
-    conflict_mediation: number
   }
 }
 ```
@@ -1237,9 +578,6 @@ interface SocialDynamics {
 ```typescript
 enum IdiomarkErrorCode {
   FILE_NOT_FOUND = 'FILE_NOT_FOUND',
-  SYNC_NOT_AVAILABLE = 'SYNC_NOT_AVAILABLE',
-  STORAGE_NOT_AVAILABLE = 'STORAGE_NOT_AVAILABLE',
-  INFERENCE_NOT_AVAILABLE = 'INFERENCE_NOT_AVAILABLE',
   INVALID_CONFIG = 'INVALID_CONFIG',
   NETWORK_ERROR = 'NETWORK_ERROR',
   AUTHENTICATION_FAILED = 'AUTHENTICATION_FAILED',
@@ -1257,51 +595,6 @@ class IdiomarkError extends Error {
   static fromResponse(statusCode: number, message: string): IdiomarkError
   static network(error: Error): IdiomarkError
   static timeout(message?: string): IdiomarkError
-}
-```
-
-## Adapter Types
-
-```typescript
-interface PlatformAdapter {
-  readonly name: string
-  authenticate(): Promise<boolean>
-  fetchData(options: FetchOptions): Promise<RawContent[]>
-  fetchContent?(options: FetchOptions): Promise<RawContent[]>
-  normalize(raw: RawContent): NormalizedContent
-  extract?(options: FetchOptions): Promise<NormalizedContent[]>
-  healthCheck?(): Promise<{ healthy: boolean; latency?: number; error?: string }>
-  reset?(): Promise<void>
-  dispose?(): Promise<void>
-  getMetrics?(): AdapterMetrics
-}
-
-interface NormalizedContent {
-  id: string
-  platform: string
-  type: 'post' | 'comment' | 'reply'
-  text: string
-  timestamp: string
-  author: {
-    id: string
-    username: string
-    name: string
-  }
-  metrics?: {
-    likes?: number
-    shares?: number
-    replies?: number
-  }
-  metadata?: Record<string, any>
-  raw: any
-}
-
-interface FetchOptions {
-  limit?: number
-  startDate?: Date
-  endDate?: Date
-  includeReplies?: boolean
-  includeReactions?: boolean
 }
 ```
 
@@ -1330,7 +623,7 @@ try {
         console.log('Invalid personality data')
         break
       case IdiomarkErrorCode.AUTHENTICATION_FAILED:
-        console.log('Check your API key')
+        console.log('Check your LLM provider API key')
         break
       case IdiomarkErrorCode.RATE_LIMITED:
         console.log('Rate limited, retry later')
@@ -1345,37 +638,11 @@ try {
 }
 ```
 
-## Error Callback Pattern
-
-```typescript
-const sdk = new IdiomarkSDK({ apiKey: process.env.IDIOMARK_API_KEY })
-
-sdk.onError = (error) => {
-  // Global error handler
-  console.error('SDK Error:', error)
-}
-
-await sdk.initialize()
-```
-
-## Retry Logic
-
-The SDK includes automatic retry with exponential backoff for retryable errors:
-
-```typescript
-const sdk = new IdiomarkSDK({
-  apiKey: process.env.IDIOMARK_API_KEY,
-  maxRetries: 5,        // Maximum retry attempts
-  timeout: 60000,       // 60 second timeout
-  enableReconnect: true // Auto-reconnect WebSocket
-})
-```
-
 ## Checking Retryability
 
 ```typescript
 try {
-  const response = await sdk.respond({ message: 'Hi', personalityId: '123' })
+  const response = await client.generate({ message: 'Hi', personality })
 } catch (error) {
   if (error instanceof IdiomarkError) {
     if (error.retryable) {
@@ -1394,83 +661,34 @@ try {
 
 ```typescript
 // lib/idiomark.ts
-import { IdiomarkSDK } from '@idiomark/sdk'
+import { IdiomarkClient } from '@idiomark/sdk'
 
-let sdkInstance: IdiomarkSDK | null = null
+let clientInstance: IdiomarkClient | null = null
 
-export async function getSDK(): Promise<IdiomarkSDK> {
-  if (!sdkInstance) {
-    sdkInstance = new IdiomarkSDK({
-      apiKey: process.env.IDIOMARK_API_KEY
+export function getClient(): IdiomarkClient {
+  if (!clientInstance) {
+    clientInstance = new IdiomarkClient({
+      apiKey: process.env.OPENAI_API_KEY
     })
-    await sdkInstance.initialize()
   }
-  return sdkInstance
+  return clientInstance
 }
 
 // Usage
-import { getSDK } from './lib/idiomark'
+import { getClient } from './lib/idiomark'
 
-const sdk = await getSDK()
-const response = await sdk.respond({ message: 'Hello', personalityId: '123' })
-```
-
-## Connection State Management
-
-```typescript
-const sdk = new IdiomarkSDK({ apiKey: process.env.IDIOMARK_API_KEY })
-
-await sdk.initialize()
-
-// Monitor connection state
-const unsubscribe = sdk.onStateChange((state) => {
-  console.log('State:', {
-    ready: state.ready,
-    connected: state.connected,
-    reconnecting: state.reconnecting,
-    pendingEvents: state.pendingEvents
-  })
-
-  if (state.error) {
-    console.error('Error:', state.error)
-  }
-})
-
-await sdk.startSync()
-
-// Later: unsubscribe()
-```
-
-## Real-time File Sync
-
-```typescript
-const sdk = new IdiomarkSDK({ enableSync: true })
-await sdk.initialize()
-
-// Listen for file changes
-sdk.onFileChanged = (file) => {
-  console.log('File changed:', file.id)
-  // Update local cache/UI
-}
-
-// Subscribe to specific files
-await sdk.startSync()
-sdk.subscribe('personality-123')
-
-// Unsubscribe when done
-sdk.unsubscribe('personality-123')
+const client = getClient()
+const response = await client.generate({ message: 'Hello', personality })
 ```
 
 ## Batch Operations
 
 ```typescript
-const sdk = new IdiomarkSDK()
-await sdk.initialize()
+import { loadIdiomarkFile } from '@idiomark/core'
 
 // Batch load multiple personalities
-const ids = ['id1', 'id2', 'id3', 'id4', 'id5']
 const personalities = await Promise.all(
-  ids.map(id => sdk.load(id))
+  ['./p1.idiomark', './p2.idiomark', './p3.idiomark'].map(loadIdiomarkFile)
 )
 
 // Batch generate responses
@@ -1482,9 +700,9 @@ const messages = [
 
 const responses = await Promise.all(
   messages.map(message =>
-    sdk.respond({
+    client.generate({
       message,
-      personalityId: 'brand-personality',
+      personality: personalities[0].personality,
       temperature: 0.7
     })
   )
@@ -1494,38 +712,10 @@ const responses = await Promise.all(
 ## Custom Model Configuration
 
 ```typescript
-const sdk = new IdiomarkSDK({
-  apiKey: process.env.IDIOMARK_API_KEY,
-  inferenceURL: 'https://custom-inference.example.com',
-  timeout: 60000,
-  maxRetries: 5
+const client = new IdiomarkClient({
+  apiKey: process.env.ANTHROPIC_API_KEY,
+  model: 'claude-3-opus',
 })
-
-// List available models
-const inference = new Inference({
-  baseURL: 'https://api.idiomark.org/inference',
-  apiKey: process.env.IDIOMARK_API_KEY
-})
-
-const models = await inference.listModels()
-for (const model of models) {
-  console.log(model.id, model.name, model.maxContext)
-}
-```
-
-## Streaming Responses (Planned)
-
-```typescript
-// Coming in future version
-const stream = await sdk.respondStream({
-  message: 'Tell me a story',
-  personalityId: 'creative-writer',
-  temperature: 0.9
-})
-
-for await (const chunk of stream) {
-  process.stdout.write(chunk)
-}
 ```
 
 ---
@@ -1537,20 +727,20 @@ for await (const chunk of stream) {
 ```typescript
 // BAD: Reload on every request
 async function handleRequest(message: string) {
-  const personality = await loadPersonalityFile() // Slow!
-  return await sdk.respond({ message, personality })
+  const file = await loadIdiomarkFile('./brand.idiomark') // Slow!
+  return await client.generate({ message, personality: file.personality })
 }
 
 // GOOD: Load once, reuse
 let cachedPersonality: Personality | null = null
 
 async function initialize() {
-  const file = await sdk.load('brand-personality')
+  const file = await loadIdiomarkFile('./brand.idiomark')
   cachedPersonality = file.personality
 }
 
 async function handleRequest(message: string) {
-  return await sdk.respond({
+  return await client.generate({
     message,
     personality: cachedPersonality!
   })
@@ -1578,16 +768,16 @@ async function chat(message: string) {
 
 ```typescript
 // Customer service: Lower for consistency
-const csResponse = await sdk.respond({
+const csResponse = await client.generate({
   message,
-  personalityId: 'support-bot',
+  personality: supportPersonality,
   temperature: 0.3  // More consistent, predictable
 })
 
 // Creative writing: Higher for creativity
-const creativeResponse = await sdk.respond({
+const creativeResponse = await client.generate({
   message,
-  personalityId: 'creative-writer',
+  personality: creativePersonality,
   temperature: 0.9  // More creative, varied
 })
 ```
@@ -1597,9 +787,9 @@ const creativeResponse = await sdk.respond({
 ```typescript
 async function safeGenerate(message: string): Promise<string> {
   try {
-    const response = await sdk.respond({
+    const response = await client.generate({
       message,
-      personalityId: 'default'
+      personality: defaultPersonality
     })
     return response.response
   } catch (error) {
@@ -1607,7 +797,6 @@ async function safeGenerate(message: string): Promise<string> {
       if (error.retryable) {
         // Log and potentially retry
         console.warn('Retryable error:', error.message)
-        // Could implement custom retry logic here
       }
     }
     // Return fallback response
@@ -1621,7 +810,7 @@ async function safeGenerate(message: string): Promise<string> {
 ```typescript
 async function generateWithValidation(
   message: string,
-  personalityId: string
+  filePath: string
 ): Promise<GenerateResponse> {
   // Validate message
   if (!message || message.trim().length === 0) {
@@ -1632,35 +821,16 @@ async function generateWithValidation(
     throw new Error('Message too long (max 10000 characters)')
   }
 
-  // Validate personality exists
-  const file = await sdk.load(personalityId)
+  // Load and validate personality exists
+  const file = await loadIdiomarkFile(filePath)
   if (!file.personality) {
     throw new Error('Invalid personality file')
   }
 
-  return await sdk.respond({
+  return await client.generate({
     message: message.trim(),
-    personalityId
+    personality: file.personality
   })
-}
-```
-
-## 6. Clean Up Resources
-
-```typescript
-// In long-running applications
-class IdiomarkService {
-  private sdk: IdiomarkSDK
-
-  async initialize() {
-    this.sdk = new IdiomarkSDK({ apiKey: process.env.IDIOMARK_API_KEY })
-    await this.sdk.initialize()
-  }
-
-  async shutdown() {
-    // Always dispose when done
-    await this.sdk.dispose()
-  }
 }
 ```
 
@@ -1674,48 +844,21 @@ class IdiomarkService {
 
 ```typescript
 // app/api/chat/route.ts
-import { IdiomarkSDK } from '@idiomark/sdk'
+import { IdiomarkClient } from '@idiomark/sdk'
+import { loadIdiomarkFile } from '@idiomark/core'
+import personality from '@/lib/brand-personality.idiomark'
 
-const sdk = new IdiomarkSDK({ apiKey: process.env.IDIOMARK_API_KEY })
-
-// Initialize on first request
-let initialized = false
+const client = new IdiomarkClient({ apiKey: process.env.OPENAI_API_KEY })
 
 export async function POST(req: Request) {
-  if (!initialized) {
-    await sdk.initialize()
-    initialized = true
-  }
-
   const { message } = await req.json()
 
-  const result = await sdk.respond({
+  const result = await client.generate({
     message,
-    personalityId: 'brand-personality'
+    personality,
   })
 
   return Response.json({ response: result.response })
-}
-```
-
-### With Singleton
-
-```typescript
-// lib/idiomark-instance.ts
-import { IdiomarkSDK } from '@idiomark/sdk'
-
-declare global {
-  var idiomarkSdk: IdiomarkSDK | undefined
-}
-
-export function getSDK(): IdiomarkSDK {
-  if (!global.idiomarkSdk) {
-    global.idiomarkSdk = new IdiomarkSDK({
-      apiKey: process.env.IDIOMARK_API_KEY
-    })
-    // Note: Initialize in your app startup
-  }
-  return global.idiomarkSdk
 }
 ```
 
@@ -1723,21 +866,22 @@ export function getSDK(): IdiomarkSDK {
 
 ```typescript
 import express from 'express'
-import { IdiomarkSDK } from '@idiomark/sdk'
+import { IdiomarkClient } from '@idiomark/sdk'
+import personality from './brand-personality.idiomark'
 
 const app = express()
 app.use(express.json())
 
-// Initialize SDK once
-const sdk = new IdiomarkSDK({ apiKey: process.env.IDIOMARK_API_KEY })
+// Initialize client once
+const client = new IdiomarkClient({ apiKey: process.env.OPENAI_API_KEY })
 
 app.post('/chat', async (req, res) => {
   try {
-    const { message, personalityId } = req.body
+    const { message } = req.body
 
-    const result = await sdk.respond({
+    const result = await client.generate({
       message,
-      personalityId: personalityId || 'default'
+      personality,
     })
 
     res.json({ response: result.response })
@@ -1745,35 +889,23 @@ app.post('/chat', async (req, res) => {
     res.status(500).json({ error: 'Internal server error' })
   }
 })
-
-// Graceful shutdown
-process.on('SIGTERM', async () => {
-  await sdk.dispose()
-  process.exit(0)
-})
-
-async function start() {
-  await sdk.initialize()
-  app.listen(3000)
-}
-
-start()
 ```
 
 ## Vite + Vue
 
 ```typescript
 // src/lib/idiomark.ts
-import { IdiomarkSDK } from '@idiomark/sdk'
+import { IdiomarkClient } from '@idiomark/sdk'
+import personality from './brand-personality.idiomark'
 
-export const sdk = new IdiomarkSDK({
-  apiKey: import.meta.env.VITE_IDIOMARK_API_KEY
+export const client = new IdiomarkClient({
+  apiKey: import.meta.env.VITE_OPENAI_API_KEY
 })
 
 export async function chat(message: string): Promise<string> {
-  const response = await sdk.respond({
+  const response = await client.generate({
     message,
-    personalityId: 'brand-personality'
+    personality,
   })
   return response.response
 }
@@ -1783,15 +915,11 @@ export async function chat(message: string): Promise<string> {
 <!-- src/components/Chat.vue -->
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { sdk, chat } from '../lib/idiomark'
+import { client, chat } from '../lib/idiomark'
 
 const message = ref('')
 const response = ref('')
 const loading = ref(false)
-
-onMounted(async () => {
-  await sdk.initialize()
-})
 
 async function sendMessage() {
   loading.value = true
@@ -1808,187 +936,79 @@ async function sendMessage() {
 
 ```typescript
 // hooks/useIdiomark.ts
-import { useState, useEffect, useCallback } from 'react'
-import { IdiomarkSDK, GenerateResponse } from '@idiomark/sdk'
+import { useState, useCallback } from 'react'
+import { IdiomarkClient, GenerateResponse } from '@idiomark/sdk'
+import personality from './brand-personality.idiomark'
 
-const sdk = new IdiomarkSDK({ apiKey: process.env.REACT_APP_IDIOMARK_API_KEY })
+const client = new IdiomarkClient({ apiKey: process.env.REACT_APP_OPENAI_API_KEY })
 
 export function useIdiomark() {
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    sdk.initialize().then(() => setReady(true))
-    return () => { sdk.dispose() }
+  const respond = useCallback(async (
+    message: string
+  ): Promise<GenerateResponse> => {
+    return await client.generate({ message, personality })
   }, [])
 
-  const respond = useCallback(async (
-    message: string,
-    personalityId: string
-  ): Promise<GenerateResponse> => {
-    if (!ready) throw new Error('SDK not ready')
-    return await sdk.respond({ message, personalityId })
-  }, [ready])
-
-  return { ready, respond }
+  return { respond }
 }
 ```
 
 ---
 
-# Migration Guide
-
-## From IdiomarkClient to IdiomarkSDK
-
-The new `IdiomarkSDK` class provides more features than the legacy `IdiomarkClient`:
-
-### Before (IdiomarkClient)
-
-```typescript
-import { IdiomarkClient } from '@idiomark/sdk'
-
-const client = new IdiomarkClient({
-  apiKey: process.env.IDIOMARK_API_KEY,
-  model: 'gpt-4'
-})
-
-const result = await client.generate({
-  message: 'Hello',
-  personality: personalityFile
-})
-```
-
-### After (IdiomarkSDK)
-
-```typescript
-import { IdiomarkSDK } from '@idiomark/sdk'
-
-const sdk = new IdiomarkSDK({
-  apiKey: process.env.IDIOMARK_API_KEY
-})
-
-await sdk.initialize()
-
-const result = await sdk.respond({
-  message: 'Hello',
-  personalityId: 'personality-123',
-  // OR pass personality directly:
-  // personality: personalityFile.personality
-})
-```
-
-### Key Differences
-
-| Feature | IdiomarkClient | IdiomarkSDK |
-|---------|-----------|--------|
-| Initialization | Auto | Requires `initialize()` |
-| Storage | No | Yes |
-| Sync | No | Yes (WebSocket) |
-| State Management | No | Yes |
-| File Operations | No | load, save, delete, list |
-| Callbacks | No | Yes |
-| Cleanup | No | `dispose()` |
-
----
-
 # Performance Tips
-
-## Memory Management
-
-```typescript
-// Clear cache when needed
-const storage = new Storage(config)
-storage.clearCache()
-
-// Check cache stats
-const stats = storage.getCacheStats()
-console.log(`Cache has ${stats.size} entries`)
-```
-
-## Connection Pooling
-
-```typescript
-// SDK handles connection pooling automatically
-// Just reuse the same instance
-const sdk = new IdiomarkSDK({ maxRetries: 5 })
-await sdk.initialize()
-
-// All operations use the same connections
-await sdk.load('id1')
-await sdk.load('id2')
-await sdk.respond({ message: 'Hi', personalityId: 'id1' })
-```
 
 ## Parallel Requests
 
 ```typescript
 // Load multiple files in parallel
+import { loadIdiomarkFile } from '@idiomark/core'
+
 const [p1, p2, p3] = await Promise.all([
-  sdk.load('personality-1'),
-  sdk.load('personality-2'),
-  sdk.load('personality-3')
+  loadIdiomarkFile('./personality-1.idiomark'),
+  loadIdiomarkFile('./personality-2.idiomark'),
+  loadIdiomarkFile('./personality-3.idiomark')
 ])
 ```
 
 ## Debug Mode
 
-```typescript
-const sdk = new IdiomarkSDK({
-  apiKey: process.env.IDIOMARK_API_KEY,
-  debug: true  // Enable logging
-})
-
-// Logs will show:
-// [Idiomark SDK] Loading file: personality-123
-// [Idiomark Storage] Fetching file: personality-123
-// [Idiomark Sync] WebSocket connected
-```
+Some surfaces of the tooling accept a debug flag to emit verbose logs during development. See the [CLI Reference](./cli.md) (`--verbose`) for command-level debugging.
 
 ---
 
 # Examples
 
-See the [examples](https://github.com/idiomark/idiomarkengine/tree/main/examples) directory for full working examples.
+See the [examples](https://github.com/idiomark/idiomark/tree/main/examples) directory for full working examples.
 
 ## Complete Application Example
 
 ```typescript
-import { IdiomarkSDK, IdiomarkError, IdiomarkErrorCode } from '@idiomark/sdk'
+import { IdiomarkClient, IdiomarkError, IdiomarkErrorCode } from '@idiomark/sdk'
+import { loadIdiomarkFile } from '@idiomark/core'
 
 class ChatBot {
-  private sdk: IdiomarkSDK
-  private personalityId: string
+  private client: IdiomarkClient
+  private personality: Personality
 
-  constructor(personalityId: string) {
-    this.personalityId = personalityId
-    this.sdk = new IdiomarkSDK({
-      apiKey: process.env.IDIOMARK_API_KEY,
-      enableSync: true,
-      debug: process.env.NODE_ENV === 'development'
+  constructor(personalityPath: string) {
+    this.client = new IdiomarkClient({
+      apiKey: process.env.OPENAI_API_KEY,
+      model: 'gpt-4'
     })
-
-    // Set up error handling
-    this.sdk.onError = (error) => {
-      console.error('SDK Error:', error)
-    }
-
-    // Handle file updates
-    this.sdk.onFileChanged = (file) => {
-      console.log('Personality updated:', file.id)
-    }
   }
 
   async start() {
-    await this.sdk.initialize()
-    await this.sdk.startSync()
-    this.sdk.subscribe(this.personalityId)
+    const file = await loadIdiomarkFile(this.personalityPath)
+    this.personality = file.personality
+    this.client.setPersonality(this.personality)
     console.log('ChatBot ready!')
   }
 
   async chat(message: string): Promise<string> {
     try {
-      const response = await this.sdk.respond({
+      const response = await this.client.generate({
         message,
-        personalityId: this.personalityId,
+        personality: this.personality,
         temperature: 0.7,
         maxTokens: 500
       })
@@ -2003,21 +1023,15 @@ class ChatBot {
       throw error
     }
   }
-
-  async stop() {
-    await this.sdk.dispose()
-  }
 }
 
 // Usage
 async function main() {
-  const bot = new ChatBot('brand-personality')
+  const bot = new ChatBot('./brand-personality.idiomark')
   await bot.start()
 
   const response = await bot.chat('Hello!')
   console.log(response)
-
-  await bot.stop()
 }
 
 main()

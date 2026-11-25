@@ -9,37 +9,26 @@ Deep dive into the Idiomark system architecture, data flows, and design decision
 1. [System Architecture](#system-architecture)
 2. [Component Design](#component-design)
 3. [Data Flows](#data-flows)
-4. [Security Model](#security-model)
-5. [Scalability Considerations](#scalability-considerations)
-6. [Design Decisions](#design-decisions)
+4. [Design Decisions](#design-decisions)
+5. [Performance Optimization](#performance-optimization)
 
 ---
 
 ## Data Flow Overview
 
-The Idiomark processes user data through a structured pipeline, transforming raw content from various platforms into AI-ready personality profiles.
+Idiomark processes user-provided text samples through a structured pipeline, transforming raw writing into AI-ready personality profiles.
 
 ```mermaid
 ---
 title: Idiomark Data Flow
 ---
 flowchart LR
-    subgraph Sources["Data Sources"]
+    subgraph Sources["Text Sources"]
         direction TB
-        A1["Twitter/X"]
-        A2["GitHub"]
-        A3["Reddit"]
-        A4["Discord"]
-        A5["Bluesky"]
-    end
-
-    subgraph Adapters["Platform Adapters"]
-        direction TB
-        B1["Twitter Adapter"]
-        B2["GitHub Adapter"]
-        B3["Reddit Adapter"]
-        B4["Discord Adapter"]
-        B5["Bluesky Adapter"]
+        A1["Emails"]
+        A2["Chat logs"]
+        A3["Posts"]
+        A4["Documents"]
     end
 
     subgraph Core["Idiomark Core"]
@@ -56,13 +45,7 @@ flowchart LR
         F1["AI Response"]
     end
 
-    A1 --> B1
-    A2 --> B2
-    A3 --> B3
-    A4 --> B4
-    A5 --> B5
-
-    B1 & B2 & B3 & B4 & B5 --> C1
+    A1 & A2 & A3 & A4 --> C1
 
     C1 --> C2
     C2 --> C3
@@ -72,7 +55,6 @@ flowchart LR
     E1 --> F1
 
     style Sources fill:#e1f5fe,stroke:#01579b,stroke-width:2px
-    style Adapters fill:#fff3e0,stroke:#e65100,stroke-width:2px
     style Core fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
     style Output fill:#fce4ec,stroke:#880e4f,stroke-width:2px
 ```
@@ -81,9 +63,8 @@ flowchart LR
 
 | Stage | Description |
 |-------|-------------|
-| **Data Sources** | User content from social platforms, code repositories, forums, and messaging apps |
-| **Adapters** | Platform-specific connectors that normalize data into a common format |
-| **Extractor** | Processes raw content and extracts relevant personality signals |
+| **Text Sources** | Writing samples the user provides: emails, chat logs, posts, documents |
+| **Extractor** | Processes raw text and extracts relevant personality signals |
 | **Analyzer** | Performs NLP analysis, pattern detection, and trait identification |
 | **Generator** | Creates structured Idiomark files with validated personality profiles |
 | **Inference Engine** | Loads Idiomark files and generates context-aware AI responses |
@@ -98,34 +79,29 @@ flowchart LR
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                              Applications                                │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
-│  │   Web App    │  │   iOS App    │  │ Android App  │  │    CLI       │  │
-│  │   (Next.js)  │  │   (Swift)    │  │  (Kotlin)    │  │   (Node.js)  │  │
+│  │   Web App    │  │  MCP Agent   │  │  HTTP API    │  │    CLI       │  │
+│  │              │  │              │  │   Server     │  │   (Node.js)  │  │
 │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘  │
-└─────────┼─────────────────┼─────────────────┼─────────────────┼────────────┘
+└─────────┼─────────────────┼─────────────────┼─────────────────┼──────────┘
           │                 │                 │                 │
           └─────────────────┴─────────────────┴─────────────────┘
                                     │
           ┌───────────────────────────────────────────────────┐
-          │              Idiomark Layer (Monorepo)        │
-          │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────┐  │
-          │  │  Core   │  │Storage  │  │  Sync   │  │ ... │  │
-          │  └─────────┘  └─────────┘  └─────────┘  └─────┘  │
-          │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────┐  │
-          │  │Adapters │  │Identity │  │  Teams  │  │ ... │  │
-          │  └─────────┘  └─────────┘  └─────────┘  └─────┘  │
-          │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────┐  │
-          │  │ Mobile  │  │Version  │  │ Browser │  │ ... │  │
-          │  │  SDKs   │  │ History │  │Extension│  │     │  │
-          │  └─────────┘  └─────────┘  └─────────┘  └─────┘  │
+          │              Idiomark Layer (Monorepo)             │
+          │  ┌─────────┐  ┌─────────┐  ┌────────────┐          │
+          │  │  Core   │  │   SDK   │  │ Inference  │          │
+          │  └─────────┘  └─────────┘  └────────────┘          │
+          │  ┌─────────┐  ┌─────────┐  ┌────────────┐          │
+          │  │   CLI   │  │   MCP   │  │ Projectors │          │
+          │  └─────────┘  └─────────┘  └────────────┘          │
           └──────────────────────────┬────────────────────────────┘
                                      │
           ┌──────────────────────────┴────────────────────────────┐
-          │                   External Services                     │
-          │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────┐   │
-          │  │   AWS   │  │Cloudflare│  │  OpenAI  │  │ ... │   │
-          │  │   S3    │  │    R2    │  │  Anthropic│ │     │   │
-          │  └─────────┘  └─────────┘  └─────────┘  └─────┘   │
-          └──────────────────────────────────────────────────────┘
+          │              LLM Providers (user-configured)           │
+          │  ┌──────────┐  ┌──────────┐  ┌──────────────────┐      │
+          │  │ Anthropic│  │  OpenAI  │  │ Local (Ollama...) │      │
+          │  └──────────┘  └──────────┘  └──────────────────┘      │
+          └────────────────────────────────────────────────────────┘
 ```
 
 ### Package Dependencies
@@ -134,39 +110,20 @@ flowchart LR
 @idiomark/core
   └── (no internal dependencies)
 
-@idiomark/adapters
+@idiomark/sdk
   └── @idiomark/core
 
-@idiomark/storage
-  ├── @idiomark/core
-  ├── @aws-sdk/client-s3
-  └── @cloudflare/workers-types
-
-@idiomark/sync
-  ├── @idiomark/storage
-  └── ws (WebSocket)
-
-@idiomark/identity
+@idiomark/inference
   └── @idiomark/core
-  ├── tweetnacl (crypto)
-  ├── @noble/curves (crypto)
-  └── uuid
 
-@idiomark/teams
-  ├── @idiomark/core
-  ├── @idiomark/storage
-  └── zod (validation)
+@idiomark/mcp
+  └── @idiomark/core
 
-@idiomark/mobile-sdk-ios
-  ├── @idiomark/storage
-  ├── @idiomark/sync
-  └── @idiomark/inference
+@idiomark/projectors
+  └── @idiomark/core
 
-@idiomark/mobile-sdk-android
-  ├── @idiomark/storage
-  ├── @idiomark/sync
-  ├── @idiomark/inference
-  └── okhttp3 (networking)
+@idiomark/cli
+  └── @idiomark/core
 ```
 
 ---
@@ -180,7 +137,7 @@ flowchart LR
 **Key Classes**:
 
 ```typescript
-IdiomarkExtractor     // Extract personality from content
+IdiomarkExtractor     // Extract personality from text samples
 IdiomarkGenerator     // Generate Idiomark file from personality
 IdiomarkValidator     // Validate Idiomark file structure
 IdiomarkReader        // Consume personality for inference
@@ -190,203 +147,33 @@ IdiomarkReader        // Consume personality for inference
 - Pure functional programming for data transformations
 - Immutable data structures
 - Zod for runtime validation
-- Adapter pattern for extensibility
+- JSON Schema-validated `.idiomark` documents
 
-### 2. Storage (@idiomark/storage)
+### 2. Inference (@idiomark/inference)
 
-**Purpose**: Multi-provider cloud storage with caching and encryption.
+**Purpose**: Applies a personality profile to AI responses, pointed at a user-configured LLM provider.
 
-**Architecture**:
+**Design Principles**:
+- Personality strength modes (strict / balanced / subtle / custom)
+- Provider-agnostic: works with cloud or local LLMs
+- Prompt construction isolated from provider clients
 
-```
-┌──────────────────────────────────────────────┐
-│              IdiomarkStorage (Manager)             │
-│  ┌─────────────────────────────────────────┐  │
-│  │     AbstractStorageAdapter (Base)      │  │
-│  │  - Event emission                       │  │
-│  │  - Retry logic with exponential backoff  │  │
-│  │  - In-memory caching with TTL            │  │
-│  │  - Rate limiting                         │  │
-│  └─────────────────────────────────────────┘  │
-│                     │                        │
-│  ┌──────────────┐   ┌──────────────┐        │
-│  │ S3Adapter    │   │ R2Adapter    │   ...   │
-│  └──────────────┘   └──────────────┘        │
-└──────────────────────────────────────────────┘
-```
+### 3. MCP (@idiomark/mcp)
 
-**Design Patterns**:
-- **Adapter Pattern**: Abstract base with provider-specific implementations
-- **Strategy Pattern**: Different storage strategies (cache-first, write-through)
-- **Observer Pattern**: Event emission for lifecycle hooks
+**Purpose**: Exposes a personality as MCP tools and resources for agents.
 
-### 3. Sync (@idiomark/sync)
+**Design Principles**:
+- Context mode (read-only) and engine mode (generative)
+- stdio or HTTP transport
+- Local-first: no LLM required for read-only use
 
-**Purpose**: Real-time WebSocket-based synchronization.
+### 4. Projectors (@idiomark/projectors)
 
-**Architecture**:
+**Purpose**: Project an existing profile onto external systems (MCP servers, HTTP APIs) — the opposite direction of extraction.
 
-```
-┌─────────────────────────────────────────────────────┐
-│                    Sync Server                        │
-│  ┌──────────────────────────────────────────────┐  │
-│  │     WebSocket Server (ws library)          │  │
-│  │  - Connection manager                        │  │
-│  │  - JWT authentication                        │  │
-│  │  - Broadcast engine                           │  │
-│  │  - Heartbeat monitor                         │  │
-│  └──────────────────────────────────────────────┘  │
-│                                                       │
-│  ┌──────────────┐  ┌──────────────┐                │
-│  │ Channel:     │  │ Channel:     │                │
-│  │ idiomark:{fileId}  │  │ user:{userId} │                │
-│  └──────────────┘  └──────────────┘                │
-└─────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────┐
-│                    Sync Client                        │
-│  ┌──────────────────────────────────────────────┐  │
-│  │     WebSocket Client                         │  │
-│  │  - Auto-reconnection                          │  │
-│  │  - Offline event queue                       │  │
-│  │  - Message routing                            │  │
-│  │  - Subscription management                   │  │
-│  └──────────────────────────────────────────────┘  │
-│                                                       │
-│  ┌─────────────────────────────────────────────┐   │
-│  │        Offline Queue                         │   │
-│  │  - Stores events when disconnected          │   │
-│  │  - Flushes on reconnect                      │   │
-│  └─────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────┘
-```
-
-**Design Patterns**:
-- **Publisher-Subscriber**: Channel-based messaging
-- **Command Pattern**: Encapsulated actions in message types
-- **State Pattern**: Connection state management
-
-### 4. Identity (@idiomark/identity)
-
-**Purpose**: Privacy-preserving identity verification with ZK proofs.
-
-**Architecture**:
-
-```
-┌─────────────────────────────────────────────────────┐
-│                 Identity Verification                 │
-│                                                       │
-│  ┌──────────────┐  ┌──────────────┐  ┌─────────┐  │
-│  │   Crypto     │  │    Claims   │  │Verifier │  │
-│  │  - Keys      │  │  - Issue     │  │- Verify │  │
-│  │  - Sign      │  │  - Revoke    │  │- Score  │  │
-│  │  - DID       │  │  - Validate  │  │         │  │
-│  └──────────────┘  └──────────────┘  └─────────┘  │
-│                                                       │
-│  ┌─────────────────────────────────────────────┐   │
-│  │     Zero-Knowledge Proof System             │   │
-│  │  - Ownership proofs                         │   │
-│  │  - Timestamp proofs                         │   │
-│  │  - Authorship proofs                         │   │
-│  │  - Membership proofs                        │   │
-│  └─────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────┘
-```
-
-**Design Patterns**:
-- **Builder Pattern**: Fluent claim construction
-- **Strategy Pattern**: Different proof types
-- **Factory Pattern**: Key and claim generation
-
-### 5. Teams (@idiomark/teams)
-
-**Purpose**: Team collaboration with RBAC.
-
-**Architecture**:
-
-```
-┌─────────────────────────────────────────────────────┐
-│                   Team Collaboration                   │
-│                                                       │
-│  ┌──────────────┐  ┌──────────────┐  ┌─────────┐  │
-│  │ TeamManager  │  │MemberManager │  │Resource │  │
-│  │ - CRUD       │  │ - Add/Remove  │  │Manager │  │
-│  │ - Stats      │  │ - Roles      │  │- Share  │  │
-│  └──────────────┘  └──────────────┘  └─────────┘  │
-│                                                       │
-│  ┌─────────────────────────────────────────────┐   │
-│  │         Permission Checker (RBAC)           │   │
-│  │  - Role-based access control                │   │
-│  │  - Resource ownership checks                │   │
-│  │  - Permission conditions                    │   │
-│  └─────────────────────────────────────────────┘   │
-│                                                       │
-│  ┌─────────────────────────────────────────────┐   │
-│  │         Invitation Manager                   │   │
-│  │  - Token-based invites                     │   │
-│  │  - Email delivery                          │   │
-│  │  - Expiration handling                      │   │
-│  └─────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────┘
-```
-
-**Design Patterns**:
-- **ACL Pattern**: Access Control Lists with role inheritance
-- **Specification Pattern**: Permission conditions
-- **Repository Pattern**: Data access abstraction
-
-### 6. Mobile SDKs
-
-#### iOS SDK
-
-```
-┌─────────────────────────────────────────────┐
-│              IdiomarkSDK (Swift)                    │
-│                                               │
-│  ┌─────────────────────────────────────────┐  │
-│  │         State Management               │  │
-│  │  - @Published properties                │  │
-│  │  - ObservableObject protocol           │  │
-│  └─────────────────────────────────────────┘  │
-│                                               │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  │
-│  │ Storage  │  │  Sync    │  │Inference │  │
-│  │  Client  │  │  Client  │  │  Client  │  │
-│  └──────────┘  └──────────┘  └──────────┘  │
-│                                               │
-│  ┌─────────────────────────────────────────┐  │
-│  │         Swift Concurrency               │  │
-│  │  - async/await                         │  │
-│  │  - Actor pattern                        │  │
-│  └─────────────────────────────────────────┘  │
-└─────────────────────────────────────────────┘
-```
-
-#### Android SDK
-
-```
-┌─────────────────────────────────────────────┐
-│             IdiomarkSDK (Kotlin)                    │
-│                                               │
-│  ┌─────────────────────────────────────────┐  │
-│  │         State Management               │  │
-│  │  - StateFlow                            │  │
-│  │  - Coroutines                           │  │
-│  └─────────────────────────────────────────┘  │
-│                                               │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  │
-│  │Storage  │  │  Sync    │  │Inference │  │
-│  │  Client  │  │  Client  │  │  Client  │  │
-│  └──────────┘  └──────────┘  └──────────┘  │
-│                                               │
-│  ┌─────────────────────────────────────────┐  │
-│  │         Android Architecture           │  │
-│  │  - Singleton object                    │  │
-│  │  - Lazy initialization                  │  │
-│  │  - OkHttp networking                   │  │
-│  └─────────────────────────────────────────┘  │
-└─────────────────────────────────────────────┘
-```
+**Design Principles**:
+- Shared base adapter (rate limiting, caching, retry, metrics)
+- Reusable personality modes across projector types
 
 ---
 
@@ -395,16 +182,8 @@ IdiomarkReader        // Consume personality for inference
 ### Flow 1: Personality Extraction
 
 ```
-User Content (Tweets, Posts, Code)
+User Text Samples (Emails, Posts, Documents)
         ↓
-┌─────────────────────────────────────────────────┐
-│              Platform Adapters                  │
-│  - TwitterAdapter                            │
-│  - GitHubAdapter                             │
-│  - RedditAdapter                             │
-└──────────────┬────────────────────────────────┘
-               │
-               ↓
 ┌─────────────────────────────────────────────────┐
 │               IdiomarkAnalyzer                     │
 │  - NLP processing                            │
@@ -418,7 +197,7 @@ User Content (Tweets, Posts, Code)
 │              IdiomarkGenerator                     │
 │  - Structure validation                      │
 │  - File creation                            │
-│  - Signature generation                     │
+│  - Optional signature                       │
 └──────────────┬────────────────────────────────┘
                │
                ↓
@@ -427,141 +206,33 @@ User Content (Tweets, Posts, Code)
         └─────────┘
 ```
 
-### Flow 2: Cloud Storage
+### Flow 2: Personality Inference
 
 ```
+        ┌───────────────┐
+        │ Idiomark File │
+        └───────┬───────┘
+               │
+               ↓
 ┌─────────────────────────────────────────────────┐
-│               Application                      │
-│  - Web, iOS, Android, CLI                     │
+│              Inference Engine                      │
+│  - Load and validate profile                  │
+│  - Build personality system prompt            │
+│  - Apply mode (strict/balanced/subtle)        │
 └──────────────┬────────────────────────────────┘
                │
                ↓
 ┌─────────────────────────────────────────────────┐
-│              IdiomarkStorage                        │
-│  - Encryption (AES-256-GCM)                   │
-│  - Compression                               │
-│  - ETag calculation                          │
+│              LLM Provider                          │
+│  - User-configured (cloud or local)           │
 └──────────────┬────────────────────────────────┘
                │
                ↓
-        ┌───────┴────────┐
-        │ Storage Adapter │
-        │  (S3, R2, FS)  │
-        └────────────────┘
-               │
-               ↓
-        ┌─────────────────┐
-        │  Cloud Storage   │
-        │  (S3, R2, etc.) │
-        └─────────────────┘
+        ┌───────────────┐
+        │ In-character   │
+        │ AI Response    │
+        └───────────────┘
 ```
-
-### Flow 3: Real-Time Sync
-
-```
-┌──────────────────────┐         ┌──────────────────────┐
-│    Client A          │         │    Client B          │
-│  ┌────────────────┐  │         │  ┌────────────────┐  │
-│  │  Local Storage │  │         │  │  Local Storage │  │
-│  └───────┬────────┘  │         │  └───────┬────────┘  │
-└────────┼───────────┘         └────────┼───────────┘
-         │                             │
-         └──────────┬──────────────────┘
-                    │ WebSocket
-                    ↓
-         ┌──────────────────────┐
-         │   Sync Server        │
-         │  - Broadcast engine  │
-         │  - Presence tracker │
-         └──────────────────────┘
-```
-
-### Flow 4: Identity Verification
-
-```
-┌──────────────────────┐
-│      User            │
-└──────────┬───────────┘
-           │
-           ↓
-┌──────────────────────┐
-│  Generate Keys       │
-│  - ed25519 keypair  │
-│  - DID generation   │
-└──────────┬───────────┘
-           │
-           ↓
-┌──────────────────────┐
-│  Issue Claim         │
-│  - Platform link     │
-│  - ZK proof         │
-│  - Signature        │
-└──────────┬───────────┘
-           │
-           ↓
-┌──────────────────────┐
-│  Verify Claim        │
-│  - Proof validation │
-│  - Signature check  │
-│  - Trust scoring    │
-└──────────────────────┘
-```
-
----
-
-## Security Model
-
-### Encryption Strategy
-
-1. **Client-Side Encryption**
-   - Files encrypted before upload
-   - AES-256-GCM encryption
-   - Keys stored securely (Keychain/Keystore)
-
-2. **Zero-Knowledge Proofs**
-   - Prove ownership without revealing private data
-   -zk-SNARKs for compact proofs
-   - Verifier contracts on-chain
-
-3. **Authentication**
-   - JWT-based API authentication
-   - Token rotation and refresh
-   - Multi-factor auth support
-
-### Data Privacy
-
-| Data Type | Storage | Encryption | Access |
-|-----------|---------|------------|--------|
-| Idiomark Files | Encrypted at rest | AES-256-GCM | Owner + shared users |
-| Identity Keys | Encrypted | Hardware-backed | Owner only |
-| Sync Tokens | Ephemeral | TLS in transit | Authenticated users |
-| Audit Logs | Encrypted | AES-256 | Team admins |
-
----
-
-## Scalability Considerations
-
-### Storage Scaling
-
-- **S3/R2**: Designed for infinite horizontal scaling
-- **CDN Caching**: Public files cached at edge
-- **ETag Caching**: Reduces unnecessary transfers
-- **Pagination**: All list operations support pagination
-
-### Sync Scaling
-
-- **Connection Pooling**: WebSocket server scales horizontally
-- **Channel Sharding**: Broadcast to channel subsets
-- **Message Queues**: Offline queues for reliability
-- **Heartbeat**: Keep-alive with ping-pong
-
-### API Rate Limits
-
-| Tier | Requests/Min | Concurrent | Burst |
-|------|-------------|-----------|-------|
-| Free | 60 | 5 | 10 |
-| Pro | 600 | 50 | 100 |
-| Enterprise | 6000 | 500 | 1000 |
 
 ---
 
@@ -579,7 +250,7 @@ User Content (Tweets, Posts, Code)
 - **Type Safety**: Catches errors at compile time
 - **Great IDE Support**: Autocomplete, refactoring
 - **Easy Adoption**: Familiar to most developers
-- **Cross-Platform**: Runs in Node.js, browsers, mobile
+- **Cross-Platform**: Runs in Node.js and browsers
 
 ### Why Separate Packages?
 
@@ -588,12 +259,12 @@ User Content (Tweets, Posts, Code)
 - **Clear Boundaries**: Each package has a single responsibility
 - **Flexibility**: Mix and match as needed
 
-### Why Mobile SDKs?
+### Why a File Format, Not a Service?
 
-- **Native Performance**: Better than web views
-- **Offline Support**: Local caching and sync
-- **Push Notifications**: Real-time updates
-- **Platform Features**: Native UI components
+- **Ownership**: The profile lives wherever you put it
+- **Portability**: Any system that reads JSON can consume it
+- **Privacy**: Nothing leaves your machine unless you choose a provider
+- **Simplicity**: No accounts, no servers, no lock-in
 
 ---
 
@@ -601,24 +272,10 @@ User Content (Tweets, Posts, Code)
 
 ### Extraction Optimization
 
-- **Chunking**: Large content split into chunks
-- **Parallel Processing**: Multiple sources processed concurrently
+- **Chunking**: Large text corpora split into chunks
+- **Parallel Processing**: Multiple samples processed concurrently
 - **Caching**: Reuse previous extractions
 - **Incremental Updates**: Update only changed content
-
-### Storage Optimization
-
-- **Compression**: Gzip compression before upload
-- **Batch Operations**: Combine multiple operations
-- **Lazy Loading**: Load only what's needed
-- **Indexing**: Fast lookup by ID, tags, metadata
-
-### Sync Optimization
-
-- **Delta Sync**: Only sync changed data
-- **Compression**: WebSocket message compression
-- **Connection Pooling**: Reuse connections
-- **Smart Reconnection**: Exponential backoff
 
 ---
 
