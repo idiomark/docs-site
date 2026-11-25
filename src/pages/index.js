@@ -8,26 +8,27 @@ import styles from './index.module.css';
 
 function HomepageHero() {
   const idiomarkExample = `{
-  "$schema": "https://docs.idiomark.org/schema/v1",
-  "identity": {
-    "name": "Your Name",
-    "platforms": ["twitter", "github", "discord"]
-  },
-  "voice": {
-    "tone": "casual-technical",
-    "formality": 0.3,
-    "humor": 0.6,
-    "vocabulary": ["specific", "words", "you", "use"]
-  },
-  "traits": {
-    "openness": 0.85,
-    "conscientiousness": 0.72,
-    "extraversion": 0.45
+  "idiomark": "1.0.0",
+  "id": "idiomark_your_name",
+  "created": "2026-11-25T00:00:00Z",
+  "updated": "2026-11-25T00:00:00Z",
+  "metadata": { "entity": { "name": "Your Name", "type": "human" } },
+  "personality": {
+    "voice": {
+      "tone": { "primary": "casual", "secondary": "humorous", "confidence": 0.87 },
+      "formality": 0.3,
+      "humor": 0.6
+    },
+    "traits": {
+      "openness": 0.85,
+      "conscientiousness": 0.72,
+      "extraversion": 0.45
+    }
   }
 }`;
 
-  const cliExample = `# Extract your personality from any platform
-idiomark extract --twitter --github --discord -o me.idiomark.json
+  const cliExample = `# Extract a profile from your own writing
+idiomark extract text --input samples/ -o me.idiomark.json
 
 # Chat with your own profile
 idiomark chat me.idiomark.json
@@ -53,7 +54,7 @@ import { Idiomark } from '@idiomark/core'`;
           </Heading>
 
           <p className={styles.heroDescription}>
-            Extract your voice from any platform. Generate a single <code>.idiomark</code> file
+            Extract your voice from your own writing. Generate a single <code>.idiomark</code> file
             that works with any AI system—consistent, portable, yours forever.
           </p>
 
@@ -88,7 +89,7 @@ import { Idiomark } from '@idiomark/core'`;
             </pre>
           </div>
           <div className={styles.artifactFooter}>
-            <span className={styles.artifactStamp}>◆ ARCHIVE CLASS: SOUL_PATTERN</span>
+            <span className={styles.artifactStamp}>◆ FORMAT: IDIOMARK V1</span>
           </div>
         </div>
       </div>
@@ -123,7 +124,7 @@ function StatSection() {
     <section className={styles.statsSection}>
       <div className="container">
         <div style={{display: 'flex', justifyContent: 'center', gap: '4rem', flexWrap: 'wrap'}}>
-          <Stat number="20+" label="Platform Adapters" />
+          <Stat number="15" label="CLI Commands" />
           <Stat number="100%" label="TypeScript" />
           <Stat number="V1+V2" label="Stable + Beta" />
           <Stat number="MIT" label="Open Source" />
@@ -158,7 +159,7 @@ function WhyIdiomark() {
               <p>
                 Idiomark provides a standardized JSON format for personality profiles that works
                 across any AI system. Extract once, use everywhere—with consistent, recognizable results.
-                Your digital soul, preserved forever.
+                Your voice, portable forever.
               </p>
             </div>
           </div>
@@ -194,7 +195,7 @@ function HomepageFeatures() {
         <div className="row">
           <Feature
             title="Extract Personality"
-            description="Capture voice, tone, patterns, and domain knowledge from 20+ platforms with a single CLI command."
+            description="Capture voice, tone, patterns, and domain knowledge from your own writing with a single CLI command."
           />
           <Feature
             title="Portable Profiles"
@@ -208,8 +209,8 @@ function HomepageFeatures() {
 
         <div className="row" style={{marginTop: '1.5rem'}}>
           <Feature
-            title="Adapter Framework"
-            description="TypeScript templates and extensible architecture for building custom platform adapters."
+            title="MCP Server"
+            description="Expose profiles to AI agents over the Model Context Protocol with @idiomark/mcp."
           />
           <Feature
             title="V2 Experimental"
@@ -239,8 +240,8 @@ console.log(response.content)`;
   const bashCode = `# Install CLI
 npm install -g @idiomark/cli
 
-# Extract personality from your platforms
-idiomark extract --twitter --github -o me.idiomark.json
+# Extract a profile from your own writing
+idiomark extract text --input samples/ -o me.idiomark.json
 
 # Chat with your personality
 idiomark chat me.idiomark.json`;
@@ -293,7 +294,7 @@ idiomark chat me.idiomark.json`;
                   <div className={clsx(styles.codeCardDot, styles.codeCardDotGreen)}></div>
                 </div>
                 <div className={styles.codeCardMeta}>
-                  <span>Archive Class: SOUL_PATTERN</span>
+                  <span>Format: Idiomark v1</span>
                   <span>v1.0.0</span>
                 </div>
               </div>
@@ -320,9 +321,9 @@ function CTASection() {
   return (
     <section className={styles.ctaSection}>
       <div className="container" style={{ position: 'relative' }}>
-        <h2>Ready to Preserve Your Digital Soul?</h2>
+        <h2>Make AI Sound Like You</h2>
         <p>
-          Join the growing community of digital archivists preserving their personality for the AI age.
+          One portable file. Every model. Still you.
         </p>
         <Link
           className="button button--primary button--lg"
