@@ -19,7 +19,7 @@ const config = {
   organizationName: 'idiomark',
   projectName: 'docs-site',
 
-  // Hardening: Warn on broken links (allow i18n builds to succeed)
+  // Hardening: Warn on broken links
   onBrokenLinks: 'warn',
   markdown: {
     format: 'mdx',
@@ -39,24 +39,6 @@ const config = {
 
   // Hardening: Add trailing slash for consistent URLs
   trailingSlash: false,
-
-  // i18n temporarily disabled - re-enable when content is stable
-  // Original locales: ['en', 'zh-Hans', 'ja', 'ko', 'es', 'pt-BR', 'fr', 'de']
-  // i18n folder preserved at ./i18n/ for future translation work
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'zh-Hans', 'ja', 'ko', 'es', 'pt-BR', 'fr', 'de'],
-    localeConfigs: {
-      'en': { label: 'English' },
-      'zh-Hans': { label: '简体中文' },
-      'ja': { label: '日本語' },
-      'ko': { label: '한국어' },
-      'es': { label: 'Español' },
-      'pt-BR': { label: 'Português (Brasil)' },
-      'fr': { label: 'Français' },
-      'de': { label: 'Deutsch' },
-    },
-  },
 
   presets: [
     [
@@ -161,10 +143,6 @@ const config = {
           {
             href: 'https://github.com/idiomark/idiomarkengine',
             label: 'GitHub',
-            position: 'right',
-          },
-          {
-            type: 'localeDropdown',
             position: 'right',
           },
           {
