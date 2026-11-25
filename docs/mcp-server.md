@@ -610,8 +610,7 @@ When using cloud LLMs, you will be warned before data is sent. Only proceed if y
 | Feature | @idiomark/mcp | Context7 | Clueo |
 |---------|----------|----------|-------|
 | **Purpose** | Personality context | Code context | Personality engine |
-| **Data Extraction** | 43+ platforms | Codebases | Manual config |
-| **Source-Available** | Yes (BUSL 1.1) | Yes (BUSL 1.1) | Yes (BUSL 1.1) |
+| **Data Extraction** | From text samples | Codebases | Manual config |
 | **MCP Server** | Yes | Yes | Yes |
 | **Local LLM** | Yes | No | Yes |
 | **User's API Key** | Yes | No | No |

@@ -6,21 +6,11 @@ Thanks for your interest in contributing! Idiomark is an open protocol, and we w
 
 We welcome contributions in many forms:
 
-- **Adapters** - Build integrations for new platforms (earn bounties!)
 - **Documentation** - Improve guides and examples
 - **Bug Reports** - Help us find and fix issues
 - **Feature Requests** - Suggest improvements
 - **Code Review** - Review pull requests
 - **Community** - Help other users
-
-### Adapter Contributors
-
-Want to build an adapter? Check out:
-
-- **[Adapter Contribution Guide](./contributing-adapters.md)** - Step-by-step guide for building adapters
-- **[Adapter Quality Standards](./adapter-quality.md)** - Quality criteria and checklist
-- **[Bounties](https://idiomark.org/bounties)** - Earn money for building adapters
-- **[Hall of Fame](https://idiomark.org/hall-of-fame)** - See who's contributing
 
 ## Quick Start
 
@@ -61,7 +51,9 @@ idiomark/
 │   ├── cli/          # Command-line interface
 │   ├── core/         # Core extraction/validation logic
 │   ├── sdk/          # Developer SDK
-│   └── adapters/     # Platform adapters (Twitter, GitHub, etc.)
+│   ├── inference/    # Personality application engine
+│   ├── mcp/          # MCP server for agents
+│   └── projectors/   # Project profiles onto external systems
 ├── docs/             # Protocol specification
 ├── examples/         # Example .idiomark files
 └── turbo.json        # Monorepo config
@@ -81,7 +73,7 @@ idiomark/
 Use conventional commits:
 
 ```
-feat: add Twitter platform adapter
+feat: add new personality dimension validation
 fix: resolve validation error for missing fields
 docs: update spec with new personality dimensions
 test: add tests for IdiomarkExtractor
@@ -110,35 +102,9 @@ When reporting issues, please include:
 
 - **[Quick Start Guide](./quickstart.md)** - Get started in 5 minutes
 - **[Protocol Specification](./spec.md)** - Complete protocol spec
-- **[Adapter Implementation](./adapters-guide.md)** - How adapters work
 - **[SDK Documentation](./sdk.md)** - Developer SDK guide
 - **[Examples](./examples.md)** - Usage examples
 - **[FAQ](./faq.md)** - Frequently asked questions
-
-## Adapter Contribution Flow
-
-```mermaid
-graph LR
-    A[Choose Adapter] --> B[Claim Bounty]
-    B --> C[Implement]
-    C --> D[Test]
-    D --> E[Submit PR]
-    E --> F[Review]
-    F --> G[Merge]
-    G --> H[Get Paid!]
-```
-
-1. **Browse** [bounties.yaml](https://github.com/idiomark/idiomarkengine/blob/main/bounties.yaml) for available adapters
-2. **Claim** by commenting on the issue or using the CLI
-3. **Implement** following [contributing-adapters.md](./contributing-adapters.md)
-4. **Test** to ensure >80% coverage
-5. **Submit** a PR with the [adapter template](https://github.com/idiomark/idiomarkengine/blob/main/.github/PULL_REQUEST_TEMPLATE/adapter.md)
-6. **Review** with maintainers (2+ approvals required)
-7. **Merge** and receive bounty payment
-
-## Hall of Fame
-
-Top contributors are recognized in the [Hall of Fame](https://idiomark.org/hall-of-fame). Build an adapter to get listed!
 
 ## License
 

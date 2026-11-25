@@ -1,7 +1,7 @@
 ---
 title: Idiomark | Personality Characterization for AI
 description: A standardized format for capturing, storing, and using human personality traits for AI generation. Create consistent, portable AI personalities.
-keywords: [idiomark, personality, ai, protocol, characterization, ai personality, digital twin, portable personality]
+keywords: [idiomark, personality, ai, protocol, characterization, ai personality, portable personality]
 sidebar_position: 1
 slug: /intro
 ---
@@ -37,7 +37,7 @@ slug: /intro
   }}>TypeScript</span>
 </div>
 
-**The missing standard for AI personality.** Extract your voice from any platform, generate a single `.idiomark` file, and use it with any AI system.
+**The missing standard for AI personality.** Extract your voice from your own writing, generate a single `.idiomark` file, and use it with any AI system.
 
 ---
 
@@ -83,8 +83,8 @@ npm install @idiomark/core
 ### Basic Usage
 
 ```bash
-# 1. Extract a personality from text
-idiomark extract --twitter --github -o my-personality.idiomark.json
+# 1. Extract a personality from text samples
+idiomark extract text --input "your-writing-samples-here" --output my-personality.idiomark.json
 
 # 2. View the personality profile
 idiomark info my-personality.idiomark.json
@@ -106,7 +106,6 @@ idiomark serve my-personality.idiomark.json -p 3000
 | [Specification](spec.md)      | Full Idiomark file format specification   |
 | [CLI Reference](cli.md)       | Command-line interface documentation |
 | [SDK Guide](sdk.md)           | Programmatic usage                   |
-| [Adapters](adapters/index.md) | Building custom platform adapters    |
 
 ---
 
@@ -122,7 +121,7 @@ idiomark serve my-personality.idiomark.json -p 3000
     "entity": {
       "name": "Optional Name",
       "type": "human",
-      "sources": ["twitter", "github"]
+      "sources": ["text-samples"]
     },
     "extraction": {
       "date": "2025-01-15T00:00:00Z",
@@ -166,7 +165,7 @@ See [V2 Usage Guide](v2-usage.md) for complete experimental features documentati
 ## Links
 
 - **npm**: [@idiomark/cli](https://www.npmjs.com/package/@idiomark/cli)
-- **GitHub**: [idiomark](https://github.com/idiomark/idiomarkengine)
+- **GitHub**: [idiomark](https://github.com/idiomark/idiomark)
 - **Discord**: [Join the community](https://discord.gg/idiomark)
 
 ---

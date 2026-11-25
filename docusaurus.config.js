@@ -78,13 +78,6 @@ const config = {
             '**/*.internal.*',
           ],
         },
-        blog: {
-          path: './blog',
-          routeBasePath: 'blog',
-          blogTitle: 'Idiomark Blog',
-          blogDescription: 'Updates and announcements from the Idiomark team',
-          showReadingTime: true,
-        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -98,7 +91,7 @@ const config = {
       {
         hashed: true,
         indexDocs: true,
-        indexBlog: true,
+        indexBlog: false,
         indexPages: true,
         language: ['en'],
         highlightSearchTermsOnTargetPage: true,
@@ -148,85 +141,22 @@ const config = {
             position: 'left',
           },
           {
-            to: '/blog',
-            label: 'Blog',
+            type: 'doc',
+            docId: 'spec',
+            label: 'Specification',
             position: 'left',
           },
           {
-            type: 'dropdown',
-            label: 'Reference',
+            type: 'doc',
+            docId: 'cli',
+            label: 'CLI',
             position: 'left',
-            items: [
-              {
-                type: 'doc',
-                docId: 'spec',
-                label: 'Specification',
-              },
-              {
-                type: 'doc',
-                docId: 'sdk',
-                label: 'SDK',
-              },
-              {
-                type: 'doc',
-                docId: 'cli',
-                label: 'CLI',
-              },
-              {
-                type: 'doc',
-                docId: 'adapters/index',
-                label: 'Adapters',
-              },
-            ],
           },
           {
-            type: 'dropdown',
-            label: 'Whitepaper',
+            type: 'doc',
+            docId: 'mcp-server',
+            label: 'MCP',
             position: 'left',
-            items: [
-              {
-                type: 'doc',
-                docId: 'whitepaper/v1/index',
-                label: 'Version 1.0',
-              },
-              {
-                type: 'doc',
-                docId: 'whitepaper/v0/index',
-                label: 'Version 0.0',
-              },
-              {
-                type: 'doc',
-                docId: 'whitepaper/v2/index',
-                label: 'Version 2.0 (Draft)',
-              },
-            ],
-          },
-          {
-            type: 'dropdown',
-            label: 'Extensions',
-            position: 'left',
-            items: [
-              {
-                type: 'doc',
-                docId: 'whitepaper/peps/pep-0000',
-                label: 'Idiomark-Fun',
-              },
-              {
-                type: 'doc',
-                docId: 'whitepaper/peps/pep-0001',
-                label: 'IdiomarkD',
-              },
-              {
-                type: 'doc',
-                docId: 'whitepaper/peps/pep-0002',
-                label: 'IdiomarkH (Draft)',
-              },
-              {
-                type: 'doc',
-                docId: 'whitepaper/peps/pep-0003',
-                label: 'IdiomarkA (Draft)',
-              },
-            ],
           },
           {
             href: 'https://github.com/idiomark/idiomarkengine',
@@ -284,10 +214,6 @@ const config = {
           {
             title: 'More',
             items: [
-              {
-                label: 'Adapter Framework',
-                to: '/adapters',
-              },
               {
                 label: 'V2 Features',
                 to: '/v2-usage',

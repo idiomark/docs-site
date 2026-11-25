@@ -40,7 +40,7 @@ A `.idiomark` file is a JSON document that represents a personality blueprint. I
     "entity": {
       "name": "Optional Entity Name",
       "type": "human|brand|bot|fictional",
-      "sources": ["twitter", "github", "reddit"]
+      "sources": ["text-samples"]
     },
     "extraction": {
       "date": "2026-02-10T00:00:00Z",
@@ -256,7 +256,7 @@ For file integrity verification.
 
 ## Example Complete File
 
-See [`examples/demo.idiomark`](https://github.com/idiomark/idiomarkengine/blob/main/examples/demo.idiomark) for a complete example.
+See [`examples/demo.idiomark`](https://github.com/idiomark/idiomark/blob/main/examples/demo.idiomark) for a complete example.
 
 ## Validation
 

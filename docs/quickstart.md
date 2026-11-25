@@ -39,7 +39,7 @@ pnpm add -g @idiomark/cli
 
 ```bash
 # Clone the repo (or download demo.idiomark)
-git clone https://github.com/idiomark/idiomarkengine.git
+git clone https://github.com/idiomark/idiomark.git
 cd idiomark
 
 # Validate the demo file
@@ -56,37 +56,12 @@ idiomark serve examples/demo.idiomark
   <TabItem value="extract" label="Extract Your Own">
 
 ```bash
-# Extract from your platforms
-idiomark extract --twitter --github --output me.idiomark
+# Extract from your own text samples
+idiomark extract text --input "your-writing-samples-here" --output me.idiomark
 
 # View your personality
 idiomark info me.idiomark
 ```
-
-  </TabItem>
-  <TabItem value="extension" label="Browser Extension ⭐">
-
-:::tip No Code Required!
-The browser extension is the fastest way to try Idiomark. Inject personalities directly into ChatGPT and Claude without writing any code - perfect for quick experimentation!
-:::
-
-```bash
-# Build the extension
-cd packages/browser-extension
-pnpm install
-pnpm run build
-
-# Load in Chrome: chrome://extensions/ → Developer Mode → Load Unpacked → select "dist"
-# Load in Firefox: about:debugging → Load Temporary Add-on → select "dist/manifest.json"
-```
-
-Then:
-1. Go to [chat.openai.com](https://chat.openai.com) or [claude.ai](https://claude.ai)
-2. Click the Idiomark extension icon
-3. Select a personality (or import your .idiomark file)
-4. Start chatting - your AI responses now have personality!
-
-See [Browser Extension Guide](browser-extension.md) for full documentation.
 
   </TabItem>
 </Tabs>
@@ -142,7 +117,6 @@ node index.js
 - Read the [CLI Reference](cli.md)
 - Check out the [SDK Guide](sdk.md)
 - Understand the [Idiomark File Format](format.md)
-- Learn how to [Build Adapters](./adapters-guide.md)
 
 ## Troubleshooting
 

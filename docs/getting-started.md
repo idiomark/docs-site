@@ -1,6 +1,6 @@
 ---
 title: Getting Started | Idiomark
-description: Learn how to install and use Idiomark to create, store, and sync AI personality profiles across platforms and devices.
+description: Learn how to install and use Idiomark to create and use AI personality profiles.
 keywords: [idiomark, getting started, installation, personality profile, ai personality, tutorial, setup]
 sidebar_position: 2
 ---
@@ -13,7 +13,7 @@ Welcome to Idiomark! This guide will help you get up and running with personalit
 
 ## What is Idiomark?
 
-Idiomark (Personality-Carrying Protocol) is a universal standard for storing, syncing, and using AI personality profiles. A Idiomark file contains:
+Idiomark is a portable file format for capturing and using AI personality profiles. A Idiomark file contains:
 
 - **Voice** - How someone speaks (tone, style)
 - **Patterns** - Communication habits (emoji use, sentence length, punctuation)
@@ -29,7 +29,6 @@ Idiomark (Personality-Carrying Protocol) is a universal standard for storing, sy
 | **Gaming NPCs** | Memorable characters with unique dialogue styles |
 | **Virtual Assistants** | Personalized AI that knows your preferences |
 | **Content Creation** | Generate articles, posts, emails in your voice |
-| **Digital Twins** | Preserve and interact with personality profiles |
 
 ---
 
@@ -78,20 +77,14 @@ Let's create your first personality profile!
 ### Step 1: Extract a Personality
 
 ```bash
-# Extract from Twitter/X
-idiomark extract twitter --handle @yourhandle --output your-profile.idiomark
-
-# Extract from GitHub
-idiomark extract github --username yourusername --output your-profile.idiomark
-
-# Extract from raw text
-idiomark extract text --input "your-text-here" --output your-profile.idiomark
+# Extract from text samples you provide
+idiomark extract text --input "your-writing-samples-here" --output your-profile.idiomark
 ```
 
 ### Step 2: View Your Idiomark File
 
 ```bash
-idiomark view your-profile.idiomark
+idiomark info your-profile.idiomark
 ```
 
 This will display your personality profile in a readable format:
@@ -102,8 +95,8 @@ This will display your personality profile in a readable format:
 ╠═══════════════════════════════════════════════════════════════╣
 ║ ID: abc-123-def-456                                              ║
 ║ Entity: human                                                     ║
-║ Sources: twitter, github                                         ║
-║ Sample Size: 150 posts                                            ║
+║ Sources: text-samples                                            ║
+║ Sample Size: 150 samples                                          ║
 ║ Extracted: 2024-01-15T10:30:00Z                                 ║
 ╠═══════════════════════════════════════════════════════════════╣
 ║ Voice                                                            ║
@@ -142,7 +135,7 @@ This will display your personality profile in a readable format:
 idiomark chat your-profile.idiomark
 
 # Single prompt
-idiomark ask your-profile.idiomark "What's your opinion on React vs Vue?"
+idiomark respond your-profile.idiomark "What's your opinion on React vs Vue?"
 ```
 
 ### In Your Code
@@ -163,74 +156,11 @@ console.log(response.content)
 
 ---
 
-## Cloud Storage & Sync
-
-### Store in the Cloud
-
-```bash
-# Configure API
-idiomark config set apiKey your-api-key
-idiomark config set baseURL https://api.idiomark.org
-
-# Upload your personality
-idiomark push your-profile.idiomark
-```
-
-### Sync Across Devices
-
-```bash
-# Enable sync
-idiomark sync enable
-
-# Pull latest changes
-idiomark pull
-
-# Push your changes
-idiomark push
-```
-
----
-
-## Mobile Integration
-
-### iOS App
-
-```swift
-import IdiomarkSDK
-
-// Load personality
-let file = try await IdiomarkSDK.shared.load(id: "your-profile-id")
-
-// Generate response
-let response = try await IdiomarkSDK.shared.respond(
-    message: "Hello!",
-    personalityId: "your-profile-id"
-)
-```
-
-### Android App
-
-```kotlin
-import xyz.idiomark.sdk.IdiomarkSDK
-
-// Load personality
-val file = IdiomarkSDK.load("your-profile-id")
-
-// Generate response
-val response = IdiomarkSDK.respond(
-    message = "Hello!",
-    personalityId = "your-profile-id"
-)
-```
-
----
-
 ## Next Steps
 
 ### Learn More
 
 - 📖 [Full Documentation](./intro.md)
-- 🔌 [API Reference](./api-reference.md)
 - 📱 [SDK Guide](./sdk.md)
 
 ### Explore
@@ -240,7 +170,6 @@ val response = IdiomarkSDK.respond(
 
 ### Build
 
-- 🏗️ **Platform Adapters**: Create adapters for your favorite platforms
 - 🔌 **Integrations**: Add Idiomark to your existing tools
 - 🎮 **Applications**: Build Idiomark-powered apps and games
 
@@ -251,46 +180,11 @@ val response = IdiomarkSDK.respond(
 ### Workflow 1: Create and Use a Personality
 
 ```bash
-# 1. Extract personality
-idiomark extract twitter --handle @user --output user.idiomark
+# 1. Extract personality from your text samples
+idiomark extract text --input "your-writing-samples-here" --output user.idiomark
 
-# 2. Upload to cloud
-idiomark push user.idiomark
-
-# 3. Use in your app
-idiomark ask user.idiomark "Introduce yourself"
-```
-
-### Workflow 2: Team Collaboration
-
-```bash
-# 1. Create a team
-idiomark teams create "My Team" --tier pro
-
-# 2. Invite members
-idiomark teams invite user@example.com --role admin
-
-# 3. Share personality
-idiomark teams share user.idiomark --scope team
-
-# 4. Members can now use it
-idiomark ask user.idiomark "Hello!" --as-team "My Team"
-```
-
-### Workflow 3: Verify Identity
-
-```bash
-# 1. Generate identity keys
-idiomark identity generate
-
-# 2. Issue ownership claim
-idiomark identity claim twitter --handle @user
-
-# 3. Verify claim
-idiomark identity verify claim-id
-
-# 4. Check trust score
-idiomark identity trust your-did
+# 2. Use it in the CLI
+idiomark respond user.idiomark "Introduce yourself"
 ```
 
 ---
@@ -301,7 +195,7 @@ idiomark identity trust your-did
 Most installation problems are caused by PATH configuration or missing dependencies. If you encounter errors, try these steps in order:
 1. Verify Node.js and pnpm are correctly installed
 2. Use `npx @idiomark/cli` as an alternative to global installation
-3. Check that your API keys are set correctly with `idiomark config get apiKey`
+3. Check that your LLM provider API keys are set correctly with `idiomark config get apiKey`
 :::
 
 ### "Command not found: idiomark"
@@ -317,21 +211,11 @@ npx @idiomark/cli --help
 ### "Invalid API key"
 
 ```bash
-# Set your API key
+# Set your LLM provider API key (used for generation features)
 idiomark config set apiKey YOUR_API_KEY
 
 # Verify
 idiomark config get apiKey
-```
-
-### "Personality not found"
-
-```bash
-# Check available personalities
-idiomark list
-
-# Make sure you're using the correct ID
-idiomark view personality-id
 ```
 
 ---
