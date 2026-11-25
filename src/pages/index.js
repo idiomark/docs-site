@@ -12,18 +12,31 @@ function HomepageHero() {
   "id": "idiomark_your_name",
   "created": "2026-11-25T00:00:00Z",
   "updated": "2026-11-25T00:00:00Z",
-  "metadata": { "entity": { "name": "Your Name", "type": "human" } },
+  "metadata": {
+    "entity": { "name": "Your Name", "type": "human",
+      "sources": ["github", "email"] },
+    "extraction": { "date": "2026-11-25T00:00:00Z",
+      "sample_size": 1200,
+      "timeframe": { "from": "2026-08-25T00:00:00Z",
+        "to": "2026-11-25T00:00:00Z" } }
+  },
   "personality": {
-    "voice": {
-      "tone": { "primary": "casual", "secondary": "humorous", "confidence": 0.87 },
-      "formality": 0.3,
-      "humor": 0.6
-    },
-    "traits": {
-      "openness": 0.85,
-      "conscientiousness": 0.72,
-      "extraversion": 0.45
-    }
+    "voice": { "tone": { "primary": "casual",
+      "secondary": "humorous", "confidence": 0.87 },
+      "formality": 0.3, "humor": 0.6, "sarcasm": 0.4,
+      "enthusiasm": 0.5, "directness": 0.85 },
+    "patterns": {
+      "sentence_length": { "mean": 9.4, "stddev": 4.1 },
+      "emoji_usage": { "frequency": "low",
+        "top_emojis": [] },
+      "punctuation": { "exclamation_frequency": 0.05,
+        "question_frequency": 0.08,
+        "ellipsis_usage": "none" } },
+    "domains": [],
+    "values": [{ "name": "candor", "sentiment": "positive",
+      "confidence": 0.91 }],
+    "knowledge": { "frequent_terms": [],
+      "topics": { "primary": ["engineering"] } }
   }
 }`;
 
