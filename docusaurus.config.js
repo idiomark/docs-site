@@ -13,7 +13,7 @@ const config = {
     v4: true,
   },
 
-  url: 'https://docs.idiomark.org',
+  url: 'https://idiomark.org',
   baseUrl: '/',
 
   organizationName: 'idiomark',
