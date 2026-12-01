@@ -6,7 +6,6 @@
     "not_found_handling": "404-page"
   },
   "routes": [
-    { "pattern": "idiomark.org", "custom_domain": true },
     { "pattern": "docs.idiomark.org", "custom_domain": true }
   ]
 }
