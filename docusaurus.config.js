@@ -85,7 +85,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/og-image.png',
 
       // SEO metadata
       metadata: [
@@ -95,8 +95,10 @@ const config = {
         {name: 'theme-color', content: '#B8402A'},
         {property: 'og:type', content: 'website'},
         {property: 'og:site_name', content: 'Idiomark'},
-        {property: 'og:image:width', content: '1200'},
-        {property: 'og:image:height', content: '600'},
+        {property: 'og:image', content: 'https://docs.idiomark.org/img/og-image.png'},
+        {property: 'og:image:width', content: '1280'},
+        {property: 'og:image:height', content: '640'},
+        {name: 'twitter:image', content: 'https://docs.idiomark.org/img/og-image.png'},
         {name: 'twitter:card', content: 'summary_large_image'},
       ],
 
@@ -141,7 +143,7 @@ const config = {
             position: 'left',
           },
           {
-            href: 'https://github.com/idiomark/idiomarkengine',
+            href: 'https://github.com/idiomark/idiomark',
             label: 'GitHub',
             position: 'right',
           },
@@ -181,7 +183,7 @@ const config = {
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/idiomark/idiomarkengine',
+                href: 'https://github.com/idiomark/idiomark',
               },
               {
                 label: 'Contributing',

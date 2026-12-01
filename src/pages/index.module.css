@@ -607,6 +607,175 @@
   transform: scale(1.05);
 }
 
+/* === SECTION TITLE === */
+.sectionTitle {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--ik-ink);
+  margin-bottom: 1.5rem;
+  border: none;
+  padding: 0;
+}
+
+/* === PACKAGES SECTION === */
+.packagesSection {
+  padding: 4rem 0;
+  background: var(--ik-paper);
+  position: relative;
+}
+
+.pkgTable {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--ik-ink-30);
+}
+
+.pkgRow {
+  border-bottom: 1.5px solid var(--ik-ink-12);
+}
+
+.pkgLink {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 14rem) 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 0.75rem;
+  color: var(--ik-ink);
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pkgLink:hover {
+  background: var(--ik-surface);
+  color: var(--ik-ink);
+  text-decoration: none;
+  box-shadow: inset 3px 0 0 var(--ik-seal);
+}
+
+.pkgIdx {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ik-seal);
+}
+
+.pkgName {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--ik-seal-deep);
+}
+
+[data-theme='dark'] .pkgName {
+  color: var(--ik-seal);
+}
+
+.pkgDesc {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--ik-ink-60);
+}
+
+.pkgArrow {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--ik-ink-30);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pkgLink:hover .pkgArrow {
+  color: var(--ik-seal);
+  transform: translate(2px, -2px);
+}
+
+/* === SPEC SECTION === */
+.specSection {
+  padding: 4rem 0;
+  background: var(--ik-paper-deep);
+  border-top: 3px double var(--ik-seal);
+  border-bottom: 3px double var(--ik-seal);
+  position: relative;
+}
+
+.specBody {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ik-ink-60);
+  max-width: 640px;
+  margin-bottom: 2rem;
+}
+
+.specBody code {
+  background: rgba(184, 64, 42, 0.1);
+  color: var(--ik-seal-deep);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9em;
+}
+
+[data-theme='dark'] .specBody code {
+  color: var(--ik-seal);
+}
+
+.specBody a {
+  color: var(--ik-seal);
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 64, 42, 0.4);
+}
+
+.specBody a:hover {
+  color: var(--ik-seal-deep);
+}
+
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.4rem 0.8rem;
+  border-radius: 2px;
+  border: 1px solid var(--ik-ink-30);
+  color: var(--ik-ink-60);
+}
+
+.chipStable {
+  color: var(--ik-seal);
+  border-color: rgba(184, 64, 42, 0.4);
+  background: rgba(184, 64, 42, 0.08);
+}
+
+.chipDraft {
+  color: var(--ik-ink-60);
+  background: var(--ik-ink-12);
+}
+
+.chipLicense {
+  color: var(--ik-seal-deep);
+  border-color: rgba(184, 64, 42, 0.4);
+}
+
+[data-theme='dark'] .chipLicense {
+  color: var(--ik-seal);
+}
+
+@media (max-width: 768px) {
+  .pkgLink {
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .pkgDesc {
+    grid-column: 2 / 4;
+  }
+}
+
 /* === CODE SECTION === */
 .codeSection {
   background: var(--ik-surface);

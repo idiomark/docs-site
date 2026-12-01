@@ -239,6 +239,76 @@ function HomepageFeatures() {
   );
 }
 
+const PACKAGES = [
+  {idx: '01', name: '@idiomark/core', desc: 'Schema, loader, reader, validator, generator'},
+  {idx: '02', name: '@idiomark/sdk', desc: 'High-level API for consuming profiles'},
+  {idx: '03', name: '@idiomark/cli', desc: 'idiomark command-line tool'},
+  {idx: '04', name: '@idiomark/inference', desc: 'Apply a profile to AI responses'},
+  {idx: '05', name: '@idiomark/mcp', desc: 'MCP server exposing profiles to agents'},
+  {idx: '06', name: '@idiomark/projectors', desc: 'Project a profile onto tasks'},
+];
+
+function PackagesSection() {
+  return (
+    <section className={styles.packagesSection}>
+      <div className="container">
+        <div className={styles.sectionHeader}>
+          <span>The Toolkit</span>
+        </div>
+
+        <h2 className={styles.sectionTitle}>Six packages. One standard.</h2>
+
+        <ul className={styles.pkgTable}>
+          {PACKAGES.map((pkg) => (
+            <li key={pkg.idx} className={styles.pkgRow}>
+              <Link
+                className={styles.pkgLink}
+                href={`https://github.com/idiomark/idiomark/tree/main/packages/${pkg.name.replace('@idiomark/', '')}`}>
+                <span className={clsx(styles.pkgIdx, 'mono')}>{pkg.idx}</span>
+                <span className={styles.pkgName}>{pkg.name}</span>
+                <span className={styles.pkgDesc}>{pkg.desc}</span>
+                <span className={clsx(styles.pkgArrow, 'mono')}>↗</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function SpecSection() {
+  return (
+    <section className={styles.specSection}>
+      <div className="container">
+        <div className={styles.sectionHeader}>
+          <span>Specification</span>
+        </div>
+
+        <h2 className={styles.sectionTitle}>Open and versioned.</h2>
+
+        <p className={styles.specBody}>
+          MIT licensed. The stable core schema lives in{' '}
+          <Link href="https://github.com/idiomark/idiomark/tree/main/spec/v1">
+            <code>spec/v1</code>
+          </Link>
+          ; draft v2 — Big Five, linguistic markers, cognitive patterns — develops openly in{' '}
+          <Link href="https://github.com/idiomark/idiomark/tree/main/spec/v2">
+            <code>spec/v2</code>
+          </Link>
+          .
+        </p>
+
+        <div className={styles.statusRow}>
+          <span className={clsx(styles.chip, styles.chipStable, 'mono')}>v1 · stable</span>
+          <span className={clsx(styles.chip, styles.chipDraft, 'mono')}>v2 · draft</span>
+          <span className={clsx(styles.chip, styles.chipLicense, 'mono')}>MIT</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CodeExample() {
   const tsCode = `import { IdiomarkReader } from '@idiomark/core'
 
@@ -363,6 +433,8 @@ export default function Home() {
         <StatSection />
         <WhyIdiomark />
         <HomepageFeatures />
+        <PackagesSection />
+        <SpecSection />
         <CodeExample />
         <CTASection />
       </main>
