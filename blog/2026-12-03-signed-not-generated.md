@@ -3,6 +3,7 @@ slug: signed-not-generated
 title: Signed, not generated
 authors: [jordan]
 tags: [idiomark, launch]
+image: /img/og-image.png
 ---
 
 AI writes well. That's the problem — it writes *the same*.
