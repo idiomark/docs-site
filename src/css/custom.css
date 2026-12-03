@@ -1,4 +1,4 @@
-@import url('https://fonts.bunny.net/css?family=fraunces:400,600|jetbrains-mono:400,500&display=swap');
+@import url('https://fonts.bunny.net/css?family=fraunces:400,500,600|jetbrains-mono:400,500&display=swap');
 @import './_tokens.css';
 
 /**
@@ -383,7 +383,7 @@ a:hover {
 /* === Footer === */
 .footer {
   background-color: var(--ik-paper-deep);
-  border-top: 3px double var(--ik-seal);
+  border-top: 1px solid var(--ik-hairline);
   color: var(--ifm-font-color-base);
 }
 
@@ -397,19 +397,20 @@ table {
 }
 
 thead {
-  background: linear-gradient(135deg, var(--ik-seal) 0%, var(--ik-seal-deep) 100%);
-  color: var(--ik-paper);
+  background: var(--ik-paper-deep);
+  color: var(--ik-ink);
 }
 
 /* === Buttons === */
 .button--primary {
-  background: linear-gradient(135deg, var(--ik-seal) 0%, var(--ik-seal-deep) 100%);
+  background: var(--ik-sepia-deep);
   color: var(--ik-paper);
-  border-color: var(--ik-seal);
+  border-color: var(--ik-sepia-deep);
 }
 
 .button--primary:hover {
-  background: var(--ik-seal-deep);
+  background: var(--ik-sepia);
+  border-color: var(--ik-sepia);
   color: var(--ik-paper);
 }
 

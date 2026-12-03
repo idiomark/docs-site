@@ -36,6 +36,23 @@
   --ik-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --ik-font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', Consolas, monospace;
   --ik-font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Signed Edition type scale + layout (artist handoff 2026-12-03, tokens.css) */
+  --ik-display: 120px;  /* hero only, one idea per line */
+  --ik-h1: 72px;
+  --ik-h2: 40px;
+  --ik-body: 17px;
+  --ik-kicker-size: 11px;
+  --ik-code-size: 12.5px;
+  --ik-track-display: -0.03em;
+  --ik-track-kicker: 0.16em;
+  --ik-leading-body: 1.62;
+  --ik-margin: 64px;
+  --ik-gutter: 24px;
+  --ik-content: 1152px;
+  --ik-section: 96px;
+  --ik-hairline: rgba(23, 21, 18, 0.08);
+  --ik-hairline-dark: rgba(247, 244, 238, 0.12);
 }
 
 [data-theme='dark'] {
@@ -53,4 +70,5 @@
   --ik-nav-bg: rgba(23, 21, 18, 0.95);
   --ik-chrome-text: rgba(247, 244, 238, 0.7);
   --ik-sepia-tint: rgba(217, 168, 106, 0.08);
+  --ik-hairline: rgba(247, 244, 238, 0.12);
 }
