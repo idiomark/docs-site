@@ -347,17 +347,52 @@ idiomark chat me.idiomark.json`;
   );
 }
 
+const CLOSING_FRAMES = [
+  'sound like you',
+  'laugh with you',
+  'get you',
+  'think like you',
+];
+
+function ClosingHeadline() {
+  const [frame, setFrame] = React.useState(0);
+  const [visible, setVisible] = React.useState(true);
+
+  React.useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+    const timer = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => {
+        setFrame((f) => (f + 1) % CLOSING_FRAMES.length);
+        setVisible(true);
+      }, 420);
+    }, 3400);
+    return () => clearInterval(timer);
+  }, []);
+
+  const phrase = CLOSING_FRAMES[frame];
+  const words = phrase.split(' ');
+  const last = words.pop();
+  return (
+    <h2
+      className={clsx(styles.interludeH2, visible ? null : styles.interludeFade)}>
+      Make AI {words.join(' ')} {last}
+      <span className={styles.interludeDot}>.</span>
+    </h2>
+  );
+}
+
 function CTASection() {
   return (
     <section className={styles.interlude}>
       <div className={styles.interludeField} />
       <div className={styles.interludeInner}>
-        <div className={styles.interludeKicker}>The closing call</div>
-        <h2 className={styles.interludeH2}>
-          Make AI sound
-          <br />
-          like you<span className={styles.interludeDot}>.</span>
-        </h2>
+        <div className={styles.interludeKicker}>Preserve you, naturally</div>
+        <ClosingHeadline />
+        <p className={styles.interludeSub}>
+          Motion, speech, feel, thought — the person comes before the audio.
+        </p>
         <div className={styles.interludeCtas}>
           <Link to="/quickstart" className={styles.interludeCta}>
             Get started ↗

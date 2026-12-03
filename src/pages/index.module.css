@@ -577,6 +577,29 @@
   color: #D9A86A;
 }
 
+.interludeSub {
+  font-family: var(--ik-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #A69E90;
+  margin: -10px 0 34px;
+}
+
+.interludeFade {
+  opacity: 0;
+}
+
+.interludeH2 {
+  transition: opacity 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interludeH2 {
+    transition: none;
+  }
+}
+
 .interludeCtas {
   display: flex;
   align-items: center;
