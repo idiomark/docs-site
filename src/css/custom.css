@@ -437,3 +437,12 @@ thead {
   color: var(--ik-sepia-deep);
 }
 [data-theme='dark'] .ik-kicker { color: var(--ik-sepia); }
+
+/* Blog list cover art (Signed Edition: square corners, 1px rule) */
+.ik-blog-cover {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border: 1px solid var(--ik-border);
+  margin-bottom: 0.75rem;
+}
