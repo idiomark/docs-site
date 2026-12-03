@@ -10,6 +10,8 @@ AI writes well. That's the problem — it writes *the same*.
 
 <!-- truncate -->
 
+![Signed, not generated — cover](/img/blog-signed-not-generated.png)
+
 Researchers found this directly: AI assistance raises the quality of an
 individual piece of writing while making the body of writing as a whole
 more alike (Doshi & Hauser, *Science Advances*, 2024). Generic voice isn't
