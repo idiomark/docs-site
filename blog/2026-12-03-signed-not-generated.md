@@ -34,5 +34,8 @@ made from you, signed, not generated.
 This blog is where we document the format, the engine, and the road to
 portable identity: your voice, usable anywhere, owned by you.
 
+We're also writing the [whitepaper](/whitepaper) — the research behind the
+format. Coming soon.
+
 Get started with the [quick start](/quickstart), or read the
 [specification](/spec).
