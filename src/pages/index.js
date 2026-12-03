@@ -349,9 +349,10 @@ idiomark chat me.idiomark.json`;
 
 const CLOSING_FRAMES = [
   'sound like you',
-  'laugh with you',
-  'get you',
+  'understand you',
+  'write like you',
   'think like you',
+  'act like you',
 ];
 
 function ClosingHeadline() {
