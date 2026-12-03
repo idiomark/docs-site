@@ -42,7 +42,7 @@
   right: 20%;
   width: 60%;
   height: 100%;
-  background: radial-gradient(ellipse at 50% 30%, rgba(184, 64, 42, 0.07) 0%, transparent 60%);
+  background: radial-gradient(ellipse at 50% 30%, rgba(192, 138, 78, 0.07) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -95,14 +95,14 @@
 
 .heroTag {
   color: var(--ik-seal);
-  background: rgba(184, 64, 42, 0.08);
+  background: rgba(192, 138, 78, 0.08);
   padding: 0.35rem 0.75rem;
-  border: 1px solid rgba(184, 64, 42, 0.3);
+  border: 1px solid rgba(192, 138, 78, 0.3);
   border-radius: 2px;
 }
 
 .heroDivider {
-  color: rgba(184, 64, 42, 0.5);
+  color: rgba(192, 138, 78, 0.5);
 }
 
 .heroTitle {
@@ -138,7 +138,7 @@
 }
 
 .heroDescription code {
-  background: rgba(184, 64, 42, 0.1);
+  background: rgba(192, 138, 78, 0.1);
   color: var(--ik-seal-deep);
   padding: 0.15rem 0.5rem;
   border-radius: 2px;
@@ -207,9 +207,9 @@
   border-radius: 50%;
 }
 
-.dotRed { background: rgba(184, 64, 42, 0.75); }
-.dotYellow { background: rgba(138, 90, 34, 0.75); }
-.dotGreen { background: rgba(90, 114, 86, 0.75); }
+.dotRed { background: rgba(192, 138, 78, 0.75); }
+.dotYellow { background: rgba(154, 106, 52, 0.75); }
+.dotGreen { background: rgba(78, 122, 94, 0.75); }
 
 .artifactMeta {
   display: flex;
@@ -227,7 +227,7 @@
 
 .artifactFile {
   color: var(--ik-seal);
-  background: rgba(184, 64, 42, 0.1);
+  background: rgba(192, 138, 78, 0.1);
   padding: 0.25rem 0.5rem;
   border-radius: 2px;
 }
@@ -343,8 +343,8 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 1rem;
-  border: 1px solid rgba(184, 64, 42, 0.3);
-  background: rgba(184, 64, 42, 0.06);
+  border: 1px solid rgba(192, 138, 78, 0.3);
+  background: rgba(192, 138, 78, 0.06);
   margin-bottom: 2rem;
   border-radius: 0.125rem;
 }
@@ -424,10 +424,10 @@
 
 /* === STATS SECTION === */
 .statsSection {
-  background: linear-gradient(135deg, rgba(184, 64, 42, 0.05) 0%, rgba(184, 64, 42, 0.02) 100%);
+  background: linear-gradient(135deg, rgba(192, 138, 78, 0.05) 0%, rgba(192, 138, 78, 0.02) 100%);
   padding: 2.5rem 0;
-  border-top: 1px solid rgba(184, 64, 42, 0.25);
-  border-bottom: 1px solid rgba(184, 64, 42, 0.25);
+  border-top: 1px solid rgba(192, 138, 78, 0.25);
+  border-bottom: 1px solid rgba(192, 138, 78, 0.25);
   position: relative;
 }
 
@@ -436,8 +436,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(184, 64, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(184, 64, 42, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(192, 138, 78, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192, 138, 78, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
   pointer-events: none;
 }
@@ -582,7 +582,7 @@
 .featureIcon {
   font-size: 2.5rem;
   margin-bottom: 1rem;
-  filter: drop-shadow(2px 2px 0 rgba(184, 64, 42, 0.3));
+  filter: drop-shadow(2px 2px 0 rgba(192, 138, 78, 0.3));
   transition: transform 0.2s ease;
 }
 
@@ -689,7 +689,7 @@
 }
 
 .specBody code {
-  background: rgba(184, 64, 42, 0.1);
+  background: rgba(192, 138, 78, 0.1);
   color: var(--ik-seal-deep);
   padding: 0.1rem 0.4rem;
   border-radius: 2px;
@@ -704,7 +704,7 @@
 .specBody a {
   color: var(--ik-seal);
   text-decoration: underline;
-  text-decoration-color: rgba(184, 64, 42, 0.4);
+  text-decoration-color: rgba(192, 138, 78, 0.4);
 }
 
 .specBody a:hover {
@@ -730,8 +730,8 @@
 
 .chipStable {
   color: var(--ik-seal);
-  border-color: rgba(184, 64, 42, 0.4);
-  background: rgba(184, 64, 42, 0.08);
+  border-color: rgba(192, 138, 78, 0.4);
+  background: rgba(192, 138, 78, 0.08);
 }
 
 .chipDraft {
@@ -741,7 +741,7 @@
 
 .chipLicense {
   color: var(--ik-seal-deep);
-  border-color: rgba(184, 64, 42, 0.4);
+  border-color: rgba(192, 138, 78, 0.4);
 }
 
 [data-theme='dark'] .chipLicense {
@@ -809,15 +809,15 @@
 }
 
 .codeCardDotRed {
-  background: rgba(184, 64, 42, 0.7);
+  background: rgba(192, 138, 78, 0.7);
 }
 
 .codeCardDotYellow {
-  background: rgba(138, 90, 34, 0.7);
+  background: rgba(154, 106, 52, 0.7);
 }
 
 .codeCardDotGreen {
-  background: rgba(90, 114, 86, 0.7);
+  background: rgba(78, 122, 94, 0.7);
 }
 
 .codeCardTitle {
@@ -924,8 +924,8 @@
 .ctaSection {
   padding: 4rem 0;
   text-align: center;
-  border: 1.5px solid rgba(184, 64, 42, 0.3);
-  background: rgba(184, 64, 42, 0.04);
+  border: 1.5px solid rgba(192, 138, 78, 0.3);
+  background: rgba(192, 138, 78, 0.04);
   margin: 2rem 0;
   position: relative;
 }
@@ -935,8 +935,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(184, 64, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(184, 64, 42, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(192, 138, 78, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192, 138, 78, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
   pointer-events: none;
 }
@@ -1017,7 +1017,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 20% 30%, rgba(184, 64, 42, 0.05) 0%, transparent 50%);
+  background: radial-gradient(circle at 20% 30%, rgba(192, 138, 78, 0.05) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -1025,7 +1025,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 100%, rgba(184, 64, 42, 0.06) 0%, transparent 50%);
+  background: radial-gradient(ellipse at 50% 100%, rgba(192, 138, 78, 0.06) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -1099,7 +1099,7 @@
     var(--ik-seal-deep) 0%,
     var(--ik-seal) 25%,
     var(--ik-seal-deep) 50%,
-    #D27D64 75%,
+    #D9A86A 75%,
     var(--ik-seal-deep) 100%
   );
   background-size: 200% 100%;
