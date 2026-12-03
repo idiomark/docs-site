@@ -353,6 +353,7 @@ const CLOSING_FRAMES = [
   'write like you',
   'think like you',
   'act like you',
+  'remember you',
 ];
 
 function ClosingHeadline() {
