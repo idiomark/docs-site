@@ -4,29 +4,12 @@
  * Paper / ink / seal palette matching idiomark.org
  */
 
-/* === BRAND TOKENS === */
+/* === SURFACE OVERRIDE (tokens live in src/css/_tokens.css) === */
 :root {
-  --ik-paper: #F3EEE4;
-  --ik-paper-deep: #EBE4D6;
-  --ik-ink: #1C1B19;
-  --ik-ink-60: rgba(28, 27, 25, 0.6);
-  --ik-ink-30: rgba(28, 27, 25, 0.3);
-  --ik-ink-12: rgba(28, 27, 25, 0.12);
-  --ik-seal: #B8402A;
-  --ik-seal-deep: #96321F;
-  --ik-surface: #F8F4EA;
+  --ik-surface: var(--ik-paper-deep);
 }
-
 [data-theme='dark'] {
-  --ik-paper: #1C1B19;
-  --ik-paper-deep: #262420;
-  --ik-ink: #F3EEE4;
-  --ik-ink-60: rgba(243, 238, 228, 0.65);
-  --ik-ink-30: rgba(243, 238, 228, 0.35);
-  --ik-ink-12: rgba(243, 238, 228, 0.14);
-  --ik-seal: #E07A5F;
-  --ik-seal-deep: #B8402A;
-  --ik-surface: #262420;
+  --ik-surface: #1E1B17;
 }
 
 /* === NEW HERO LAYOUT === */
@@ -177,7 +160,7 @@
   align-items: center;
   gap: 0.5rem;
   background: var(--ik-seal);
-  color: #F3EEE4;
+  color: var(--ik-paper);
   border: 1px solid var(--ik-seal);
   padding: 0.875rem 1.75rem;
   font-family: 'Instrument Sans', sans-serif;
@@ -191,7 +174,7 @@
 
 .heroButton:hover {
   background: var(--ik-seal-deep);
-  color: #F3EEE4;
+  color: var(--ik-paper);
   box-shadow: 4px 4px 0 var(--ik-ink);
 }
 

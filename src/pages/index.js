@@ -60,6 +60,8 @@ import { Idiomark } from '@idiomark/core'`;
             <span className={styles.heroTag}>MIT License</span>
           </div>
 
+          <div className="ik-kicker">signed, not generated</div>
+
           <Heading as="h1" className={styles.heroTitle}>
             Portable Personality
             <br />
@@ -67,8 +69,7 @@ import { Idiomark } from '@idiomark/core'`;
           </Heading>
 
           <p className={styles.heroDescription}>
-            Extract your voice from your own writing. Generate a single <code>.idiomark</code> file
-            that works with any AI system—consistent, portable, yours forever.
+            The personality format for AI. Your voice, portable.
           </p>
 
           <div className={styles.heroCTA}>
