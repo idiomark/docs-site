@@ -22,13 +22,13 @@ function HomepageHero() {
       <div className={styles.heroField} />
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
-          <div className={styles.kicker}>The personality format for AI</div>
+          <div className={styles.kicker}>The personality format, made of you</div>
           <h1 className={styles.heroH1}>
             Portable
             <br />
             Personality
             <br />
-            Profiles for AI<span className={styles.heroDot}>.</span>
+            for People<span className={styles.heroDot}>.</span>
           </h1>
           <p className={styles.heroLead}>
             Signed, not generated. One JSON file carries your voice, your
@@ -372,12 +372,12 @@ function ClosingHeadline() {
   }, []);
 
   const phrase = CLOSING_FRAMES[frame];
-  const words = phrase.split(' ');
-  const last = words.pop();
   return (
-    <h2
-      className={clsx(styles.interludeH2, visible ? null : styles.interludeFade)}>
-      Make AI {words.join(' ')} {last}
+    <h2 className={styles.interludeH2}>
+      Make AI{' '}
+      <span className={clsx(visible ? null : styles.interludeFade)}>
+        {phrase}
+      </span>
       <span className={styles.interludeDot}>.</span>
     </h2>
   );
