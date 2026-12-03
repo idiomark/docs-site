@@ -63,6 +63,16 @@ const config = {
         theme: {
           customCss: './src/css/custom.css',
         },
+        blog: {
+          routeBasePath: 'blog',
+          showReadingTime: true,
+          editUrl: 'https://github.com/idiomark/docs-site/tree/main/blog/',
+          postsPerPage: 10,
+          feedOptions: {
+            type: ['rss', 'atom'],
+            copyright: `Copyright © ${new Date().getFullYear()} Idiomark`,
+          },
+        },
       }),
     ],
   ],
@@ -73,7 +83,7 @@ const config = {
       {
         hashed: true,
         indexDocs: true,
-        indexBlog: false,
+        indexBlog: true,
         indexPages: true,
         language: ['en'],
         highlightSearchTermsOnTargetPage: true,
@@ -140,6 +150,11 @@ const config = {
             type: 'doc',
             docId: 'mcp-server',
             label: 'MCP',
+            position: 'left',
+          },
+          {
+            to: '/blog',
+            label: 'Blog',
             position: 'left',
           },
           {
