@@ -85,18 +85,18 @@
   --ifm-color-primary-lighter: #EBCBA4;
   --ifm-color-primary-lightest: #F4E2C8;
 
-  --ifm-background-color: #171512;
-  --ifm-background-surface-color: #1E1B17;
+  --ifm-background-color: var(--ik-paper);
+  --ifm-background-surface-color: var(--ik-surface);
 
-  --ifm-font-color-base: #F7F4EE;
-  --ifm-heading-color: #F7F4EE;
+  --ifm-font-color-base: var(--ik-ink);
+  --ifm-heading-color: var(--ik-ink);
   --ifm-color-content: rgba(247, 244, 238, 0.82);
-  --ifm-color-secondary: #A39D91;
+  --ifm-color-secondary: var(--ik-muted);
 
-  --ifm-border-color: #2A251E;
-  --ifm-code-border-color: #2A251E;
+  --ifm-border-color: var(--ik-border);
+  --ifm-code-border-color: var(--ik-border);
 
-  --ifm-code-background: #1E1B17;
+  --ifm-code-background: var(--ik-surface);
   --docusaurus-highlighted-code-line-bg: rgba(217, 168, 106, 0.15);
 }
 
@@ -225,7 +225,7 @@ pre {
 .prism-code .token.function,
 .prism-code .token.class-name,
 .prism-code .token.builtin {
-  color: #1C1B19; /* Ink */
+  color: var(--ik-ink); /* Ink */
 }
 
 .prism-code .token.number,
@@ -247,7 +247,7 @@ pre {
 
 .prism-code .token.variable,
 .prism-code .token.parameter {
-  color: #1C1B19;
+  color: var(--ik-ink);
 }
 
 .prism-code .token.deleted,
