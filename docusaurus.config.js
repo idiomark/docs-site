@@ -6,7 +6,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Idiomark',
-  tagline: 'An open standard for portable AI personality',
+  tagline: 'The personality format for AI',
   favicon: 'img/favicon.svg',
 
   future: {
@@ -89,10 +89,10 @@ const config = {
 
       // SEO metadata
       metadata: [
-        {name: 'description', content: 'Idiomark - The missing standard for AI personality. Define, share, and use personality profiles across AI platforms.'},
+        {name: 'description', content: 'Idiomark captures how you speak and think into a portable file, so AI sounds like you. Open format, MIT-licensed SDK and CLI.'},
         {name: 'keywords', content: 'Idiomark, AI, personality, protocol, Claude, ChatGPT, AI agents, prompt engineering, character system'},
         {name: 'author', content: 'Idiomark Contributors'},
-        {name: 'theme-color', content: '#B8402A'},
+        {name: 'theme-color', content: '#171512'},
         {property: 'og:type', content: 'website'},
         {property: 'og:site_name', content: 'Idiomark'},
         {property: 'og:image', content: 'https://docs.idiomark.org/img/og-image.png'},
