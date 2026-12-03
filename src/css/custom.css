@@ -1,3 +1,4 @@
+@import url('https://fonts.bunny.net/css?family=fraunces:400,600|jetbrains-mono:400,500&display=swap');
 @import './_tokens.css';
 
 /**
@@ -425,3 +426,13 @@ thead {
   background: var(--ik-seal);
   border-radius: 2px;
 }
+
+/* Signature kicker — uppercase mono eyebrow */
+.ik-kicker {
+  font-family: var(--ik-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ik-sepia-deep);
+}
+[data-theme='dark'] .ik-kicker { color: var(--ik-sepia); }
