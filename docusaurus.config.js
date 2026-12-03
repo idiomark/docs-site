@@ -124,14 +124,14 @@ const config = {
         items: [
           {
             type: 'doc',
-            docId: 'quickstart',
-            label: 'Quick Start',
+            docId: 'intro',
+            label: 'Documentation',
             position: 'left',
           },
           {
             type: 'doc',
-            docId: 'intro',
-            label: 'Documentation',
+            docId: 'quickstart',
+            label: 'Quick Start',
             position: 'left',
           },
           {
