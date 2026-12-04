@@ -466,7 +466,7 @@ thead {
   opacity: 1;
 }
 
-.ik-soc-dark { display: none; }
+.ik-soc .ik-soc-dark { display: none; }
 
-[data-theme='dark'] .ik-soc-light { display: none; }
-[data-theme='dark'] .ik-soc-dark { display: block; }
+[data-theme='dark'] .ik-soc .ik-soc-light { display: none; }
+[data-theme='dark'] .ik-soc .ik-soc-dark { display: block; }
