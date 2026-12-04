@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <mask id="press-npm" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1080">
+      <rect width="1080" height="1080" fill="#FFFFFF"/>
+      <g transform="translate(204.0 204.0) scale(10.5)" fill="none" stroke="#000000" stroke-width="6">
+        <path d="M43.06 24.26A13.5 13.5 0 1 1 29.66 18.71"/>
+        <path d="M9.45 23.79A24 24 0 1 1 27.83 55.64"/>
+      </g>
+      <circle cx="540" cy="540" r="63.0" fill="#000000"/>
+    </mask>
+    <clipPath id="clip-npm">
+      <path transform="translate(90.00 90.00) scale(37.50000)" d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/>
+    </clipPath>
+  </defs>
+  <!-- pressed logo: solid cream, whorl channels + centre hole knocked out -->
+  <g mask="url(#press-npm)">
+    <g transform="translate(90.00 90.00) scale(37.50000)">
+      <path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z" fill="#F7F4EE"/>
+    </g>
+  </g>
+  <!-- amber whorl laid into the press, kept inside the logo silhouette -->
+  <g clip-path="url(#clip-npm)">
+    <g transform="translate(204.0 204.0) scale(10.5)" fill="none" stroke="#D9A86A" stroke-width="6">
+      <path d="M43.06 24.26A13.5 13.5 0 1 1 29.66 18.71"/>
+        <path d="M9.45 23.79A24 24 0 1 1 27.83 55.64"/>
+    </g>
+  </g>
+  <!-- the one Idiomark accent -->
+  <circle cx="540" cy="540" r="63.0" fill="#C08A4E"/>
+</svg>

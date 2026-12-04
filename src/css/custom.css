@@ -446,3 +446,27 @@ thead {
   border: 1px solid var(--ik-border);
   margin-bottom: 0.75rem;
 }
+
+/* Social icon tiles — light tiles blend on paper; cream cuts on ink */
+.ik-soc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+}
+
+.ik-soc img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  opacity: 0.8;
+  transition: opacity 0.15s ease;
+}
+
+.ik-soc:hover img {
+  opacity: 1;
+}
+
+.ik-soc-dark { display: none; }
+
+[data-theme='dark'] .ik-soc-light { display: none; }
+[data-theme='dark'] .ik-soc-dark { display: block; }
