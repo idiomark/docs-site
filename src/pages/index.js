@@ -413,7 +413,7 @@ export default function Home() {
   return (
     <Layout
       title={siteConfig.title}
-      description="A standardized format for capturing, storing, and consuming human personality traits for AI generation.">
+      description="A standardized format for capturing, storing, and carrying human personality traits — your voice, portable.">
       <HomepageHero />
       <main style={{ width: '100%' }}>
         <StatSection />

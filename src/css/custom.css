@@ -470,3 +470,8 @@ thead {
 
 [data-theme='dark'] .ik-soc .ik-soc-light { display: none; }
 [data-theme='dark'] .ik-soc .ik-soc-dark { display: block; }
+
+/* Mobile: navbar collapses to hamburger; social tiles live in the footer */
+@media (max-width: 996px) {
+  .navbar .ik-soc { display: none; }
+}
