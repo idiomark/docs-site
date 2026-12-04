@@ -219,6 +219,14 @@ const config = {
                 label: 'Contributing',
                 to: '/contributing',
               },
+              {
+                label: 'Privacy',
+                to: '/privacy',
+              },
+              {
+                label: 'License',
+                to: '/license',
+              },
             ],
           },
           {
