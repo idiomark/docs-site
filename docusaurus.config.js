@@ -160,27 +160,27 @@ const config = {
           {
             type: 'html',
             position: 'right',
-            value: '<a class="ik-soc" href="https://github.com/idiomark/idiomark" target="_blank" rel="noopener" aria-label="Idiomark on GitHub" title="GitHub"><img class="ik-soc-light" src="/img/social/github.png" alt=""/><img class="ik-soc-dark" src="/img/social/github-dark.png" alt=""/></a>',
+            value: '<a class="ik-soc" href="https://github.com/idiomark/idiomark" target="_blank" rel="noopener" aria-label="Idiomark on GitHub" title="GitHub"><img class="ik-soc-light" src="/img/social/github-light.png" alt=""/><img class="ik-soc-dark" src="/img/social/github-dark.png" alt=""/></a>',
           },
           {
             type: 'html',
             position: 'right',
-            value: '<a class="ik-soc" href="https://www.npmjs.com/org/idiomark" target="_blank" rel="noopener" aria-label="Idiomark on npm" title="npm"><img class="ik-soc-light" src="/img/social/npm.png" alt=""/><img class="ik-soc-dark" src="/img/social/npm-dark.png" alt=""/></a>',
+            value: '<a class="ik-soc" href="https://www.npmjs.com/org/idiomark" target="_blank" rel="noopener" aria-label="Idiomark on npm" title="npm"><img class="ik-soc-light" src="/img/social/npm-light.svg" alt=""/><img class="ik-soc-dark" src="/img/social/npm-dark.png" alt=""/></a>',
           },
           {
             type: 'html',
             position: 'right',
-            value: '<a class="ik-soc" href="https://x.com/idiomark" target="_blank" rel="noopener" aria-label="Idiomark on X" title="X"><img class="ik-soc-light" src="/img/social/x.png" alt=""/><img class="ik-soc-dark" src="/img/social/x-dark.png" alt=""/></a>',
+            value: '<a class="ik-soc" href="https://x.com/idiomark" target="_blank" rel="noopener" aria-label="Idiomark on X" title="X"><img class="ik-soc-light" src="/img/social/x-light.svg" alt=""/><img class="ik-soc-dark" src="/img/social/x-dark.png" alt=""/></a>',
           },
           {
             type: 'html',
             position: 'right',
-            value: '<a class="ik-soc" href="#" target="_blank" rel="noopener" aria-label="Idiomark on Discord" title="Discord"><img class="ik-soc-light" src="/img/social/discord.png" alt=""/><img class="ik-soc-dark" src="/img/social/discord-dark.png" alt=""/></a>',
+            value: '<a class="ik-soc" href="#" target="_blank" rel="noopener" aria-label="Idiomark on Discord" title="Discord"><img class="ik-soc-light" src="/img/social/discord-light.png" alt=""/><img class="ik-soc-dark" src="/img/social/discord-dark.png" alt=""/></a>',
           },
           {
             type: 'html',
             position: 'right',
-            value: '<a class="ik-soc" href="#" target="_blank" rel="noopener" aria-label="Idiomark on LinkedIn" title="LinkedIn"><img class="ik-soc-light" src="/img/social/linkedin.png" alt=""/><img class="ik-soc-dark" src="/img/social/linkedin-dark.png" alt=""/></a>',
+            value: '<a class="ik-soc" href="#" target="_blank" rel="noopener" aria-label="Idiomark on LinkedIn" title="LinkedIn"><img class="ik-soc-light" src="/img/social/linkedin-light.png" alt=""/><img class="ik-soc-dark" src="/img/social/linkedin-dark.png" alt=""/></a>',
           },
         ],
       },
@@ -238,7 +238,7 @@ const config = {
             title: 'Follow',
             items: [
               {
-                html: '<a class="ik-soc" href="https://github.com/idiomark/idiomark" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img class="ik-soc-light" src="/img/social/github.png" alt=""/><img class="ik-soc-dark" src="/img/social/github-dark.png" alt=""/></a><a class="ik-soc" href="https://www.npmjs.com/org/idiomark" target="_blank" rel="noopener" aria-label="npm" title="npm"><img class="ik-soc-light" src="/img/social/npm.png" alt=""/><img class="ik-soc-dark" src="/img/social/npm-dark.png" alt=""/></a><a class="ik-soc" href="https://x.com/idiomark" target="_blank" rel="noopener" aria-label="X" title="X"><img class="ik-soc-light" src="/img/social/x.png" alt=""/><img class="ik-soc-dark" src="/img/social/x-dark.png" alt=""/></a><a class="ik-soc" href="#" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><img class="ik-soc-light" src="/img/social/discord.png" alt=""/><img class="ik-soc-dark" src="/img/social/discord-dark.png" alt=""/></a><a class="ik-soc" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img class="ik-soc-light" src="/img/social/linkedin.png" alt=""/><img class="ik-soc-dark" src="/img/social/linkedin-dark.png" alt=""/></a>',
+                html: '<a class="ik-soc" href="https://github.com/idiomark/idiomark" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img class="ik-soc-light" src="/img/social/github-light.png" alt=""/><img class="ik-soc-dark" src="/img/social/github-dark.png" alt=""/></a><a class="ik-soc" href="https://www.npmjs.com/org/idiomark" target="_blank" rel="noopener" aria-label="npm" title="npm"><img class="ik-soc-light" src="/img/social/npm-light.svg" alt=""/><img class="ik-soc-dark" src="/img/social/npm-dark.png" alt=""/></a><a class="ik-soc" href="https://x.com/idiomark" target="_blank" rel="noopener" aria-label="X" title="X"><img class="ik-soc-light" src="/img/social/x-light.svg" alt=""/><img class="ik-soc-dark" src="/img/social/x-dark.png" alt=""/></a><a class="ik-soc" href="#" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><img class="ik-soc-light" src="/img/social/discord-light.png" alt=""/><img class="ik-soc-dark" src="/img/social/discord-dark.png" alt=""/></a><a class="ik-soc" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img class="ik-soc-light" src="/img/social/linkedin-light.png" alt=""/><img class="ik-soc-dark" src="/img/social/linkedin-dark.png" alt=""/></a>',
               },
             ],
           },
