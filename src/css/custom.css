@@ -454,6 +454,15 @@ thead {
   padding: 0 5px;
 }
 
+/* Footer Follow column: pin the tiles to one horizontal row */
+.footer .footer__col .ik-soc {
+  display: inline-flex;
+}
+
+.footer .footer__col .ik-soc:first-child {
+  margin-left: 0;
+}
+
 .ik-soc img {
   width: 20px;
   height: 20px;

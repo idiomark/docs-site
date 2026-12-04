@@ -20,6 +20,6 @@ mono = font("C:/Windows/Fonts/JetBrainsMono-Regular.ttf", 30)
 
 d.text((340, 240), "idiomark", font=serif, fill=PAPER)
 d.text((344, 370), "signed, not generated", font=mono, fill=SEPIA)
-d.text((344, 420), "The personality format for AI", font=mono, fill=MUTED)
+d.text((344, 420), "The personality format, made of you", font=mono, fill=MUTED)
 img.save("static/img/og-image.png")
 print("og-image.png written")

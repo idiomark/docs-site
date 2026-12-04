@@ -59,7 +59,7 @@ mono = ImageFont.truetype(mono_path, 24)
 
 d.text((96, 150), "Signed,", font=headline, fill=INK)
 d.text((96, 240), "not generated.", font=headline, fill=INK)
-d.text((98, 380), "IDIOMARK — THE PERSONALITY FORMAT FOR AI",
+d.text((98, 380), "IDIOMARK — MADE OF YOU",
        font=mono, fill=(107, 102, 93))
 
 img.save("static/img/blog-signed-not-generated.png")

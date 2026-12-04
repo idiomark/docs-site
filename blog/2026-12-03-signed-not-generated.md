@@ -31,8 +31,34 @@ values — into one portable file:
 }
 ```
 
-Feed that file to an AI system and it sounds like *you* — because it was
-made from you, signed, not generated.
+That's the v1 core: **voice** — tone, formality, humor, sarcasm; and
+**patterns** — your actual sentence mechanics. Mean sentence length,
+punctuation habits, emoji frequency, greetings and sign-offs. The things
+a friend would recognize as you before reading your name.
+
+Extraction is one command, from writing you already have:
+
+```bash
+idiomark extract text --input samples/ -o me.idiomark.json
+```
+
+What comes out is yours three ways. **Signed**: dated, versioned, captured
+from your writing — not generated from a prompt. **Portable**: the same
+file drives consistent responses in any system that reads the format,
+through the CLI, the SDK, or the [MCP server](/mcp-server) that exposes
+your profile to agents. **Owned**: it's a file on your disk. You can read
+it, edit it, or delete it, and nobody's model trains on it by default.
+
+Version 2, currently in draft, goes deeper — Big Five traits, linguistic
+markers, cognitive patterns. Experimental dimensions graduate to stable
+only when they're proven, which is why v1 stays small and honest.
+
+If you've read this far, the deeper claim is worth stating plainly. The
+relationship between people and AI systems shouldn't require you to
+become generic to participate. The work is being done to be more human in
+motion, in speech, in feel, in thought — and the format is how you carry
+that with you. One JSON file, into any model, any chat, any agent. Still
+you.
 
 This blog is where we document the format, the engine, and the road to
 portable identity: your voice, usable anywhere, owned by you.
