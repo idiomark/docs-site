@@ -1,0 +1,121 @@
+/* Whitepaper coming-soon page — Signed Edition (placeholder; backfill when paper lands) */
+
+.page {
+  background: var(--ik-paper);
+  color: var(--ik-ink);
+  min-height: 100vh;
+}
+
+.inner {
+  max-width: var(--ik-content, 1152px);
+  margin: 0 auto;
+  padding: 96px var(--ik-gutter, 24px) 128px;
+}
+
+.kicker {
+  font-family: var(--ik-font-mono);
+  font-size: var(--ik-kicker-size, 11px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ik-muted);
+  margin-bottom: 22px;
+}
+
+.title {
+  font-family: var(--ik-font-display);
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.0;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+  color: var(--ik-ink);
+  margin: 0 0 26px;
+}
+
+.dot {
+  color: var(--ik-sepia);
+}
+
+.lead {
+  font-family: var(--ik-font-display);
+  font-size: 16.5px;
+  line-height: 1.62;
+  max-width: 58ch;
+  color: var(--ik-ink);
+  margin: 0 0 34px;
+}
+
+[data-theme='dark'] .lead {
+  color: #E4DED2;
+}
+
+.statusRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.chip {
+  font-family: var(--ik-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid rgba(23, 21, 18, 0.22);
+  color: var(--ik-muted);
+}
+
+[data-theme='dark'] .chip {
+  border-color: rgba(247, 244, 238, 0.2);
+}
+
+.chipGold {
+  color: var(--ik-sepia-deep);
+  border-color: var(--ik-sepia);
+}
+
+[data-theme='dark'] .chipGold {
+  color: var(--ik-sepia);
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.cta {
+  font-family: var(--ik-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ik-ink);
+  border-bottom: 1px solid var(--ik-sepia);
+  padding-bottom: 5px;
+}
+
+.cta:hover {
+  color: var(--ik-sepia-deep);
+  text-decoration: none;
+}
+
+[data-theme='dark'] .cta {
+  color: var(--ik-paper);
+}
+
+.ctaGhost {
+  font-family: var(--ik-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ik-muted);
+}
+
+.ctaGhost:hover {
+  color: var(--ik-sepia-deep);
+  text-decoration: none;
+}

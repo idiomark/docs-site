@@ -1,91 +1,74 @@
+@import url('https://fonts.bunny.net/css?family=fraunces:400,500,600|jetbrains-mono:400,500&display=swap');
+@import './_tokens.css';
+
 /**
- * Idiomark Docs - Editorial Paper Theme
- * Brand: paper #F3EEE4 / ink #1C1B19 / seal #B8402A (matches idiomark.org)
+ * Idiomark Docs — Signature System theme
+ * Canonical tokens: src/css/_tokens.css (ink #171512 / paper #F7F4EE / sepia #C08A4E)
+ * Spec: vault 10_PROJECTS/idiomark-brand/SPEC-IDENTITY-2026-12-03.md
  */
 
-/* === Brand Tokens === */
+/* === Legacy aliases — consumers predating the Signature System === */
 :root {
-  --ik-paper: #F3EEE4;
-  --ik-paper-deep: #EBE4D6;
-  --ik-ink: #1C1B19;
-  --ik-ink-60: rgba(28, 27, 25, 0.6);
-  --ik-ink-30: rgba(28, 27, 25, 0.3);
-  --ik-ink-12: rgba(28, 27, 25, 0.12);
-  --ik-seal: #B8402A;
-  --ik-seal-deep: #96321F;
-  --ik-seal-tint: rgba(184, 64, 42, 0.06);
-  --ik-nav-bg: rgba(243, 238, 228, 0.95);
-  --ik-chrome-text: rgba(28, 27, 25, 0.7);
-  --ik-sage: #5A7256;
-  --ik-ochre: #8A5A22;
+  --ik-ink-60: rgba(23, 21, 18, 0.6);
+  --ik-ink-30: rgba(23, 21, 18, 0.3);
+  --ik-ink-12: rgba(23, 21, 18, 0.12);
+  --ik-seal: var(--ik-sepia-deep);
+  --ik-seal-deep: #7A5024;
+  --ik-seal-tint: var(--ik-sepia-tint);
 }
 
 [data-theme='dark'] {
-  --ik-paper: #1C1B19;
-  --ik-paper-deep: #262420;
-  --ik-ink: #F3EEE4;
-  --ik-ink-60: rgba(243, 238, 228, 0.65);
-  --ik-ink-30: rgba(243, 238, 228, 0.35);
-  --ik-ink-12: rgba(243, 238, 228, 0.14);
-  --ik-seal: #E07A5F;
-  --ik-seal-deep: #B8402A;
-  --ik-seal-tint: rgba(224, 122, 95, 0.08);
-  --ik-nav-bg: rgba(28, 27, 25, 0.95);
-  --ik-chrome-text: rgba(243, 238, 228, 0.7);
-  --ik-sage: #8FAF88;
-  --ik-ochre: #D89A6A;
+  --ik-ink-60: rgba(247, 244, 238, 0.65);
+  --ik-ink-30: rgba(247, 244, 238, 0.35);
+  --ik-ink-12: rgba(247, 244, 238, 0.14);
+  --ik-seal: var(--ik-sepia);
+  --ik-seal-deep: var(--ik-sepia-deep);
+  --ik-seal-tint: var(--ik-sepia-tint);
 }
 
 /* === Root Variables - Docusaurus Standard === */
 :root {
-  /* Primary Colors - Seal vermilion */
-  --ifm-color-primary: #B8402A;
-  --ifm-color-primary-dark: #A93A25;
-  --ifm-color-primary-darker: #96321F;
-  --ifm-color-primary-darkest: #7C2A18;
-  --ifm-color-primary-light: #C55B41;
-  --ifm-color-primary-lighter: #D27D64;
-  --ifm-color-primary-lightest: #EDC9BC;
+  /* Primary = sepia family (light mode: deep enough for AA text on paper) */
+  --ifm-color-primary: #9A6A34;
+  --ifm-color-primary-dark: #85592B;
+  --ifm-color-primary-darker: #7A5024;
+  --ifm-color-primary-darkest: #5C3C1B;
+  --ifm-color-primary-light: #A87B45;
+  --ifm-color-primary-lighter: #C08A4E;
+  --ifm-color-primary-lightest: #E3C79E;
 
-  /* Background Colors */
-  --ifm-background-color: #F3EEE4;
-  --ifm-background-surface-color: #EBE4D6;
+  --ifm-background-color: var(--ik-paper);
+  --ifm-background-surface-color: var(--ik-surface);
 
-  /* Text Colors */
-  --ifm-font-color-base: #1C1B19;
-  --ifm-heading-color: #1C1B19;
-  --ifm-color-content: #3F3B35;
-  --ifm-color-secondary: #6B665D;
+  --ifm-font-color-base: var(--ik-ink);
+  --ifm-heading-color: var(--ik-ink);
+  --ifm-color-content: rgba(23, 21, 18, 0.82);
+  --ifm-color-secondary: var(--ik-muted);
 
-  /* Border */
-  --ifm-border-color: #D9D1C0;
-  --ifm-code-border-color: #D9D1C0;
+  --ifm-border-color: var(--ik-border);
+  --ifm-code-border-color: var(--ik-border);
 
-  /* Code */
-  --ifm-code-background: #EBE4D6;
+  --ifm-code-background: var(--ik-surface);
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(184, 64, 42, 0.15);
+  --docusaurus-highlighted-code-line-bg: var(--ik-sepia-tint);
 
-  /* Admonition Colors */
-  --ifm-color-info: #B8402A;
-  --ifm-color-info-dark: #96321F;
-  --ifm-color-info-contrast-background: rgba(184, 64, 42, 0.06);
-  --ifm-color-success: #5A7256;
-  --ifm-color-success-dark: #485C45;
-  --ifm-color-success-contrast-background: rgba(90, 114, 86, 0.06);
-  --ifm-color-warning: #8A5A22;
-  --ifm-color-warning-dark: #74491A;
-  --ifm-color-warning-contrast-background: rgba(138, 90, 34, 0.06);
-  --ifm-color-danger: #96321F;
-  --ifm-color-danger-dark: #7C2A18;
-  --ifm-color-danger-contrast-background: rgba(150, 50, 31, 0.06);
+  --ifm-color-info: #9A6A34;
+  --ifm-color-info-dark: #7A5024;
+  --ifm-color-info-contrast-background: var(--ik-sepia-tint);
+  --ifm-color-success: var(--ik-success);
+  --ifm-color-success-dark: #3D614B;
+  --ifm-color-success-contrast-background: rgba(78, 122, 94, 0.07);
+  --ifm-color-warning: var(--ik-warning);
+  --ifm-color-warning-dark: #7A5A24;
+  --ifm-color-warning-contrast-background: rgba(148, 111, 46, 0.07);
+  --ifm-color-danger: var(--ik-danger);
+  --ifm-color-danger-dark: #83433C;
+  --ifm-color-danger-contrast-background: rgba(160, 82, 74, 0.07);
 
-  /* Fonts - System only, no Google */
-  --ifm-font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --ifm-font-family-monospace: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-  --ifm-heading-font-family: Georgia, 'Times New Roman', serif;
+  --ifm-font-family-base: var(--ik-font-body);
+  --ifm-font-family-monospace: var(--ik-font-mono);
+  --ifm-heading-font-family: var(--ik-font-display);
 
-  /* Radius */
   --ifm-global-radius: 0.125rem;
   --ifm-button-border-radius: 0.125rem;
   --ifm-card-border-radius: 0.125rem;
@@ -94,27 +77,27 @@
 
 /* === Dark Theme Variables === */
 [data-theme='dark'] {
-  --ifm-color-primary: #E07A5F;
-  --ifm-color-primary-dark: #C96A50;
-  --ifm-color-primary-darker: #B8402A;
-  --ifm-color-primary-darkest: #96321F;
-  --ifm-color-primary-light: #E68E76;
-  --ifm-color-primary-lighter: #EDA692;
-  --ifm-color-primary-lightest: #F6D3C6;
+  --ifm-color-primary: #D9A86A;
+  --ifm-color-primary-dark: #C08A4E;
+  --ifm-color-primary-darker: #A87B45;
+  --ifm-color-primary-darkest: #9A6A34;
+  --ifm-color-primary-light: #E3BC8C;
+  --ifm-color-primary-lighter: #EBCBA4;
+  --ifm-color-primary-lightest: #F4E2C8;
 
-  --ifm-background-color: #1C1B19;
-  --ifm-background-surface-color: #262420;
+  --ifm-background-color: var(--ik-paper);
+  --ifm-background-surface-color: var(--ik-surface);
 
-  --ifm-font-color-base: #F3EEE4;
-  --ifm-heading-color: #F3EEE4;
-  --ifm-color-content: #D9D3C6;
-  --ifm-color-secondary: #A39D91;
+  --ifm-font-color-base: var(--ik-ink);
+  --ifm-heading-color: var(--ik-ink);
+  --ifm-color-content: rgba(247, 244, 238, 0.82);
+  --ifm-color-secondary: var(--ik-muted);
 
-  --ifm-border-color: #3B3833;
-  --ifm-code-border-color: #3B3833;
+  --ifm-border-color: var(--ik-border);
+  --ifm-code-border-color: var(--ik-border);
 
-  --ifm-code-background: #23211E;
-  --docusaurus-highlighted-code-line-bg: rgba(224, 122, 95, 0.15);
+  --ifm-code-background: var(--ik-surface);
+  --docusaurus-highlighted-code-line-bg: rgba(217, 168, 106, 0.15);
 }
 
 /* === Base Styles === */
@@ -223,13 +206,13 @@ pre {
 .prism-code .token.tag,
 .prism-code .token.selector,
 .prism-code .token.important {
-  color: #96321F; /* Seal deep */
+  color: var(--ik-sepia-deep);
 }
 
 .prism-code .token.string,
 .prism-code .token.attr-value,
 .prism-code .token.attr-value .token.punctuation {
-  color: #5A7256; /* Sage */
+  color: var(--ik-success);
 }
 
 .prism-code .token.comment,
@@ -242,13 +225,13 @@ pre {
 .prism-code .token.function,
 .prism-code .token.class-name,
 .prism-code .token.builtin {
-  color: #1C1B19; /* Ink */
+  color: var(--ik-ink); /* Ink */
 }
 
 .prism-code .token.number,
 .prism-code .token.boolean,
 .prism-code .token.constant {
-  color: #8A5A22; /* Ochre */
+  color: var(--ik-warning);
 }
 
 .prism-code .token.operator,
@@ -264,17 +247,17 @@ pre {
 
 .prism-code .token.variable,
 .prism-code .token.parameter {
-  color: #1C1B19;
+  color: var(--ik-ink);
 }
 
 .prism-code .token.deleted,
 .prism-code .token.prefix.deleted {
-  color: #96321F;
+  color: var(--ik-sepia-deep);
 }
 
 .prism-code .token.inserted,
 .prism-code .token.prefix.inserted {
-  color: #5A7256;
+  color: var(--ik-success);
 }
 
 /* === Prism Syntax Highlighting - Seal on Ink (dark) === */
@@ -282,13 +265,13 @@ pre {
 [data-theme='dark'] .prism-code .token.tag,
 [data-theme='dark'] .prism-code .token.selector,
 [data-theme='dark'] .prism-code .token.important {
-  color: #E07A5F; /* Seal light */
+  color: var(--ik-sepia); /* Seal light */
 }
 
 [data-theme='dark'] .prism-code .token.string,
 [data-theme='dark'] .prism-code .token.attr-value,
 [data-theme='dark'] .prism-code .token.attr-value .token.punctuation {
-  color: #8FAF88; /* Sage light */
+  color: var(--ik-success); /* Sage light */
 }
 
 [data-theme='dark'] .prism-code .token.comment,
@@ -307,7 +290,7 @@ pre {
 [data-theme='dark'] .prism-code .token.number,
 [data-theme='dark'] .prism-code .token.boolean,
 [data-theme='dark'] .prism-code .token.constant {
-  color: #D89A6A;
+  color: var(--ik-warning);
 }
 
 [data-theme='dark'] .prism-code .token.operator,
@@ -323,17 +306,17 @@ pre {
 
 [data-theme='dark'] .prism-code .token.variable,
 [data-theme='dark'] .prism-code .token.parameter {
-  color: #F3EEE4;
+  color: var(--ik-ink);
 }
 
 [data-theme='dark'] .prism-code .token.deleted,
 [data-theme='dark'] .prism-code .token.prefix.deleted {
-  color: #E07A5F;
+  color: var(--ik-sepia);
 }
 
 [data-theme='dark'] .prism-code .token.inserted,
 [data-theme='dark'] .prism-code .token.prefix.inserted {
-  color: #8FAF88;
+  color: var(--ik-success);
 }
 
 /* === Admonitions === */
@@ -353,11 +336,11 @@ pre {
 }
 
 .admonition--note {
-  border-left-color: #B8402A;
+  border-left-color: var(--ik-seal);
 }
 
 [data-theme='dark'] .admonition--note {
-  border-left-color: #E07A5F;
+  border-left-color: var(--ik-sepia);
 }
 
 .admonition--info {
@@ -369,19 +352,19 @@ pre {
 }
 
 .admonition--warning {
-  border-left-color: #8A5A22;
+  border-left-color: var(--ik-warning);
 }
 
 [data-theme='dark'] .admonition--warning {
-  border-left-color: #D89A6A;
+  border-left-color: var(--ik-warning);
 }
 
 .admonition--danger {
-  border-left-color: #96321F;
+  border-left-color: var(--ik-danger);
 }
 
 [data-theme='dark'] .admonition--danger {
-  border-left-color: #B8402A;
+  border-left-color: var(--ik-danger);
 }
 
 /* === Links === */
@@ -400,7 +383,7 @@ a:hover {
 /* === Footer === */
 .footer {
   background-color: var(--ik-paper-deep);
-  border-top: 3px double var(--ik-seal);
+  border-top: 1px solid var(--ik-hairline);
   color: var(--ifm-font-color-base);
 }
 
@@ -414,20 +397,21 @@ table {
 }
 
 thead {
-  background: linear-gradient(135deg, #B8402A 0%, #96321F 100%);
-  color: #F3EEE4;
+  background: var(--ik-paper-deep);
+  color: var(--ik-ink);
 }
 
 /* === Buttons === */
 .button--primary {
-  background: linear-gradient(135deg, #B8402A 0%, #96321F 100%);
-  color: #F3EEE4;
-  border-color: #B8402A;
+  background: var(--ik-sepia-deep);
+  color: var(--ik-paper);
+  border-color: var(--ik-sepia-deep);
 }
 
 .button--primary:hover {
-  background: #96321F;
-  color: #F3EEE4;
+  background: var(--ik-sepia);
+  border-color: var(--ik-sepia);
+  color: var(--ik-paper);
 }
 
 /* === Scrollbar === */
@@ -442,4 +426,61 @@ thead {
 ::-webkit-scrollbar-thumb {
   background: var(--ik-seal);
   border-radius: 2px;
+}
+
+/* Signature kicker — uppercase mono eyebrow */
+.ik-kicker {
+  font-family: var(--ik-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ik-sepia-deep);
+}
+[data-theme='dark'] .ik-kicker { color: var(--ik-sepia); }
+
+/* Blog list cover art (Signed Edition: square corners, 1px rule) */
+.ik-blog-cover {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border: 1px solid var(--ik-border);
+  margin-bottom: 0.75rem;
+}
+
+/* Social icon tiles — light tiles blend on paper; cream cuts on ink */
+.ik-soc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+}
+
+/* Footer Follow column: pin the tiles to one horizontal row */
+.footer .footer__col .ik-soc {
+  display: inline-flex;
+}
+
+.footer .footer__col .ik-soc:first-child {
+  margin-left: 0;
+}
+
+.ik-soc img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  opacity: 0.8;
+  transition: opacity 0.15s ease;
+}
+
+.ik-soc:hover img {
+  opacity: 1;
+}
+
+.ik-soc .ik-soc-dark { display: none; }
+
+[data-theme='dark'] .ik-soc .ik-soc-light { display: none; }
+[data-theme='dark'] .ik-soc .ik-soc-dark { display: block; }
+
+/* Mobile: navbar collapses to hamburger; social tiles live in the footer */
+@media (max-width: 996px) {
+  .navbar .ik-soc { display: none; }
 }
